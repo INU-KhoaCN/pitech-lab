@@ -1,0 +1,2 @@
+# Giữ nguyên từng byte: nếu Git đổi ký tự xuống dòng thì mã băm sẽ lệch
+* -text

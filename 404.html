@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Không tìm thấy trang | Pitech Lab</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;align-content:center;padding:1.5rem;box-sizing:border-box;background:#1C2A63;color:#fff;font:1.1rem/1.6 system-ui,sans-serif}
+main{max-width:36rem;margin:0 auto;width:100%}
+h1{font-size:2.25rem;line-height:1.2;margin:0 0 .75rem}
+a{color:#F4B63F}
+</style>
+</head>
+<body>
+<main>
+<h1>Không tìm thấy trang này</h1>
+<p>Địa chỉ có thể đã đổi hoặc bị gõ sai.</p>
+<p><a id="ve" href="/">Về trang giới thiệu</a></p>
+</main>
+<script>
+// GitHub Pages đặt trang trong thư mục /ten-repo/
+if (location.hostname.endsWith('.github.io')) document.getElementById('ve').href = '/' + location.pathname.split('/')[1] + '/';
+</script>
+</body>
+</html>
