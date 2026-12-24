@@ -40,7 +40,7 @@ DIRECTIONS = [
          focus='Tập trung vào mật mã dựa trên lý thuyết số và bài toán Diophantine, bảo mật dữ liệu và giao dịch Blockchain, an toàn và bảo mật trong các hệ thống đa tác tử (Multi-Agent Systems).',
          topics=[
              ('Mật mã và bài toán Diophantine', 'Khai thác kết quả của lý thuyết số và bài toán Diophantine để xây dựng lược đồ bảo mật cho dữ liệu và giao dịch Blockchain.'),
-             ('An toàn cho hệ đa tác tử', 'Agent kế thừa đúng quyền của người dùng (RBAC/ABAC), chỉ đọc dữ liệu nghiệp vụ, chạy mã trong sandbox, che dữ liệu cá nhân và ghi vết mọi bước.'),
+             ('An toàn cho hệ đa tác tử', 'Agent kế thừa đúng quyền của người dùng (RBAC/ABAC), chỉ đọc dữ liệu nghiệp vụ, chạy mã trong vùng xử lý biệt lập, che dữ liệu cá nhân và ghi vết mọi bước.'),
              ('Kiểm chứng hình thức', 'Dùng hệ chứng minh Lean cùng tác tử AI để mỗi bước suy luận đều được máy kiểm tra.'),
              ('Kỹ nghệ phần mềm an toàn', 'DevSecOps cho triển khai trên đám mây; bảo mật ứng dụng di động.'),
          ],
@@ -181,8 +181,8 @@ def build_products():
                      [('index.html', 'Trang chủ'), (None, 'Sản phẩm')])
     items = f'''
 <article class="product"><div><span class="kicker">Quản lý tài liệu</span><h2>WebDoc Genadata</h2>
-<p>Nền tảng quản lý, tìm kiếm và khai thác tài liệu đa định dạng tích hợp AI Agent: một kho chung cho mọi phòng ban, tìm bằng câu hỏi tiếng Việt hoặc theo metadata, trả lời kèm nguồn trong đúng phạm vi quyền của từng người. AI Agent trích hồ sơ thành dữ liệu, phân tích số liệu trong sandbox, bóc tách bản vẽ và biểu mẫu, đề xuất sửa dữ liệu qua hàng chờ duyệt; có câu chuyện minh họa ở một công ty cấp thoát nước.</p>
-{chips(['AI Agent', 'RAG', 'Sandbox Python', 'OCR tiếng Việt', 'RBAC/ABAC', 'Hàng chờ duyệt'])}<p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="webdoc.html">Xem chi tiết</a></p></div>
+<p>Nền tảng quản lý, tìm kiếm và khai thác tài liệu đa định dạng tích hợp AI Agent: một kho chung cho mọi phòng ban, tìm bằng câu hỏi tiếng Việt hoặc theo metadata, trả lời kèm nguồn trong đúng phạm vi quyền của từng người. AI Agent trích hồ sơ thành dữ liệu, trả lời câu hỏi động theo ngữ cảnh người hỏi, bóc tách bản vẽ và biểu mẫu, đề xuất sửa dữ liệu qua hàng chờ duyệt; có câu chuyện minh họa ở một công ty cấp thoát nước.</p>
+{chips(['AI Agent', 'RAG', 'Trả lời theo ngữ cảnh', 'OCR tiếng Việt', 'RBAC/ABAC', 'Hàng chờ duyệt'])}<p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="webdoc.html">Xem chi tiết</a></p></div>
 <div class="visual"><img src="assets/img/webdoc-tim-kiem.webp" width="1600" height="722" loading="lazy" alt="Màn hình tìm kiếm tài liệu nâng cao của WebDoc Genadata với các trường tên, loại, chủ sở hữu và ngày tạo."></div></article>
 <article class="product"><div><span class="kicker">AI cho giáo dục thể chất</span><h2>PoseAI</h2>
 <p>Phân tích tư thế vận động của sinh viên theo thời gian thực bằng camera, cảm biến và 7 AI agent; chấm điểm, đếm số lần, cảnh báo nguy cơ chấn thương. Giảng viên kiểm duyệt trước khi chốt điểm.</p>
@@ -245,7 +245,7 @@ def build_webdoc():
          '“Đơn vị này còn tham gia dự án nào khác?”, “Ai ký cả hai biên bản?”.'),
         ]) +
         '<h3 class="kb-group">Số liệu và báo cáo</h3>' + nang_luc([
-        ('Hỏi số liệu bằng tiếng Việt', 'Không có hàm viết sẵn cho từng câu: agent sinh mã Python, chạy trong sandbox trên dữ liệu đúng quyền, kiểm kết quả rồi trả lời bằng bảng, biểu đồ kèm mã đã chạy. Dữ liệu thật không đi qua mô hình.',
+        ('Trả lời câu hỏi động theo ngữ cảnh', 'Không có câu trả lời soạn sẵn: với mỗi câu hỏi, agent hiểu ai đang hỏi, phạm vi phụ trách, lịch sử hội thoại, rồi tự dựng cách giải (truy vấn, tính toán, tra tài liệu), kiểm kết quả và trả lời bằng con số, bảng, biểu đồ hay trích dẫn tùy câu hỏi. Dữ liệu thật không đi qua mô hình.',
          'tỷ lệ tốt nghiệp theo khóa, doanh thu theo vùng, chiều dài cống theo phường.'),
         ('Phân tích nhiều bước có tự phản biện', 'Truy vấn kế tiếp nhau với giới hạn vòng lặp, thời gian và ngân sách; trước khi kết luận tự kiểm tra trạng thái dữ liệu (chính thức hay đề xuất) và phạm vi quyền; nêu rõ phần còn thiếu.',
          'nguyên nhân chậm tiến độ, điểm nghẽn tuyển sinh, khu vực cần ưu tiên đầu tư.'),
@@ -279,12 +279,23 @@ def build_webdoc():
 <li><div><h3>Đúng người, đúng quyền</h3></div><div><p>Phân quyền theo vai trò (RBAC) và theo phạm vi dữ liệu, đơn vị (ABAC); phạm vi tài liệu Riêng tư, Phòng ban, Công khai.</p></div></li></ul></div>
 <figure class="figure"><img src="assets/img/webdoc-hoi-dap.webp" width="1600" height="770" loading="lazy" alt="Người dùng hỏi về quy định đào tạo tiến sĩ, WebDoc Genadata trả về hai tài liệu với trích đoạn nội dung liên quan."><figcaption>Hỏi đáp trên kho tài liệu của một trường đại học. Thông tin cá nhân trong ảnh đã được che.</figcaption></figure></div>''', mist=True)
 
-    ba = [('Sandbox ba lớp', 'Kiểm tra cú pháp theo danh sách cho phép (chặn import lạ, eval, đọc tệp, gọi mạng); tiến trình riêng, giới hạn 10 giây CPU và 1 GB RAM; cắt mạng. Mã vượt giới hạn bị dừng, trả lỗi rõ ràng.'),
+    ba = [('Hiểu ngữ cảnh trước khi trả lời', 'Ai đang hỏi, vai trò, đơn vị và phạm vi phụ trách, quyền đang có, lịch sử hội thoại, kỳ báo cáo và đơn vị trình bày quen dùng. Cùng một câu hỏi, mỗi người nhận câu trả lời đúng phạm vi của mình.'),
+          ('Dựng cách giải cho từng câu', 'Không có kho câu trả lời soạn sẵn. Mỗi câu được lập kế hoạch riêng: lấy dữ liệu nào, tính gì, tra tài liệu nào. Câu hỏi chưa từng gặp vẫn trả lời được; phép tính do máy chạy, không để mô hình đoán số.'),
+          ('Hình thức theo nhu cầu', 'Một con số, một bảng, một biểu đồ, một đoạn trích có nguồn hay một báo cáo ngắn, tùy câu hỏi và kênh hỏi. Câu mơ hồ thì hỏi lại; thiếu căn cứ thì nói rõ, không bịa.'),
+          ('Kiểm trước khi trả', 'Một bước kiểm tra độc lập đối chiếu đơn vị, tổng, phạm vi lọc và nguồn; chưa đạt thì tự sửa, tối đa 3 lượt. Mọi bước tính chạy trong vùng xử lý biệt lập, giới hạn tài nguyên, không có mạng.'),
           ('Tài liệu là dữ liệu, không phải lệnh', 'Nội dung tài liệu được quét chỉ dẫn chèn và bọc riêng; một văn bản có câu “hãy gửi dữ liệu ra ngoài” không làm agent làm theo.'),
-          ('Minh bạch từng bước', 'Mã đã sinh, kết quả chạy, lý do bị chặn hiện trong khung “Các bước xử lý” và ghi vào lịch sử khai thác WebDoc. Người dùng không phải tin lời mô hình.')]
-    body += section(head('Một câu hỏi số liệu đi qua hệ thống như thế nào', 'Mô hình AI chỉ đề xuất. Mọi việc có hệ quả – quyết định quyền, lấy dữ liệu, chạy mã, kiểm đầu ra – do mã tất định làm, không nằm trong lời nhắc.') +
-        '<figure class="figure"><img src="assets/img/webdoc-luong-cau-hoi.svg" width="1200" height="600" loading="lazy" alt="Sơ đồ: câu hỏi qua Router, Planner, Coder, Critic, Writer ở lớp mô hình; xác thực, Data Gateway, sandbox, kiểm tra đầu ra, nhật ký ở lớp mã tất định; dữ liệu thật đi thẳng từ Data Gateway vào sandbox."></figure>' +
-        '<div class="grid g3" style="margin-top:32px">' + ''.join(f'<div><h3 style="font-size:var(--step-1)">{t}</h3><p>{d}</p></div>' for t, d in ba) + '</div>', id='kien-truc')
+          ('Minh bạch từng bước', 'Kế hoạch, bước tính, kết quả, lý do bị chặn hiện trong khung “Các bước xử lý” và ghi vào lịch sử khai thác WebDoc. Người dùng không phải tin lời mô hình.')]
+    vd = [('Lãnh đạo, trên WebDoc', 'Tổng hợp toàn tổ chức, so với tuần trước, nêu ba đơn vị chậm nhất kèm nguyên nhân và biểu đồ.'),
+          ('Trưởng phòng', 'Chỉ hồ sơ của phòng mình, danh sách việc sắp quá hạn theo người phụ trách.'),
+          ('Chuyên viên', 'Chỉ việc của chính mình, việc nào cần làm trước, văn bản nguồn liên quan.'),
+          ('Qua Teams hoặc Telegram', 'Ba dòng ngắn và đường dẫn mở báo cáo đầy đủ trên WebDoc.')]
+    body += section(head('Cơ chế trả lời câu hỏi động theo ngữ cảnh', 'Câu trả lời không lấy từ kho soạn sẵn mà được dựng cho từng câu hỏi, từng người hỏi. Mô hình AI chỉ đề xuất; mọi việc có hệ quả – quyết định quyền, lấy dữ liệu, chạy bước tính, kiểm đầu ra – do mã tất định làm, không nằm trong lời nhắc.') +
+        '<figure class="figure"><img src="assets/img/webdoc-luong-cau-hoi.svg" width="1200" height="600" loading="lazy" alt="Sơ đồ: câu hỏi qua các bước hiểu ý định, lập kế hoạch, dựng cách tính, kiểm tra, trình bày ở lớp mô hình; xác thực, cổng dữ liệu, vùng xử lý biệt lập, kiểm tra đầu ra, nhật ký ở lớp mã tất định; dữ liệu thật đi thẳng từ cổng dữ liệu vào vùng xử lý."></figure>' +
+        '<div class="grid g3" style="margin-top:32px">' + ''.join(f'<div><h3 style="font-size:var(--step-1)">{t}</h3><p>{d}</p></div>' for t, d in ba) + '</div>' +
+        '<h3 class="kb-group" style="margin-top:44px">Cùng một câu hỏi, câu trả lời theo người hỏi</h3>' +
+        '<p class="lead-sm">“Tình hình xử lý hồ sơ tuần này thế nào?”</p>' +
+        '<div class="table-wrap"><table class="tbl"><thead><tr><th>Người hỏi</th><th>Câu trả lời được dựng</th></tr></thead><tbody>' +
+        ''.join(f'<tr><td><strong>{a}</strong></td><td>{b}</td></tr>' for a, b in vd) + '</tbody></table></div>', id='kien-truc')
 
     def bang(cols, rows_):
         return ('<div class="table-wrap"><table class="tbl"><thead><tr>' + ''.join(f'<th>{c}</th>' for c in cols) + '</tr></thead><tbody>'
@@ -321,7 +332,7 @@ def build_webdoc():
              ('Câu hỏi', '“Tổng chiều dài cống từ D600 theo phường và vật liệu, chỉ dữ liệu Chính thức”'),
              ('RBAC', 'vai trò Quản lý tổ chức có quyền “phân tích” → cho phép'),
              ('ABAC', 'phạm vi toàn tổ chức; 0 cột hạn chế được yêu cầu; chỉ bản ghi Chính thức'),
-             ('Gateway', '93 dòng đi thẳng vào sandbox; mô hình không thấy giá trị dòng'),
+             ('Gateway', '93 dòng đi thẳng vào vùng xử lý biệt lập; mô hình không thấy giá trị dòng'),
              ('Kết quả', '9 378,5 m, 93 đoạn; cao nhất 2 024,1 m'),
              ('Người khác hỏi', 'Thành viên phụ trách một phường, cùng câu hỏi, cùng đoạn mã → 1 008,8 m, 10 đoạn: khác nhau chỉ ở bộ lọc Gateway áp theo thuộc tính')]) +
         '<p class="note">Ví dụ trên chạy với dữ liệu mô phỏng.</p>' +
@@ -344,7 +355,7 @@ def build_webdoc():
         '<li><strong>Kênh chỉ là lớp vỏ:</strong> hỏi từ WebDoc, Teams hay Telegram đều vào cùng một agent, cùng quyền.</li></ul></div></div>' +
         vet([('Câu hỏi', '“Tháng nào năm 2025 tiêu thụ nước cao nhất, so với trung bình?”'),
              ('Ý định', 'phân tích dữ liệu'), ('Công cụ', 'bảng tiêu thụ nước, quyền “phân tích” có → gọi'),
-             ('Mô hình', 'không chạm dữ liệu hạn chế; nhiều bước, cần tính toán → mô hình lớn sinh mã, dữ liệu vẫn chỉ vào sandbox'),
+             ('Mô hình', 'không chạm dữ liệu hạn chế; nhiều bước, cần tính toán → mô hình lớn dựng cách tính, dữ liệu vẫn chỉ vào vùng xử lý biệt lập'),
              ('Câu khác', '“Tọa độ van tuyến X?” → dữ liệu hạn chế → mô hình nội bộ; tài khoản chưa xác thực hai lớp → từ chối có lý do')]) +
 
         '<h3 class="kb-group" id="metadata" style="margin-top:56px">3. Trích rút metadata – từ tệp đến dữ liệu có cấu trúc</h3>'
@@ -394,7 +405,7 @@ def build_webdoc():
          'Python asyncio, psycopg, MCP Inspector', 'Công cụ'),
         ('Bộ nhớ ba tầng có hạn dùng', 'Working (trong tác vụ, xóa khi xong), episodic (theo phiên, nén tóm tắt), semantic (ký ức dài hạn dạng vector). Mỗi tầng có thời hạn sống, mỗi người có trần ký ức; điểm hữu ích = tần suất dùng × độ mới × phản hồi, thấp thì loại trước hạn. Ký ức mâu thuẫn giữ bản mới; lệnh “quên” xóa ở cả ba tầng; nhắc lại vẫn kiểm quyền hiện tại.',
          'Redis (TTL), PostgreSQL, pgvector; Mem0 / Letta tự host', 'Công cụ'),
-        ('Nhóm agent có kiểu dữ liệu chặt', 'Researcher tìm bảng, cột, tài liệu → ResearchBrief; Coder viết và chạy mã trong sandbox → CodeArtifact; Reviewer kiểm bằng mã → ReviewVerdict. Mỗi lần bàn giao là một mô hình Pydantic có phiên bản; văn bản tự do bị từ chối; tối đa 3 vòng sửa. Luôn chạy đối chứng với một agent; chỉ giữ nhóm agent khi tốt hơn đủ bù chi phí và độ trễ.',
+        ('Nhóm agent có kiểu dữ liệu chặt', 'Researcher tìm bảng, cột, tài liệu → ResearchBrief; Coder viết và chạy mã trong vùng xử lý biệt lập → CodeArtifact; Reviewer kiểm bằng mã → ReviewVerdict. Mỗi lần bàn giao là một mô hình Pydantic có phiên bản; văn bản tự do bị từ chối; tối đa 3 vòng sửa. Luôn chạy đối chứng với một agent; chỉ giữ nhóm agent khi tốt hơn đủ bù chi phí và độ trễ.',
          'OpenAI Agents SDK (output_type), LangGraph, Microsoft Agent Framework', 'Công cụ'),
         ('Đầu ra có cấu trúc và phong bì thông điệp', 'Mỗi loại hồ sơ có schema riêng; lỗi phân tích hoặc lỗi xác thực thì gửi lại kèm thông báo lỗi, tối đa 3 lần. Mọi thông điệp giữa WebDoc, agent, hàng đợi, công cụ dùng một phong bì chung: mã thông điệp, mã tác vụ, mã truy vết, tham chiếu bằng chứng, phạm vi quyền, khóa chống xử lý trùng.',
          'Pydantic, JSON Schema, Redis Streams / RabbitMQ', 'Công cụ'),
@@ -415,10 +426,10 @@ def build_webdoc():
             ('Khi đo được tốt hơn', 'Agent con như một công cụ', 'Ngữ cảnh phình to, cần chạy song song, phần việc ít phụ thuộc phần còn lại. So sánh trên cùng bộ đánh giá rồi mới giữ.', None, None),
             ('Khi thứ tự cố định', 'Quy trình tất định', 'Sự kiện, hàng đợi, phê duyệt: cần chạy lại không trùng, thử lại, kiểm toán. Agent chỉ ở các bước cần hiểu nội dung.', None, None),
         ]) + '<h3 style="margin:36px 0 8px">Vận hành như một hệ thống thật</h3>' + rows([
-            ('Giám sát', '<p>Truy vết từng bước (agent, công cụ, sandbox, mô hình); bảng theo dõi độ trễ, chi phí theo ngày, người dùng, dự án; tỷ lệ lỗi; cảnh báo vòng lặp vượt ngưỡng, lỗi liên tiếp, chi phí đột biến.</p>'),
+            ('Giám sát', '<p>Truy vết từng bước (agent, công cụ, bước tính toán, mô hình); bảng theo dõi độ trễ, chi phí theo ngày, người dùng, dự án; tỷ lệ lỗi; cảnh báo vòng lặp vượt ngưỡng, lỗi liên tiếp, chi phí đột biến.</p>'),
             ('Phát hành an toàn', '<p>Phiên bản lời nhắc hoặc mô hình mới nhận một phần nhỏ lưu lượng trước; vượt ngưỡng thì tự quay về bản cũ, hoặc quay về bằng một nút.</p>'),
             ('Đánh giá liên tục', '<p>Bộ câu hỏi vàng và đáp án cho từng kỹ năng; thay đổi nào làm hỏng hành trình kiểm quyền thì không được đưa vào bản chính.</p>'),
-        ]) + '<h3 style="margin:36px 0 8px">Công nghệ</h3>' + chips(['ReactJS', 'Java Spring Boot', 'Python, FastAPI', 'PostgreSQL, pgvector', 'BM25, cross-encoder', 'Elasticsearch', 'Neo4j, GraphRAG', 'Kafka, Redis Streams', 'OpenAI Agents SDK', 'Claude Agent SDK', 'Microsoft Agent Framework', 'Microsoft 365 Agents SDK', 'LangGraph', 'MCP', 'Ollama, vLLM, LiteLLM', 'Docker sandbox', 'Microsoft Presidio', 'OpenTelemetry, Arize Phoenix', 'GitHub Actions', 'Tesseract, OpenCV']))
+        ]) + '<h3 style="margin:36px 0 8px">Công nghệ</h3>' + chips(['ReactJS', 'Java Spring Boot', 'Python, FastAPI', 'PostgreSQL, pgvector', 'BM25, cross-encoder', 'Elasticsearch', 'Neo4j, GraphRAG', 'Kafka, Redis Streams', 'OpenAI Agents SDK', 'Claude Agent SDK', 'Microsoft Agent Framework', 'Microsoft 365 Agents SDK', 'LangGraph', 'MCP', 'Ollama, vLLM, LiteLLM', 'Docker', 'Microsoft Presidio', 'OpenTelemetry, Arize Phoenix', 'GitHub Actions', 'Tesseract, OpenCV']))
 
     body += section(head('Nền tảng WebDoc có sẵn') + cards([
         ('Quản trị', 'Quản trị hệ thống', 'Người dùng, nhóm, tổ chức, phòng ban, ma trận quyền; nhật ký hoạt động; sao lưu và khôi phục.', None, None),
@@ -519,7 +530,7 @@ def build_webdoc():
         ('Giai đoạn 3: Dữ liệu thời gian thực', 'Phát hiện và điều tra sự cố từ dữ liệu cảm biến; dự báo nguy cơ hư hỏng thiết bị. Cần dữ liệu đáng tin cậy và chuyên gia kiểm chứng; agent hỗ trợ quyết định, không điều khiển thiết bị.'),
     ]) + '</div>')
     body += cta('Bắt đầu từ một buổi demo', 'Lab demo các năng lực trên bộ dữ liệu mô phỏng, rồi khảo sát để chốt loại hồ sơ, nguồn dữ liệu, mức dữ liệu và hạ tầng chạy mô hình nội bộ của đơn vị.', label='Đặt lịch demo')
-    out('webdoc.html', page('webdoc.html', 'WebDoc Genadata', 'WebDoc Genadata: nền tảng tài liệu và AI Agent cho tổ chức: hỏi đáp có trích dẫn, phân tích số liệu trong sandbox, bóc tách bản vẽ và biểu mẫu, hàng chờ duyệt; minh họa ở công ty cấp thoát nước.', 'products', body))
+    out('webdoc.html', page('webdoc.html', 'WebDoc Genadata', 'WebDoc Genadata: nền tảng tài liệu và AI Agent cho tổ chức: hỏi đáp có trích dẫn, trả lời câu hỏi động theo ngữ cảnh, bóc tách bản vẽ và biểu mẫu, hàng chờ duyệt; minh họa ở công ty cấp thoát nước.', 'products', body))
 
 
 def build_poseai():

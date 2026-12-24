@@ -10,36 +10,37 @@
 <text x="75.0" y="302" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">hỏi bằng</text>
 <text x="75.0" y="320" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">tiếng Việt</text>
 <rect x="175" y="110" width="170" height="96" rx="14" fill="#ffffff" stroke="#9fd8c6" stroke-width="2"/>
-<text x="260.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Router</text>
-<text x="260.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">phân loại câu hỏi</text>
+<text x="260.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Hiểu ý định</text>
+<text x="260.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">loại câu hỏi, ngữ cảnh</text>
+<text x="260.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">người hỏi</text>
 <rect x="375" y="110" width="170" height="96" rx="14" fill="#ffffff" stroke="#9fd8c6" stroke-width="2"/>
-<text x="460.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Planner</text>
-<text x="460.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">chọn bảng, cột, bộ lọc</text>
-<text x="460.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">(không viết SQL tự do)</text>
+<text x="460.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Lập kế hoạch</text>
+<text x="460.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">chọn dữ liệu, bộ lọc</text>
+<text x="460.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">không truy vấn tự do</text>
 <rect x="575" y="110" width="170" height="96" rx="14" fill="#ffffff" stroke="#9fd8c6" stroke-width="2"/>
-<text x="660.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Coder</text>
-<text x="660.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">sinh mã Python</text>
-<text x="660.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">từ schema đã che</text>
+<text x="660.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Dựng cách tính</text>
+<text x="660.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">tạo bước tính</text>
+<text x="660.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">từ cấu trúc đã che</text>
 <rect x="775" y="110" width="170" height="96" rx="14" fill="#ffffff" stroke="#9fd8c6" stroke-width="2"/>
-<text x="860.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Critic</text>
-<text x="860.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">kiểm kết quả,</text>
+<text x="860.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Kiểm tra</text>
+<text x="860.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">đơn vị, tổng, phạm vi;</text>
 <text x="860.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">sửa tối đa 3 lượt</text>
 <rect x="975" y="110" width="170" height="96" rx="14" fill="#ffffff" stroke="#9fd8c6" stroke-width="2"/>
-<text x="1060.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Writer</text>
-<text x="1060.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">trả lời kèm bảng,</text>
-<text x="1060.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">biểu đồ, nguồn</text>
+<text x="1060.0" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">Trình bày</text>
+<text x="1060.0" y="162" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">số, bảng, biểu đồ,</text>
+<text x="1060.0" y="180" text-anchor="middle" font-size="13" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">trích dẫn theo nhu cầu</text>
 <rect x="175" y="390" width="170" height="108" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
 <text x="260.0" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif">Xác thực, quyền</text>
 <text x="260.0" y="442" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">JWT từ WebDoc</text>
 <text x="260.0" y="460" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">RBAC + ABAC</text>
 <rect x="375" y="390" width="170" height="108" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
-<text x="460.0" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif">Data Gateway</text>
-<text x="460.0" y="442" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">lọc theo phường,</text>
+<text x="460.0" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif">Cổng dữ liệu</text>
+<text x="460.0" y="442" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">lọc theo phạm vi,</text>
 <text x="460.0" y="460" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">che cột hạn chế</text>
 <rect x="575" y="390" width="170" height="108" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
-<text x="660.0" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif">Sandbox</text>
-<text x="660.0" y="442" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">chặn import lạ, giới hạn</text>
-<text x="660.0" y="460" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">CPU, RAM; cắt mạng</text>
+<text x="660.0" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif">Vùng xử lý biệt lập</text>
+<text x="660.0" y="442" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">giới hạn tài nguyên,</text>
+<text x="660.0" y="460" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">không có mạng</text>
 <rect x="775" y="390" width="170" height="108" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
 <text x="860.0" y="420" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif">Kiểm tra đầu ra</text>
 <text x="860.0" y="442" text-anchor="middle" font-size="13" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">không lộ dữ liệu</text>
@@ -58,13 +59,13 @@
 <path d="M460,206 L460,390" fill="none" stroke="#5b7271" stroke-width="2" marker-end="url(#m)" />
 <text x="467" y="300" text-anchor="start" font-size="12.5" fill="#5b7271"  font-family="Be Vietnam Pro, system-ui, sans-serif">yêu cầu dữ liệu</text>
 <path d="M660,206 L660,390" fill="none" stroke="#5b7271" stroke-width="2" marker-end="url(#m)" />
-<text x="667" y="300" text-anchor="start" font-size="12.5" fill="#5b7271"  font-family="Be Vietnam Pro, system-ui, sans-serif">mã Python</text>
+<text x="667" y="300" text-anchor="start" font-size="12.5" fill="#5b7271"  font-family="Be Vietnam Pro, system-ui, sans-serif">bước tính</text>
 <path d="M745,430 L835,206" fill="none" stroke="#5b7271" stroke-width="2" marker-end="url(#m)" />
 <text x="806" y="330" text-anchor="start" font-size="12.5" fill="#5b7271"  font-family="Be Vietnam Pro, system-ui, sans-serif">kết quả chạy</text>
 <path d="M1060,206 L925,390" fill="none" stroke="#5b7271" stroke-width="2" marker-end="url(#m)" />
 <path d="M945,444 L975,444" fill="none" stroke="#5b7271" stroke-width="2" marker-end="url(#m)" />
 <path d="M485,498 L485,514 L635,514 L635,500" fill="none" stroke="#13a37f" stroke-width="4" marker-end="url(#mj)" />
-<text x="560.0" y="542" text-anchor="middle" font-size="13.5" fill="#0f766e" font-weight="600" font-family="Be Vietnam Pro, system-ui, sans-serif">dữ liệu thật đi thẳng vào sandbox, không qua mô hình</text>
+<text x="560.0" y="542" text-anchor="middle" font-size="13.5" fill="#0f766e" font-weight="600" font-family="Be Vietnam Pro, system-ui, sans-serif">dữ liệu thật đi thẳng vào vùng xử lý, không qua mô hình</text>
 <path d="M1060.0,498 L1060.0,560 L75,560 L75,336" fill="none" stroke="#5b7271" stroke-width="2" marker-end="url(#m)" />
-<text x="620" y="580" text-anchor="middle" font-size="14" fill="#0b2a2c" font-weight="600" font-family="Be Vietnam Pro, system-ui, sans-serif">Câu trả lời đúng phạm vi quyền, kèm mã đã chạy và nguồn dữ liệu</text>
+<text x="620" y="580" text-anchor="middle" font-size="14" fill="#0b2a2c" font-weight="600" font-family="Be Vietnam Pro, system-ui, sans-serif">Câu trả lời đúng ngữ cảnh và phạm vi quyền, kèm các bước đã chạy và nguồn</text>
 </svg>
