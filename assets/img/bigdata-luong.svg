@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#5b7271"/></marker><marker id="aj" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#13a37f"/></marker><pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#0f766e" opacity=".10"/></pattern></defs>
+<rect width="1200" height="520" fill="#f6fbf9"/><rect width="1200" height="520" fill="url(#d)"/>
+<rect x="20" y="40" width="230" height="300" rx="18" fill="#e6f5ef"/>
+<text x="135" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e" font-family="Be Vietnam Pro, system-ui, sans-serif">Lớp tác nghiệp (OLTP)</text>
+<rect x="300" y="40" width="880" height="300" rx="18" fill="#dfeceb"/>
+<text x="320" y="66" text-anchor="start" font-size="14" font-weight="700" fill="#0b3b3c" font-family="Be Vietnam Pro, system-ui, sans-serif">Lớp phân tích (OLAP)</text>
+<rect x="40" y="90" width="190" height="200" rx="14" fill="#fff" stroke="#9fd8c6" stroke-width="2"/>
+<text x="135.0" y="120" text-anchor="middle" font-size="17" font-weight="700" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">WebDoc</text>
+<text x="135.0" y="144" text-anchor="middle" font-size="13" font-weight="400" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">nhập liệu, tìm nhanh,</text>
+<text x="135.0" y="163" text-anchor="middle" font-size="13" font-weight="400" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">phân quyền</text>
+<text x="135.0" y="182" text-anchor="middle" font-size="13" font-weight="400" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif"></text>
+<text x="135.0" y="201" text-anchor="middle" font-size="13" font-weight="400" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">PostgreSQL</text>
+<text x="135.0" y="220" text-anchor="middle" font-size="13" font-weight="400" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">Elasticsearch</text>
+<text x="135.0" y="239" text-anchor="middle" font-size="13" font-weight="400" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">ms – giây</text>
+<rect x="330" y="120" width="190" height="150" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
+<text x="425.0" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Be Vietnam Pro, system-ui, sans-serif">HDFS / Hive</text>
+<text x="425.0" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">lưu phân tán, nhiều năm</text>
+<text x="425.0" y="193" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">Parquet / ORC</text>
+<text x="425.0" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">phân vùng theo ngày</text>
+<rect x="540" y="120" width="190" height="150" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
+<text x="635.0" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Be Vietnam Pro, system-ui, sans-serif">Spark</text>
+<text x="635.0" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">ETL, bảng tổng hợp</text>
+<text x="635.0" y="193" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">hành vi, xu hướng</text>
+<text x="635.0" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">batch và streaming</text>
+<rect x="750" y="120" width="190" height="150" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
+<text x="845.0" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Be Vietnam Pro, system-ui, sans-serif">Presto / Trino</text>
+<text x="845.0" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">truy vấn SQL phân tán</text>
+<text x="845.0" y="193" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">nhiều nguồn</text>
+<text x="845.0" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">giây – phút</text>
+<rect x="960" y="120" width="190" height="150" rx="14" fill="#0b3b3c" stroke="#0b3b3c" stroke-width="2"/>
+<text x="1055.0" y="150" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="Be Vietnam Pro, system-ui, sans-serif">Superset</text>
+<text x="1055.0" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">dashboard, báo cáo</text>
+<text x="1055.0" y="193" text-anchor="middle" font-size="13" font-weight="400" fill="#bfe5da" font-family="Be Vietnam Pro, system-ui, sans-serif">cảnh báo bất thường</text>
+<path d="M230,170 L330,170" fill="none" stroke="#13a37f" stroke-width="4" marker-end="url(#aj)" />
+<text x="280" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e" font-family="Be Vietnam Pro, system-ui, sans-serif">Sqoop</text>
+<path d="M230,215 L330,215" fill="none" stroke="#13a37f" stroke-width="4" marker-end="url(#aj)" />
+<text x="280" y="238" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e" font-family="Be Vietnam Pro, system-ui, sans-serif">Kafka, Flume</text>
+<path d="M520,195 L540,195" fill="none" stroke="#5b7271" stroke-width="2.5" marker-end="url(#a)" />
+<path d="M730,195 L750,195" fill="none" stroke="#5b7271" stroke-width="2.5" marker-end="url(#a)" />
+<path d="M940,195 L960,195" fill="none" stroke="#5b7271" stroke-width="2.5" marker-end="url(#a)" />
+<path d="M1055.0,270 L1055.0,316 L135,316 L135,292" fill="none" stroke="#5b7271" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 6"/>
+<text x="660" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0b2a2c" font-family="Be Vietnam Pro, system-ui, sans-serif">kết quả phân tích, cảnh báo trả về WebDoc hoặc email</text>
+<rect x="20" y="370" width="276" height="92" rx="14" fill="#fff" stroke="#c6d8d3"/>
+<text x="40" y="406" text-anchor="start" font-size="15" font-weight="700" fill="#0f766e" font-family="Be Vietnam Pro, system-ui, sans-serif">Lập lịch</text>
+<text x="40" y="432" text-anchor="start" font-size="13" font-weight="400" fill="#2f4a4b" font-family="Be Vietnam Pro, system-ui, sans-serif">Airflow: đồng bộ, ETL, thử lại</text>
+<rect x="312" y="370" width="276" height="92" rx="14" fill="#fff" stroke="#c6d8d3"/>
+<text x="332" y="406" text-anchor="start" font-size="15" font-weight="700" fill="#0f766e" font-family="Be Vietnam Pro, system-ui, sans-serif">Bảo mật</text>
+<text x="332" y="432" text-anchor="start" font-size="13" font-weight="400" fill="#2f4a4b" font-family="Be Vietnam Pro, system-ui, sans-serif">LDAP, Kerberos / Ranger, Nginx TLS</text>
+<rect x="604" y="370" width="276" height="92" rx="14" fill="#fff" stroke="#c6d8d3"/>
+<text x="624" y="406" text-anchor="start" font-size="15" font-weight="700" fill="#0f766e" font-family="Be Vietnam Pro, system-ui, sans-serif">Giám sát</text>
+<text x="624" y="432" text-anchor="start" font-size="13" font-weight="400" fill="#2f4a4b" font-family="Be Vietnam Pro, system-ui, sans-serif">Prometheus, Grafana</text>
+<rect x="896" y="370" width="276" height="92" rx="14" fill="#fff" stroke="#c6d8d3"/>
+<text x="916" y="406" text-anchor="start" font-size="15" font-weight="700" fill="#0f766e" font-family="Be Vietnam Pro, system-ui, sans-serif">Triển khai</text>
+<text x="916" y="432" text-anchor="start" font-size="13" font-weight="400" fill="#2f4a4b" font-family="Be Vietnam Pro, system-ui, sans-serif">Docker Compose; một máy hoặc cụm</text>
+<text x="600" y="500" text-anchor="middle" font-size="13" font-weight="400" fill="#5b7271" font-family="Be Vietnam Pro, system-ui, sans-serif">Đồng bộ: log và lịch sử tìm kiếm theo thời gian gần thực; tài liệu, người dùng theo giờ; toàn bộ lịch sử ban đêm</text>
+</svg>

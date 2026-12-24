@@ -217,7 +217,7 @@ def build_webdoc():
     body = page_hero('WebDoc Genadata: nền tảng tài liệu và AI Agent cho tổ chức',
                      'Một kho tài liệu và dữ liệu dùng chung cho mọi phòng ban. AI Agent đọc hồ sơ, hỏi đáp có trích dẫn, phân tích số liệu, bóc tách bản vẽ, biểu mẫu và đề xuất sửa dữ liệu, luôn trong đúng phạm vi quyền của từng người. Mọi thay đổi dữ liệu đều qua người duyệt. Dùng cho cơ quan hành chính, trường học, doanh nghiệp và đơn vị quản lý hạ tầng.',
                      [('index.html', 'Trang chủ'), ('san-pham.html', 'Sản phẩm'), (None, 'WebDoc Genadata')],
-                     '<div class="actions"><a class="btn btn-primary" href="#nang-luc">Xem năng lực AI</a><a class="btn btn-ghost" href="#ky-thuat">Kỹ thuật bên trong</a><a class="btn btn-ghost" href="#cau-chuyen">Minh họa triển khai</a></div>')
+                     '<div class="actions"><a class="btn btn-primary" href="#nang-luc">Xem năng lực AI</a><a class="btn btn-ghost" href="#ky-thuat">Kỹ thuật bên trong</a><a class="btn btn-ghost" href="#big-data">Big Data</a><a class="btn btn-ghost" href="#cau-chuyen">Minh họa triển khai</a></div>')
     body += section(head('Bài toán chung của các tổ chức', 'Tài liệu đã được lưu và tìm được, nhưng cán bộ vẫn phải tự đọc từng tệp, tự đối chiếu số liệu giữa các văn bản và tự tổng hợp báo cáo.') + cards([
         ('Hồ sơ, tài liệu', 'Nhiều, khó đối chiếu', 'Công văn, hợp đồng, biên bản, hồ sơ chuyên môn, bản vẽ, biểu mẫu; nhiều bản scan cũ, mờ, nghiêng; nhiều phiên bản của cùng một văn bản.', None, None),
         ('Số liệu', 'Nằm ở nhiều nơi', 'CSDL nghiệp vụ, phần mềm kế toán, bảng Excel cũ, tài liệu giấy; nhiều chỗ lệch nhau, không rõ bản nào là chính thức.', None, None),
@@ -348,6 +348,39 @@ def build_webdoc():
         ('GENAlytic', 'Tạo nội dung từ tài liệu', 'Ghi chú AI, tóm tắt, slide tóm tắt, tự ghi số hiệu và ngày ban hành của văn bản được dùng.', None, None),
     ]))
 
+    body += section(head('Lớp phân tích Big Data', 'WebDoc lo việc hằng ngày: nhập liệu, tìm nhanh, phân quyền, phản hồi trong mili giây. Khi dữ liệu tích lũy nhiều năm, nhiều đơn vị, hàng triệu đến hàng tỷ bản ghi, phần phân tích được tách sang một lớp Big Data riêng để không làm chậm người dùng. WebDoc là nguồn dữ liệu chuẩn; lớp Big Data tổng hợp, tìm xu hướng, phát hiện bất thường rồi trả kết quả về WebDoc.') +
+        '<figure class="figure"><img src="assets/img/bigdata-luong.svg" width="1200" height="520" loading="lazy" alt="Sơ đồ: dữ liệu từ WebDoc (PostgreSQL, Elasticsearch) qua Sqoop, Kafka, Flume vào HDFS/Hive, Spark xử lý, Presto truy vấn, Superset hiển thị dashboard; kết quả trả về WebDoc. Bên dưới: Airflow, LDAP/Kerberos, Prometheus/Grafana, Docker Compose."></figure>' +
+        '<h3 class="kb-group" style="margin-top:44px">Lớp Big Data trả lời những câu hỏi gì</h3>' + cards([
+            ('Thống kê', 'Tổng hợp nhiều chiều', 'Khối lượng tài liệu theo phòng ban, loại, quý; dung lượng theo loại và cấp độ bảo mật; tốc độ tăng theo tháng; số ngày trung bình từ khi tạo đến khi hoàn thành.', None, None),
+            ('An toàn', 'Bất thường và rủi ro', 'Ngày có lượt truy cập vượt ba độ lệch chuẩn; tài liệu mật bị mở dồn dập hoặc từ địa chỉ ngoài mạng nội bộ; người dùng mở tài liệu ngoài mức quyền được giao.', None, None),
+            ('Khai thác', 'Sử dụng và cộng tác', 'Tài liệu được dùng nhiều nhất; tài liệu được ba phòng ban trở lên dùng lại; tài liệu sửa nhiều phiên bản trong 24 giờ; mức cộng tác liên phòng; số người xem xét, phê duyệt.', None, None),
+        ]) + '<div style="margin-top:28px"></div>' + rows([
+            ('Đồng bộ dữ liệu', '<p>Nhật ký và lịch sử tìm kiếm đi theo dòng (Kafka) để phát hiện bất thường gần thời gian thực; tài liệu, người dùng đồng bộ theo giờ (Sqoop); toàn bộ lịch sử chạy ban đêm; danh mục ít đổi chạy theo tuần. Có thể dùng Change Data Capture (Debezium) để chỉ đồng bộ phần thay đổi. Khi xung đột, dữ liệu WebDoc là chuẩn.</p>'),
+            ('Tối ưu truy vấn', '<p>Lưu dạng cột Parquet / ORC, phân vùng theo năm, tháng để chỉ đọc đúng khoảng thời gian; chia bucket cho cột hay join; đẩy điều kiện lọc xuống tầng lưu trữ; xử lý vector hóa; broadcast join cho bảng nhỏ; lớp đệm Spark cache, Alluxio cho truy vấn lặp lại.</p>'),
+            ('Vận hành', '<p>Airflow lập lịch đồng bộ và ETL, có thử lại và cảnh báo; Prometheus, Grafana theo dõi CPU, RAM, ổ đĩa, phiên CSDL; sao lưu HDFS hằng tuần, mục tiêu khôi phục trong 4 giờ; thêm node khi dung lượng đạt 80%.</p>'),
+            ('Bảo mật', '<p>Đăng nhập Presto và Superset qua LDAP; phân quyền dữ liệu bằng Kerberos, Ranger; Superset sau Nginx có TLS; mã hóa dữ liệu lưu trữ với tài liệu mật; mọi truy vấn đều có nhật ký và đồng bộ ngược về WebDoc khi cần.</p>'),
+        ]) +
+        '<h3 class="kb-group" style="margin-top:44px">Năng lực đã kiểm thử</h3>' + facts([
+            ('Dung lượng lưu trữ tối thiểu, mở rộng thêm node', '5 TB+'),
+            ('Tìm đúng theo metadata, bộ 2 000 tệp', '100%'),
+            ('Tìm đúng theo từ khóa trong PDF, 3 000 văn bản', '> 80%'),
+            ('Tìm kiếm tiếng Việt có dấu và không dấu', '2 kiểu'),
+            ('Triển khai cả hai lớp; 4–5 tuần nếu song song', '≈ 6 tuần'),
+        ]) +
+        '<div class="table-wrap" style="margin-top:28px"><table class="tbl"><thead><tr><th>Cấu hình tham khảo</th><th>CPU</th><th>RAM</th><th>Lưu trữ</th><th>Ghi chú</th></tr></thead><tbody>'
+        '<tr><td><strong>WebDoc (OLTP)</strong></td><td>8–16 vCPU</td><td>32–64 GB</td><td>SSD NVMe 1–2 TB, RAID10</td><td>PostgreSQL HA, Elasticsearch cluster; 2 node active–standby khi cần sẵn sàng cao</td></tr>'
+        '<tr><td><strong>Big Data (OLAP)</strong></td><td>16–32 vCPU mỗi node</td><td>128–256 GB</td><td>HDD ≥ 8 TB + SSD NVMe ≥ 1 TB</td><td>3–5 node trở lên, HDFS nhân bản 3 bản, mạng 10–25 GbE</td></tr>'
+        '<tr><td><strong>Thử nghiệm trên một máy</strong></td><td>16 vCPU</td><td>64 GB</td><td>SSD NVMe 2 TB</td><td>Ubuntu Server 22.04, Docker Compose; GPU tùy chọn khi cần AI/ML, tăng tốc Spark</td></tr>'
+        '</tbody></table></div>' +
+        '''<h3 class="kb-group" style="margin-top:44px">Dashboard trên dữ liệu chạy thử</h3><div class="figs figs--rong">
+<figure><img src="assets/img/bigdata-documents.webp" width="1896" height="955" loading="lazy" alt="Dashboard tài liệu trên Superset: số trang PDF theo người tạo, dung lượng PDF theo ngày, danh sách tệp PDF, số tài liệu theo người tạo và theo ngày lập.">
+<figcaption>Dashboard tài liệu: số trang, dung lượng, số tài liệu theo người tạo và theo ngày. Địa chỉ email người tạo đã được làm mờ.</figcaption></figure>
+<figure><img src="assets/img/bigdata-quan-ly.webp" width="1903" height="943" loading="lazy" alt="Dashboard quản lý trên Superset: cảnh báo truy cập, số lượt mở tài liệu theo giờ trong ngày theo phòng ban, bảng nhật ký mở tài liệu.">
+<figcaption>Dashboard quản lý: cảnh báo truy cập bất thường, lượt mở tài liệu theo giờ và phòng ban, nhật ký ai mở tài liệu nào. Tên người dùng đã được làm mờ.</figcaption></figure>
+<figure><img src="assets/img/bigdata-grafana.webp" width="1827" height="850" loading="lazy" alt="Bảng giám sát Grafana cho PostgreSQL: dữ liệu trả về, phiên rỗi, dữ liệu xóa, tỷ lệ trúng bộ đệm, bộ đệm, xung đột.">
+<figcaption>Giám sát bằng Prometheus và Grafana: phiên kết nối, lượng dữ liệu đọc, tỷ lệ trúng bộ đệm, xung đột của các CSDL.</figcaption></figure>
+</div>''' + chips(['Hadoop HDFS', 'Apache Hive', 'Apache Spark', 'Presto / Trino', 'Apache Superset', 'Apache Sqoop', 'Kafka, Flume', 'Debezium (CDC)', 'Airflow', 'Parquet, ORC', 'Alluxio', 'LDAP, Kerberos, Ranger', 'Nginx', 'Prometheus, Grafana', 'Docker Compose']), mist=True, id='big-data')
+
     body += section(head('Minh họa triển khai', 'Cùng một nền tảng, mỗi tổ chức có tên gọi, giao diện, bộ kỹ năng và danh mục công cụ riêng. Dưới đây là hai giao diện minh họa và câu chuyện một tuần ở công ty cấp thoát nước.') +
         '''<div class="figs figs--rong">
 <figure><img src="assets/img/minh-hoa-cap-thoat-nuoc.webp" width="1664" height="945" loading="lazy" alt="Minh họa giao diện AquaDocs AI cho công ty cấp thoát nước: bảng tổng quan tài liệu, quy trình, công việc, sự kiện; trợ lý AI; tìm kiếm thông minh; báo cáo; màn hình đăng nhập.">
@@ -397,13 +430,13 @@ def build_webdoc():
          '“Báo cáo tuần này về cống phường Đông Sơn.”',
          'Trợ lý nhớ người hỏi phụ trách Đông Sơn, báo cáo theo tuần, đơn vị km; tổng hợp song song CSDL cống, điểm ngập, tiêu thụ nước, tài liệu; một agent khác chấm và yêu cầu viết lại.',
          '12 đoạn Chính thức, 1,205 km; 3 điểm ngập, sâu nhất 70 cm; tiêu thụ 2025: 4 911 241 m³. Mọi số liệu khớp CSDL, có nguồn.'),
-    ]), mist=True, id='cau-chuyen')
+    ]), id='cau-chuyen')
 
     body += section(head('Lộ trình đưa AI Agent vào tổ chức', 'Bắt đầu từ việc rủi ro thấp, mở rộng khi dữ liệu và quy trình đã sẵn sàng. Mỗi giai đoạn đo bằng thời gian xử lý mỗi hồ sơ, tỷ lệ trích xuất đúng, tỷ lệ báo cáo dùng được không cần sửa lớn, số lỗi phân quyền.') + '<div class="narrow">' + steps([
         ('Giai đoạn 1: Hồ sơ và tài liệu', 'Hỏi đáp có trích dẫn; phân loại văn bản, trích metadata; tóm tắt, so sánh phiên bản; nhắc việc, tổng hợp hồ sơ quá hạn; dự thảo báo cáo, văn bản. Chạy được trên kho tài liệu hiện có.'),
         ('Giai đoạn 2: Tích hợp nghiệp vụ', 'Truy vấn CSDL nghiệp vụ để lập báo cáo; so sánh báo giá, hợp đồng; chuẩn bị lệnh công việc; đối chiếu hồ sơ với dữ liệu tài sản; bóc tách bản vẽ, biểu mẫu thành CSDL.'),
         ('Giai đoạn 3: Dữ liệu thời gian thực', 'Phát hiện và điều tra sự cố từ dữ liệu cảm biến; dự báo nguy cơ hư hỏng thiết bị. Cần dữ liệu đáng tin cậy và chuyên gia kiểm chứng; agent hỗ trợ quyết định, không điều khiển thiết bị.'),
-    ]) + '</div>')
+    ]) + '</div>', mist=True)
     body += cta('Bắt đầu từ một buổi demo', 'Lab demo các năng lực trên bộ dữ liệu mô phỏng, rồi khảo sát để chốt loại hồ sơ, nguồn dữ liệu, mức dữ liệu và hạ tầng chạy mô hình nội bộ của đơn vị.', label='Đặt lịch demo')
     out('webdoc.html', page('webdoc.html', 'WebDoc Genadata', 'WebDoc Genadata: nền tảng tài liệu và AI Agent cho tổ chức: hỏi đáp có trích dẫn, phân tích số liệu trong sandbox, bóc tách bản vẽ và biểu mẫu, hàng chờ duyệt; minh họa ở công ty cấp thoát nước.', 'products', body))
 
