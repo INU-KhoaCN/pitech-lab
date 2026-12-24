@@ -217,7 +217,7 @@ def build_webdoc():
     body = page_hero('WebDoc Genadata: nền tảng tài liệu và AI Agent cho tổ chức',
                      'Một kho tài liệu và dữ liệu dùng chung cho mọi phòng ban. AI Agent đọc hồ sơ, hỏi đáp có trích dẫn, phân tích số liệu, bóc tách bản vẽ, biểu mẫu và đề xuất sửa dữ liệu, luôn trong đúng phạm vi quyền của từng người. Mọi thay đổi dữ liệu đều qua người duyệt. Dùng cho cơ quan hành chính, trường học, doanh nghiệp và đơn vị quản lý hạ tầng.',
                      [('index.html', 'Trang chủ'), ('san-pham.html', 'Sản phẩm'), (None, 'WebDoc Genadata')],
-                     '<div class="actions"><a class="btn btn-primary" href="#nang-luc">Xem năng lực AI</a><a class="btn btn-ghost" href="#ky-thuat">Kỹ thuật bên trong</a><a class="btn btn-ghost" href="#cau-chuyen">Câu chuyện cấp thoát nước</a></div>')
+                     '<div class="actions"><a class="btn btn-primary" href="#nang-luc">Xem năng lực AI</a><a class="btn btn-ghost" href="#ky-thuat">Kỹ thuật bên trong</a><a class="btn btn-ghost" href="#cau-chuyen">Minh họa triển khai</a></div>')
     body += section(head('Bài toán chung của các tổ chức', 'Tài liệu đã được lưu và tìm được, nhưng cán bộ vẫn phải tự đọc từng tệp, tự đối chiếu số liệu giữa các văn bản và tự tổng hợp báo cáo.') + cards([
         ('Hồ sơ, tài liệu', 'Nhiều, khó đối chiếu', 'Công văn, hợp đồng, biên bản, hồ sơ chuyên môn, bản vẽ, biểu mẫu; nhiều bản scan cũ, mờ, nghiêng; nhiều phiên bản của cùng một văn bản.', None, None),
         ('Số liệu', 'Nằm ở nhiều nơi', 'CSDL nghiệp vụ, phần mềm kế toán, bảng Excel cũ, tài liệu giấy; nhiều chỗ lệch nhau, không rõ bản nào là chính thức.', None, None),
@@ -348,7 +348,15 @@ def build_webdoc():
         ('GENAlytic', 'Tạo nội dung từ tài liệu', 'Ghi chú AI, tóm tắt, slide tóm tắt, tự ghi số hiệu và ngày ban hành của văn bản được dùng.', None, None),
     ]))
 
-    body += section(head('Minh họa: câu chuyện ở một công ty cấp thoát nước', 'Một tuần mùa mưa ở công ty quản lý thoát nước đô thị: hồ sơ công trình, đoạn cống, hố ga, điểm ngập, trạm bơm, hồ điều hòa. Câu chuyện chạy trên bộ dữ liệu mô phỏng (124 đoạn cống, 131 hố ga, 31 điểm ngập, 19 hồ, 10 hồ sơ scan); số liệu là kết quả kiểm thử, không phải dữ liệu thật của đơn vị nào.') + cau_chuyen([
+    body += section(head('Minh họa triển khai', 'Cùng một nền tảng, mỗi tổ chức có tên gọi, giao diện, bộ kỹ năng và danh mục công cụ riêng. Dưới đây là hai giao diện minh họa và câu chuyện một tuần ở công ty cấp thoát nước.') +
+        '''<div class="figs figs--rong">
+<figure><img src="assets/img/minh-hoa-cap-thoat-nuoc.webp" width="1664" height="945" loading="lazy" alt="Minh họa giao diện AquaDocs AI cho công ty cấp thoát nước: bảng tổng quan tài liệu, quy trình, công việc, sự kiện; trợ lý AI; tìm kiếm thông minh; báo cáo; màn hình đăng nhập.">
+<figcaption>Minh họa: giao diện dành cho công ty cấp thoát nước – quản lý tài liệu, tự động hóa quy trình, trợ lý AI nghiệp vụ, báo cáo và phân tích dữ liệu.</figcaption></figure>
+<figure><img src="assets/img/minh-hoa-co-quan.webp" width="1664" height="945" loading="lazy" alt="Minh họa giao diện PSOps AI cho cơ quan nhà nước: quản lý văn bản, hồ sơ, quy trình công tác, tri thức nghiệp vụ, trợ lý AI, báo cáo thống kê.">
+<figcaption>Minh họa: giao diện dành cho cơ quan nhà nước – văn bản, hồ sơ, quy trình công tác, tri thức nghiệp vụ, trợ lý AI và báo cáo thống kê.</figcaption></figure>
+</div>
+<h3 class="kb-group" style="margin-top:56px">Câu chuyện: một tuần mùa mưa ở công ty cấp thoát nước</h3>
+<p class="lead-sm">Công ty quản lý thoát nước đô thị: hồ sơ công trình, đoạn cống, hố ga, điểm ngập, trạm bơm, hồ điều hòa. Câu chuyện chạy trên bộ dữ liệu mô phỏng (124 đoạn cống, 131 hố ga, 31 điểm ngập, 19 hồ, 10 hồ sơ scan); số liệu là kết quả kiểm thử, không phải dữ liệu thật của đơn vị nào.</p>''' + cau_chuyen([
         ('Sáng thứ Hai', 'Văn thư',
          'Công văn của phường đề nghị kiểm tra ngập trên tuyến phố, bản scan.',
          'OCR, trích cơ quan gửi, nội dung, thời hạn; đề xuất giao phòng Thoát nước, người phụ trách tuyến, hạn xử lý 5 ngày.',
