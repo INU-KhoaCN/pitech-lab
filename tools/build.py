@@ -75,7 +75,25 @@ ACTIVITIES = [
     ('2024', 'cong-bo', 'Công bố', 'Nonlinear Fusion of Multiple Efficient Manifold Rankings in Content-Based Medical Image Retrieval', 'International Symposium on Grids & Clouds (ISGC 2024), Đài Bắc. Proceedings of Science 458.'),
     ('2024', 'cong-bo', 'Công bố', 'Combining EMR Rankings for Multi-Image Queries', 'International Computer Symposium (ICS 2024), Đài Loan.'),
     ('2024', 'cong-bo', 'Công bố', 'Ba báo cáo tại Hội nghị FAIR 2024', 'Học chuẩn hóa đặc trưng ảnh bằng cực đại chuẩn Frobenius; xác định đường F0 của đoạn hữu thanh trong câu tiếng Việt; nhận dạng sản phẩm bằng học sâu kết hợp tri thức ngữ nghĩa.'),
+    ('2025', 'cong-bo', 'Công bố', 'Flexible Vietnamese Typing with Dual Keystrokes', 'Hội nghị quốc gia FAIR 2025, Trường Đại học Công nghiệp Hà Nội, 21–22/8/2025. Lê Phước Lộc, Đào Văn Tuyết, Nguyễn Hữu Thế, Ngô Hoàng Huy, Nguyễn Văn Quyến và cộng sự.'),
+    ('2023', 'cong-bo', 'Công bố', 'Efficient Content-based Image Retrieval Based on Anchor Point Selection in Manifold Ranking with Combined CNN and Low-Level Features', 'Nonlinear Phenomena in Complex Systems (Scopus), 2023.'),
+    ('2021', 'cong-bo', 'Công bố', 'E-Health System Based on Telemedicine Platform and GRID Layer Model', 'Nonlinear Phenomena in Complex Systems (Scopus), 2021.'),
+    ('2020', 'cong-bo', 'Công bố', 'Enhancing the Performance of Manifold Ranking in Image Retrieval using Combined Rank on Low-level Features and Embedded Vectors', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2020.'),
+    ('2020', 'cong-bo', 'Công bố', 'A Modified Efficient Manifold Ranking Algorithm for Large Database Image Retrieval', 'Nonlinear Phenomena in Complex Systems (Scopus), 2020.'),
+    ('2020', 'cong-bo', 'Công bố', 'A New Computational Method for Determining Parameters Representing Fundamental Frequency Contours of Speech Words', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2020.'),
+    ('2020', 'cong-bo', 'Công bố', 'Về hệ luật ngôn ngữ xây dựng toán tử Hint và ứng dụng tăng cường độ tương phản ảnh màu', 'Tạp chí Nghiên cứu Khoa học và Công nghệ Quân sự, 2020 (bài tiếng Việt).'),
+    ('2019', 'cong-bo', 'Công bố', 'Multichannel Image Contrast Enhancement Based on Linguistic Rule-Based Intensificators', 'Applied Soft Computing 76 (2019) 744–762, Elsevier (SCIE, Q1). Ngô Hoàng Huy, Nguyễn Cát Hồ, Nguyễn Văn Quyến. Đề tài NAFOSTED 102.01-2017.06.', 'https://doi.org/10.1016/j.asoc.2018.12.034', 'DOI 10.1016/j.asoc.2018.12.034'),
+    ('2019', 'cong-bo', 'Công bố', 'A Novel Non-Gaussian Feature Normalization Method and its Application in Content Based Image Retrieval', 'Nonlinear Phenomena in Complex Systems (Scopus), 2019.'),
+    ('2019', 'cong-bo', 'Công bố', 'Enhancing Remote Sensing Image Contrast based on Combination of Fuzzy Logic and Local Approach', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2019.'),
+    ('2019', 'cong-bo', 'Công bố', 'Tonal Languages Speech Synthesis Using an Indirect Pitch Markers and the Quantitative Target Approximation Methods', 'Journal of the Belarusian State University. Mathematics and Informatics (Scopus), 2019.'),
+    ('2017', 'cong-bo', 'Công bố', 'Hai bài về tăng cường độ tương phản ảnh màu theo tiếp cận trực tiếp', 'Tạp chí Công nghệ Thông tin và Truyền thông, 2017: phương pháp mới tăng cường độ tương phản ảnh màu theo tiếp cận trực tiếp; xây dựng độ đo thuần nhất và tăng cường độ tương phản dựa trên đại số gia tử.'),
+    ('2017', 'cong-bo', 'Công bố', 'Hai báo cáo tại Hội nghị FAIR X', 'Chuẩn hóa dữ liệu đặc trưng ảnh mức thấp trong truy vấn ảnh theo nội dung; phương pháp hiệu quả xác định điểm đánh dấu cao độ và hồi quy phi tuyến tổng hợp thanh điệu âm tiết tiếng Việt. Nhà xuất bản Khoa học tự nhiên và Công nghệ.'),
+    ('2016', 'cong-bo', 'Công bố', 'Learning Interaction Measure with Relevance Feedback in Image Retrieval', 'Journal of Computer Science and Cybernetics, 2016.'),
+    ('2016', 'cong-bo', 'Sách', 'Lập trình C và hệ thống nhúng', 'Đồng tác giả, 175 trang. Nhà xuất bản Khoa học tự nhiên và Công nghệ, 2016. ISBN 978-604-913-462-3.'),
+    ('2014', 'cong-bo', 'Công bố', 'Hai báo cáo tại Hội nghị FAIR 2014', 'Phương pháp logic mờ phát hiện suy giảm vận tốc xung siêu âm trong bê tông cọc khoan nhồi; mô hình trang trại chăn nuôi thông minh dựa trên kiến trúc hướng dịch vụ và mạng cảm biến không dây. Thái Nguyên, 19–20/6/2014. Ngô Hoàng Huy, Nguyễn Trịnh Nguyên và cộng sự.'),
+    ('2006', 'cong-bo', 'Sách', 'Lập trình Windows với C++', 'Đồng tác giả, 3 tập, 1 300 trang. Nhà xuất bản Giao thông Vận tải, 2006.'),
 ]
+ACTIVITIES.sort(key=lambda a: -int(a[0][:4]))
 
 
 def activity_list(items, list_id=None, show_type=True):
