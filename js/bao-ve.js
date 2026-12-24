@@ -1,3 +1,19 @@
+// Trình duyệt có thể giữ trang cũ tới 10 phút (GitHub Pages đặt vậy). So mã phiên bản của trang
+// với phien-ban.txt mới nhất; khác thì tải lại một lần.
+(async () => {
+  try {
+    const cua = document.querySelector('meta[name="phien-ban"]')?.content;
+    if (!cua || !location.protocol.startsWith('http')) return;
+    const res = await fetch(`phien-ban.txt?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const moi = (await res.text()).trim();
+    if (moi && moi !== cua && sessionStorage.getItem('pb-da-tai') !== moi) {
+      sessionStorage.setItem('pb-da-tai', moi);
+      location.reload();
+    }
+  } catch {}
+})();
+
 // Cài phần kiểm tra chạy nền (sw.js) và tải lại trang khi bản gốc thay đổi.
 (async () => {
   if (!self.CAU_HINH.khoGoc || !('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;

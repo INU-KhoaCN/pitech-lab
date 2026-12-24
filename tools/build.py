@@ -527,6 +527,17 @@ if __name__ == '__main__':
     for f in (build_index, build_research, build_products, build_webdoc, build_poseai, build_face, build_courses,
               build_about, build_team, build_partners, build_activity, build_internship, build_contact, build_404, build_redirects):
         f()
+    # Mã phiên bản = băm toàn bộ nội dung trang, CSS, JS. Ghi vào từng trang và tệp phien-ban.txt;
+    # js/bao-ve.js so hai giá trị để tải lại khi trình duyệt còn giữ bản cũ.
+    import hashlib
+    h = hashlib.sha1()
+    for name in sorted(OUT): h.update(OUT[name].encode())
+    for d in ('css', 'js'):
+        for f in sorted(os.listdir(os.path.join(ROOT, d))):
+            h.update(open(os.path.join(ROOT, d, f), 'rb').read())
+    pb = h.hexdigest()[:12]
+    for name in OUT: OUT[name] = OUT[name].replace('__PHIEN_BAN__', pb)
+    open(os.path.join(ROOT, 'phien-ban.txt'), 'w').write(pb + '\n')
     for name, html in OUT.items():
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8', newline='\n') as fh:
             fh.write(html)

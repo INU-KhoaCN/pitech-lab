@@ -128,6 +128,7 @@ def page(filename, title, desc, current, body, *, full_title=None, extra_head=''
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="phien-ban" content="__PHIEN_BAN__">
 <title>{e(t)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0f766e">
