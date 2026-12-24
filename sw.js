@@ -6,7 +6,9 @@ const { khoGoc, nhanh } = self.CAU_HINH;
 const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com';
 const KHO = 'pitech-lab-ban-goc';
-const HAN = 2 * 60 * 1000; // hỏi GitHub nhiều nhất 2 phút một lần (giới hạn API: 60 lần/giờ mỗi IP)
+// Hỏi lại GitHub sau mỗi 15 giây. Câu hỏi kèm ETag: nếu bản gốc không đổi, GitHub trả 304
+// và lần hỏi đó không bị tính vào giới hạn 60 lần/giờ.
+const HAN = 15 * 1000;
 const GOC = new URL('./', self.location.href);
 const KHOA_DANH_SACH = new URL('__danh-sach__', GOC).href;
 
@@ -37,16 +39,20 @@ async function layDanhSach() {
   if (danhSach && Date.now() - danhSach.luc < HAN) return danhSach;
   dangLay ??= (async () => {
     try {
-      const res = await fetch(`${API}/repos/${khoGoc}/git/trees/${encodeURIComponent(nhanh)}?recursive=1`, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+      const headers = danhSach?.etag ? { 'If-None-Match': danhSach.etag } : {};
+      const res = await fetch(`${API}/repos/${khoGoc}/git/trees/${encodeURIComponent(nhanh)}?recursive=1`, { cache: 'no-store', headers, signal: AbortSignal.timeout(6000) });
+      if (res.status === 304 && danhSach) { danhSach.luc = Date.now(); throw null; }
       if (!res.ok) throw new Error(`GitHub trả về HTTP ${res.status}`);
       const cay = await res.json();
       const tep = Object.fromEntries(cay.tree.filter((x) => x.type === 'blob').map((x) => [x.path, x.sha]));
       if (cay.truncated || !tep['index.html']) throw new Error('Danh sách bản gốc không đầy đủ');
-      danhSach = { phienBan: cay.sha, tep, luc: Date.now() };
+      danhSach = { phienBan: cay.sha, tep, luc: Date.now(), etag: res.headers.get('ETag') };
       await donKho(kho, tep);
     } catch (err) {
-      console.warn('Không lấy được danh sách bản gốc:', err.message);
-      if (danhSach) danhSach.luc = Date.now() - HAN + 60000; // thử lại sau 1 phút
+      if (err) {
+        console.warn('Không lấy được danh sách bản gốc:', err.message);
+        if (danhSach) danhSach.luc = Date.now() + 60000; // GitHub lỗi hoặc hết lượt: dùng bản đã lưu, thử lại sau
+      }
     }
     if (danhSach) await kho.put(KHOA_DANH_SACH, new Response(JSON.stringify(danhSach)));
   })().finally(() => { dangLay = null; });

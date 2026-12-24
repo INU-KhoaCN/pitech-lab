@@ -19,7 +19,7 @@
       if (hienTai && moi && moi.phienBan !== hienTai.phienBan) location.reload();
       hienTai ??= moi;
     };
-    setInterval(theoDoi, 30000);
+    setInterval(theoDoi, 20000);
     document.addEventListener('visibilitychange', theoDoi);
   } catch (err) { console.warn('Không bật được phần tự lấy lại nội dung:', err); }
 })();
