@@ -19,6 +19,7 @@
     "Hoạt động nghiên cứu khoa học": "nghien-cuu.html",
     "Sản phẩm phần mềm": "san-pham.html",
     "Thực tập CNTT": "training-software-development.html",
+    "Đào tạo": "dao-tao.html",
     "Các sự kiện": "blog.html",
     "Liên hệ": "contact.html",
   };

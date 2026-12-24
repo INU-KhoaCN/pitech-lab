@@ -29,7 +29,9 @@ Dùng hosting khác thì chép toàn bộ tệp lên đó và vẫn giữ repo G
 | `team.html` | Đội ngũ |
 | `doi-tac.html` | Đối tác |
 | `nghien-cuu.html` | Hoạt động nghiên cứu khoa học |
-| `san-pham.html`, `face-recognition.html` | Sản phẩm phần mềm |
+| `san-pham.html` | Sản phẩm phần mềm |
+| `webdoc.html`, `genadata.html`, `poseai.html`, `face-recognition.html` | Trang chi tiết từng sản phẩm |
+| `dao-tao.html` | Đào tạo Kỹ sư AI, khóa học ứng dụng |
 | `training-software-development.html` | Thực tập CNTT |
 | `blog.html`, `blog-detail.html` | Các sự kiện, bài viết |
 | `contact.html` | Liên hệ |
