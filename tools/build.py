@@ -327,7 +327,7 @@ def build_courses():
                             rows([(t, f'<p>{e(b)}</p>') for t, b in c['why']]), mist=True)
         elif c.get('why'):
             body += section(head('Ba mảng kỹ năng') + cards([('', t, e(b), None, None) for t, b in c['why']]), mist=True)
-        mods = ''.join(f'<div class="module"><div><h3>{e(t)}</h3><p class="src">{e(src)}</p></div><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul></div>'
+        mods = ''.join(f'<div class="module"><div><h3>{e(t)}</h3>' + (f'<p class="src">{e(src)}</p>' if src else '') + '</div><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul></div>'
                        for t, src, items in c['modules'])
         body += section(head('Nội dung chi tiết') + mods, id='noi-dung')
         if c.get('projects'):

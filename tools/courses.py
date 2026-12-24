@@ -18,7 +18,7 @@ COURSES = [
       ('Kiểm định, hồi quy, VaR, Monte Carlo', 'Đánh giá mô hình, kiểm định A/B, đo rủi ro tài chính.'),
     ],
     modules=[
-      ('Học phần 1. Giải tích và Đại số tuyến tính', 'Đề cương học phần 10308101', [
+      ('Học phần 1. Giải tích và Đại số tuyến tính', '', [
         'Các tập số và số phức; ánh xạ, hàm số; dãy số, chuỗi số và giới hạn theo ngôn ngữ epsilon–delta',
         'Đạo hàm, vi phân, khảo sát cực trị và tối ưu hàm một biến; nguyên hàm và tích phân một lớp',
         'Hàm nhiều biến: đạo hàm riêng, vi phân toàn phần, quy tắc dây chuyền, gradient, đạo hàm theo hướng, ma trận Hessian',
@@ -27,7 +27,7 @@ COURSES = [
         'Ánh xạ tuyến tính và ma trận; hệ phương trình, khử Gauss, hạng và định lý hạng – số chiều',
         'Bốn không gian cơ bản của ma trận (theo Gilbert Strang); định thức, trị riêng, vector riêng; ma trận Hermitian và Unitary',
       ]),
-      ('Học phần 2. Toán rời rạc và Toán cho AI', 'Đề cương học phần 10308102', [
+      ('Học phần 2. Toán rời rạc và Toán cho AI', '', [
         'Logic mệnh đề, vị từ, lượng từ và suy luận; tập hợp, quan hệ, ánh xạ',
         'Số học: chia hết, số nguyên tố, thuật toán Euclid; hệ đếm và phép toán modulo dùng trong mật mã',
         'Đại số Boolean, cổng logic, mạch tổ hợp (bộ cộng, bộ chọn); quy nạp và đệ quy',
@@ -36,7 +36,7 @@ COURSES = [
         'Toán cho AI: phân rã trị riêng, SVD, PCA; khoảng cách Euclidean, Manhattan, Cosine',
         'Embedding, Vector Database, tìm láng giềng gần nhất (KNN, ANN); hàm mất mát, Gradient Descent; neuron nhân tạo',
       ]),
-      ('Học phần 3. Xác suất, Thống kê và Toán tài chính', 'Đề cương học phần 10308103', [
+      ('Học phần 3. Xác suất, Thống kê và Toán tài chính', '', [
         'Xác suất có điều kiện, công thức xác suất đầy đủ và công thức Bayes',
         'Đại lượng ngẫu nhiên, kỳ vọng, phương sai; các phân phối Bernoulli, nhị thức, Poisson, đều, mũ, chuẩn',
         'Hiệp phương sai, hệ số tương quan; luật số lớn và định lý giới hạn trung tâm',
@@ -103,21 +103,21 @@ COURSES = [
     facts=[('Cấu trúc', '4 học phần'), ('Công cụ', 'scikit-learn, PyTorch, Hugging Face, Ollama'), ('Thực hành', 'Huấn luyện mô hình nhỏ từ đầu, tinh chỉnh LoRA'), ('Học trước', 'Khóa 01 và 02, Python')],
     why=[],
     modules=[
-      ('Học phần 1. Nhập môn Học máy và Học sâu', 'Đề cương học phần 10308204', [
+      ('Học phần 1. Nhập môn Học máy và Học sâu', '', [
         'Bài toán và quy trình học máy; tiền xử lý dữ liệu, đặc trưng',
         'Hồi quy tuyến tính, hồi quy logistic, gradient descent, điều chuẩn; kNN, cây quyết định, SVM',
         'Đánh giá mô hình: độ đo, quá khớp, kiểm định chéo, chọn siêu tham số',
         'Học tập hợp (rừng ngẫu nhiên, boosting); phân cụm, giảm chiều, phát hiện bất thường',
         'Mạng nơ-ron, lan truyền ngược, huấn luyện mạng sâu với PyTorch; CNN, RNN, LSTM; giới thiệu Transformer và học chuyển giao',
       ]),
-      ('Học phần 2. Học sâu nâng cao và Mô hình sinh', 'Đề cương học phần 10308355', [
+      ('Học phần 2. Học sâu nâng cao và Mô hình sinh', '', [
         'Tối ưu hóa và chính quy hóa mạng sâu; CNN, RNN, Transformer, Vision Transformer',
         'Học biểu diễn và học tự giám sát',
         'Mô hình sinh: VAE, GAN, mô hình khuếch tán',
         'Tinh chỉnh mô hình tiền huấn luyện; sinh ảnh từ văn bản; mô hình sinh đa phương thức',
         'Đánh giá mô hình sinh, dữ liệu tổng hợp, bản quyền và deepfake',
       ]),
-      ('Học phần 3. Các mô hình ngôn ngữ lớn', 'Đề cương học phần 10308209', [
+      ('Học phần 3. Các mô hình ngôn ngữ lớn', '', [
         'Nguyên lý dự đoán token tiếp theo; token hóa, embedding, cửa sổ ngữ cảnh, Transformer, cơ chế chú ý, RLHF',
         'Phân loại mô hình: encoder, decoder, encoder – decoder; mô hình đóng, mô hình mở, chạy cục bộ; MoE, VLM, SLM',
         'Quy trình 5 giai đoạn: tiền huấn luyện, SFT, căn chỉnh (DPO, PPO, GRPO), LoRA, gọi công cụ kèm suy luận',
@@ -126,7 +126,7 @@ COURSES = [
         'Lượng tử hóa, chưng cất; chạy LLM cục bộ bằng Ollama, llama.cpp, LM Studio',
         'Prompt, tham số sinh, đầu ra có cấu trúc; RAG với FAISS, Chroma, tìm kiếm lai, xếp hạng lại; chống ảo giác',
       ]),
-      ('Học phần 4. Xử lý ngôn ngữ tự nhiên', 'Đề cương học phần 10308356', [
+      ('Học phần 4. Xử lý ngôn ngữ tự nhiên', '', [
         'Tiền xử lý văn bản, token và chi phí sử dụng AI; biểu diễn văn bản và mô hình ngôn ngữ',
         'Phân lớp, trích xuất thông tin, tóm tắt, hỏi đáp; taxonomy và ontology',
         'Phân đoạn theo ngữ nghĩa, phát hiện trùng lặp ngữ nghĩa giữa hai văn bản',
@@ -198,14 +198,14 @@ COURSES = [
     facts=[('Cấu trúc', '3 chương, đồ án nhóm'), ('Công cụ', 'LLM API, mô hình mở, MCP, LangGraph'), ('Đánh giá', 'Thực hành giữa kỳ và seminar đồ án'), ('Học trước', 'Khóa 03')],
     why=[],
     modules=[
-      ('Chương 1. Nền tảng lập trình tác nhân với LLM', 'Đề cương học phần 10308309', [
+      ('Chương 1. Nền tảng lập trình tác nhân với LLM', '', [
         'Agent và workflow, mức độ tự chủ; nguyên tắc thử một agent trước khi dùng nhiều agent',
         'API của LLM; đầu ra có cấu trúc (JSON schema, Pydantic); mô hình mở chạy cục bộ',
         'Context engineering và ngân sách ngữ cảnh; gọi công cụ',
         'Mẫu thiết kế: ReAct, lập kế hoạch – thực thi, tự phản tư, định tuyến',
         'Thực hành: tự viết vòng lặp ReAct và bộ lắp ráp ngữ cảnh có báo cáo ngân sách',
       ]),
-      ('Chương 2. Framework, MCP, Skill, RAG nâng cao và hệ đa agent', 'Đề cương học phần 10308309', [
+      ('Chương 2. Framework, MCP, Skill, RAG nâng cao và hệ đa agent', '', [
         'Hệ sinh thái: coding agent, agent cá nhân, copilot nhúng, low-code, SDK pro-code (LangGraph, OpenAI Agents SDK, Claude Agent SDK, Google ADK, Microsoft Agent Framework)',
         'MCP: host – client – server; tools, resources, prompts; JSON-RPC 2.0; tự viết server và client, kiểm tra bằng MCP Inspector; so sánh với A2A',
         'Chuẩn Agent Skills (SKILL.md, scripts, references), nạp lũy tiến, phân biệt skill – tool – MCP – AGENTS.md',
@@ -213,7 +213,7 @@ COURSES = [
         'RAG nâng cao: BM25 + vector, RRF, xếp hạng lại, GraphRAG, RAG tự sửa; đo Recall@k, nDCG',
         'Bộ nhớ ba tầng (working, episodic, semantic); hệ đa agent bàn giao có kiểu dữ liệu, đối chứng với một agent + skill',
       ]),
-      ('Chương 3. Triển khai tác nhân trong doanh nghiệp', 'Đề cương học phần 10308309', [
+      ('Chương 3. Triển khai tác nhân trong doanh nghiệp', '', [
         'Kiến trúc tham chiếu 5 lớp: dữ liệu – tri thức, ngữ cảnh – nền tảng agent – quản trị agent – quyết định; bảo vệ dữ liệu và tuân thủ',
         'Tổ chức cổng MCP, danh mục, phân quyền, nhật ký; thư viện skill có phiên bản và quy trình duyệt',
         'Đánh giá: bộ chấm điểm ba phần (tập phát triển, tập kiểm tra độc lập, tập an toàn), đánh giá hành trình, cổng CI',
