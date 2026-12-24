@@ -182,8 +182,7 @@ html[data-theme="dark"] .hero, html[data-theme="dark"] .page-hero { background:
   linear-gradient(115deg, #0a1716 0%, #0e2624 55%, #0f2a2f 100%); }
 .dot-accent { color: var(--cobalt); }
 .hero-art { margin: 0; position: relative; display: grid; place-items: center; }
-.hero-art img { width: min(100%, 560px); height: auto; filter: drop-shadow(0 30px 40px rgba(11, 42, 44, .22)); }
-.hero-art::after { content: ""; position: absolute; bottom: 4%; left: 22%; right: 22%; height: 26px; background: radial-gradient(ellipse, rgba(11, 42, 44, .18), transparent 70%); z-index: -1; }
+.hero-art img { width: min(100%, 580px); height: auto; }
 .hero .btn-primary { padding-left: 28px; padding-right: 24px; }
 
 /* Thẻ hướng nghiên cứu có ảnh */

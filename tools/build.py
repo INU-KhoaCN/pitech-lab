@@ -108,7 +108,7 @@ def build_index():
     <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>2</strong> đề tài cấp quốc gia và cấp Bộ đang tham gia</li>
   </ul>
 </div>
-<figure class="hero-art"><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Hình khối 3D dạng nút ba lá có gân, màu xanh ngọc" fetchpriority="high"></figure>
+<figure class="hero-art"><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Hình khối 3D nút ba lá bằng thủy tinh xanh ngọc, có rãnh chạy dọc thân" fetchpriority="high"></figure>
 </div></section>'''
 
     dirs = ''.join(f'<a class="dir-card" href="nghien-cuu.html#{d["id"]}"><div class="dir-media t{i}"><span class="n">0{i}</span>'
