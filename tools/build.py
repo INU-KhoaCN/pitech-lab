@@ -57,13 +57,16 @@ DIRECTIONS = [
 ]
 
 ACTIVITIES = [
+    ('2026', 'cong-bo', 'Công bố', 'Towards Open-Set Dermatology Image Recognition: Training-Free Manifold Ranking and Class Re-Ranking on Frozen DINOv2 Features', 'Hội nghị quốc tế CSA 2026 (18th International Conference on Computer Science and its Applications), Kitakyushu, Nhật Bản, 27–29/12/2026; có trong chương trình hội nghị. Nguyễn Thanh Ý, Ngô Hoàng Huy, Trần Trung, Ngô Nguyên Khôi, Phạm Thị Ngọc, Lưu Thị Bích Hường, Ngô Hoàng Sơn.', 'http://csa-conference.org/2026/CSA_2026_Programbook_v0.5.pdf', 'Chương trình hội nghị'),
+    ('2026', 'cong-bo', 'Công bố', 'Evaluating Open-Weight Language Models on Vietnamese High School Knowledge: Effects of Scale, Specialization, and Prompting', 'Đã báo cáo tại ICDSAIA 2026 (2nd International Conference on Data Science, AI and Applications), Hà Nội, 09–10/12/2026, do Trường Đại học Công nghệ Đông Á và University of Salford tổ chức. Vũ Hải Đăng, Ngô Hoàng Huy, Trần Trung, Lưu Thị Bích Hường, Phạm Thị Ngọc.'),
+    ('2026', 'cong-bo', 'Công bố', 'Reliability-Oriented Vietnamese Legal Contradiction Detection via Controlled Data Generation and Cached Embedding Fusion', 'Đã báo cáo tại ICMEET-2026 đồng tổ chức với IC3T-2026 (Springer), Telkom University, Bali, Indonesia, 13–15/10/2026; bài số 33, có giấy chứng nhận báo cáo. Nguyễn Đức Hoàng Phúc, Lưu Văn Sơn, Trang Ha, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Văn Quyến.'),
     ('2026', 'cong-bo', 'Công bố', 'Consensus-Driven Group Recommendation on Sparse Explicit Feedback: A Collaborative Filtering and Choquet–Borda Aggregation Framework', 'Bản thảo arXiv:2603.21012 [cs.IR]. Nguyễn Văn Anh, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Mai Bảo Khánh, Nguyễn Văn Quyến.'),
     ('2026', 'cong-bo', 'Công bố', 'Jaccard-Integrated Collaborative Filtering for Group Recommender Systems Based on the Choquet Fuzzy Integral', 'Hội thảo quốc gia VNICT 2026, Trường Đại học Hà Nội. Phạm Thị Ngọc và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'Efficient Open-Vocabulary Visual Relationship Detection via Semantic Filtering and Greedy Matching', 'Discover Artificial Intelligence (Scopus Q1). Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026, giải Best Paper Award. Phạm Thị Ngọc, Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'Hội nghị ICMEET-2026, giải Best Paper Award. Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
-    ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo trên ResearchGate.'),
+    ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026. Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
     ('2025', 'cong-bo', 'Công bố', 'Investigating Security Challenges and Implementing Secure Features in Mobile App Development with React Native and Kotlin', 'IEEE EEE-AM 2025 (Scopus). Phạm Thị Ngọc và cộng sự.'),
     ('2025', 'de-tai', 'Đề tài', 'Ứng dụng AI và Big Data trong đánh giá thể chất sinh viên các trường đại học sư phạm', 'Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED), mã NCUD.10-2025.08, từ 2025. Các thành viên Lab tham gia nghiên cứu; sản phẩm PoseAI phát triển từ đề tài này.'),
@@ -77,9 +80,11 @@ ACTIVITIES = [
 
 def activity_list(items, list_id=None, show_type=True):
     lis = []
-    for year, typ, label, title, body in items:
+    for it in items:
+        year, typ, label, title, body = it[:5]
         t = f'<span class="type">{label}</span>' if show_type else ''
-        lis.append(f'<li data-type="{typ}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}</p></div></li>')
+        link = (f' <a href="{it[5]}" target="_blank" rel="noopener">{e(it[6] if len(it) > 6 else "Xem")}</a>') if len(it) > 5 else ''
+        lis.append(f'<li data-type="{typ}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p></div></li>')
     i = f' id="{list_id}"' if list_id else ''
     return f'<ol class="timeline"{i}>' + ''.join(lis) + '</ol>'
 
