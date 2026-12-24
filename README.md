@@ -1,6 +1,6 @@
 # Trang web Pitech Lab
 
-Trang tĩnh chỉ gồm HTML, CSS và JavaScript, dựng từ bản tĩnh của trang PitechLab. Không có máy chủ riêng, không framework, không cần cài đặt.
+Trang tĩnh chỉ gồm HTML, CSS và JavaScript. Không có máy chủ riêng, không framework. Các tệp `.html` được sinh bằng một bộ script Python nhỏ trong `tools/`.
 
 **Xem thử:** mở `index.html` bằng trình duyệt.
 
@@ -25,24 +25,33 @@ Dùng hosting khác thì chép toàn bộ tệp lên đó và vẫn giữ repo G
 | Tệp | Trang |
 | --- | --- |
 | `index.html` | Trang chủ |
-| `about.html` | Giới thiệu, tầm nhìn sứ mệnh |
-| `team.html` | Đội ngũ |
-| `doi-tac.html` | Đối tác |
-| `nghien-cuu.html` | Hoạt động nghiên cứu khoa học |
-| `san-pham.html` | Sản phẩm phần mềm |
-| `webdoc.html` (WebDoc Genadata; `genadata.html` chuyển hướng về đây), `poseai.html`, `face-recognition.html` | Trang chi tiết từng sản phẩm |
-| `dao-tao.html` | Đào tạo Kỹ sư AI, khóa học ứng dụng |
-| `training-software-development.html` | Thực tập CNTT |
-| `blog.html`, `blog-detail.html` | Các sự kiện, bài viết |
+| `nghien-cuu.html` | Ba hướng nghiên cứu |
+| `san-pham.html`, `webdoc.html`, `poseai.html`, `face-recognition.html` | Sản phẩm |
+| `khoa-hoc.html` và `khoa-hoc-*.html` | Danh mục và 6 trang khóa học |
+| `hoat-dong.html` | Công bố và đề tài |
+| `thuc-tap.html` | Thực tập |
+| `about.html`, `team.html`, `doi-tac.html` | Giới thiệu, đội ngũ, đối tác |
 | `contact.html` | Liên hệ |
+| `genadata.html`, `dao-tao.html`, `training-software-development.html`, `blog.html`, `blog-detail.html` | Chuyển hướng từ địa chỉ cũ |
 
-Nội dung nằm trực tiếp trong từng tệp HTML. Ảnh nằm trong `assets/`; nên dùng WebP, cạnh dài không quá 1600 px.
+## Sửa nội dung
 
-Không có máy chủ, nên biểu mẫu Liên hệ và Đăng ký thực tập mở ứng dụng email với nội dung đã điền sẵn, gửi tới địa chỉ `EMAIL` khai báo trong `js/main.js`.
+Không sửa tay các tệp `.html`. Sửa trong `tools/` rồi chạy lại:
 
-Menu được điều khiển bởi bảng `MENU` trong `js/main.js`: thêm trang mới thì thêm tên mục và tệp tương ứng.
+```bash
+python3 tools/build.py
+```
 
-Sửa xong thì commit và push. Người đọc thấy bản mới sau khoảng 10 phút.
+- `tools/build.py`: nội dung từng trang, ba hướng nghiên cứu, danh sách công bố và đề tài (`ACTIVITIES`).
+- `tools/courses.py`: nội dung 6 khóa học và lộ trình.
+- `tools/team_data.py`: lý lịch khoa học các thành viên.
+- `tools/layout.py`: menu, đầu trang, chân trang, thông tin liên hệ.
+
+Giao diện nằm trong `css/site.css` (màu, font, khoảng cách khai báo ở `:root`), tương tác trong `js/site.js`. Font Be Vietnam Pro được lưu sẵn trong `assets/fonts`. Ảnh trong `assets/img`, nên dùng WebP hoặc SVG, cạnh dài không quá 1600 px.
+
+Không có máy chủ, nên biểu mẫu Liên hệ và Đăng ký thực tập mở ứng dụng email với nội dung điền sẵn, gửi tới địa chỉ `LAB_MAIL` khai báo trong `tools/layout.py`.
+
+Sửa xong thì chạy `tools/build.py`, commit và push. Người đọc thấy bản mới sau khoảng 10 phút.
 
 ## Tự lấy lại nội dung khi bị sửa
 

@@ -1,0 +1,166 @@
+// Pitech Lab: menu, chế độ sáng/tối, form gửi qua email, hồ sơ, bộ lọc và hình không gian nhúng.
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* bỏ qua */ } },
+  };
+
+  /* ---------- Sáng / tối ---------- */
+  const root = document.documentElement;
+  $$('.theme-btn').forEach((b) => b.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    store.set('pitech-theme', root.dataset.theme);
+    b.setAttribute('aria-pressed', String(dark));
+    window.dispatchEvent(new Event('themechange'));
+  }));
+
+  /* ---------- Menu ---------- */
+  const menuBtn = $('.menu-btn');
+  menuBtn?.addEventListener('click', () => {
+    const open = document.body.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  const closeAll = (except) => $$('.nav-item.open').forEach((li) => {
+    if (li === except) return;
+    li.classList.remove('open');
+    $('.nav-link', li)?.setAttribute('aria-expanded', 'false');
+  });
+  $$('.nav-item > .nav-link').forEach((btn) => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const li = btn.parentElement;
+    closeAll(li);
+    const open = li.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-item')) closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeAll();
+    if (document.body.classList.contains('menu-open')) { document.body.classList.remove('menu-open'); menuBtn?.setAttribute('aria-expanded', 'false'); menuBtn?.focus(); }
+  });
+
+  /* ---------- Form: soạn email gửi tới Lab (trang tĩnh, không có máy chủ) ---------- */
+  $$('form[data-mailto]').forEach((form) => form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const lines = [];
+    for (const [k, v] of data) {
+      const label = form.querySelector(`[name="${k}"]`)?.dataset.label || k;
+      if (String(v).trim()) lines.push(`${label}: ${v}`);
+    }
+    const subject = (form.dataset.subject || 'Liên hệ Pitech Lab') + (data.get('khoa_hoc') ? ` – ${data.get('khoa_hoc')}` : '');
+    location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    const msg = form.querySelector('.form-status');
+    if (msg) msg.textContent = 'Ứng dụng email của bạn đã mở với nội dung điền sẵn. Bấm Gửi trong ứng dụng email để hoàn tất.';
+  }));
+
+  // Mở từ nút "Đăng ký khóa học": điền sẵn khóa học và chủ đề.
+  const khoa = new URLSearchParams(location.search).get('khoa');
+  const sel = $('#f-khoa_hoc');
+  if (khoa && sel) {
+    if (![...sel.options].some((o) => o.text === khoa)) sel.add(new Option(khoa));
+    sel.value = khoa;
+    const cd = $('#f-chu_de');
+    if (cd) cd.value = 'Đăng ký khóa học';
+  }
+
+  /* ---------- Hồ sơ thành viên ---------- */
+  $$('[data-dialog]').forEach((b) => b.addEventListener('click', () => {
+    const d = document.getElementById(b.dataset.dialog);
+    if (d?.showModal) d.showModal();
+  }));
+  $$('dialog.profile').forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    $('.close', d)?.addEventListener('click', () => d.close());
+  });
+
+  /* ---------- Bộ lọc hoạt động ---------- */
+  $$('.filter').forEach((bar) => {
+    const list = document.getElementById(bar.dataset.for);
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      $$('button', bar).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $$('li', list).forEach((li) => { li.hidden = b.dataset.type !== 'all' && li.dataset.type !== b.dataset.type; });
+    });
+  });
+
+  /* ---------- Không gian nhúng: truy vấn và các láng giềng gần nhất ---------- */
+  const canvas = $('#embed-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rnd = 7;
+  const rand = () => { rnd = (rnd * 16807) % 2147483647; return (rnd - 1) / 2147483646; };
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // Ba cụm nằm trên ba đường cong (đa tạp một chiều), tương ứng ba hướng nghiên cứu.
+  const pts = [];
+  const arcs = [
+    { c: 0, cx: .30, cy: .34, r: .17, a0: 2.6, a1: 5.4 },
+    { c: 1, cx: .70, cy: .40, r: .15, a0: -1.1, a1: 1.9 },
+    { c: 2, cx: .48, cy: .74, r: .19, a0: 3.5, a1: 6.0 },
+  ];
+  arcs.forEach((a) => {
+    for (let i = 0; i < 70; i++) {
+      const t = a.a0 + (a.a1 - a.a0) * rand();
+      pts.push({ c: a.c, x: a.cx + Math.cos(t) * a.r + gauss() * .016, y: a.cy + Math.sin(t) * a.r * .8 + gauss() * .016 });
+    }
+  });
+  const css = () => getComputedStyle(root);
+  let colors;
+  const readColors = () => {
+    const s = css();
+    colors = { c: [s.getPropertyValue('--cobalt').trim(), s.getPropertyValue('--jade').trim(), s.getPropertyValue('--amber').trim()], ink: s.getPropertyValue('--ink').trim(), paper: s.getPropertyValue('--paper').trim() };
+  };
+  readColors();
+  window.addEventListener('themechange', () => { readColors(); if (reduce || !running) draw(performance.now()); });
+
+  let W = 0, H = 0, dpr = 1;
+  const size = () => {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const K = 7;
+  const draw = (t) => {
+    ctx.clearRect(0, 0, W, H);
+    const s = t / 1000;
+    // Điểm truy vấn đi chậm qua cả ba cụm.
+    const q = { x: .5 + Math.cos(s * .23) * .24 + Math.cos(s * .61) * .04, y: .5 + Math.sin(s * .31) * .2 };
+    const d = pts.map((p) => ({ p, d: Math.hypot(p.x - q.x, (p.y - q.y) * H / W) })).sort((a, b) => a.d - b.d);
+    const near = new Set(d.slice(0, K).map((o) => o.p));
+    const qx = q.x * W, qy = q.y * H;
+    ctx.lineWidth = 1.2;
+    d.slice(0, K).forEach(({ p }, i) => {
+      ctx.strokeStyle = colors.c[p.c];
+      ctx.globalAlpha = .75 - i * .07;
+      ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(p.x * W, p.y * H); ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    pts.forEach((p) => {
+      const on = near.has(p);
+      ctx.fillStyle = colors.c[p.c];
+      ctx.globalAlpha = on ? 1 : .55;
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, on ? 4.6 : 3, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = colors.paper; ctx.strokeStyle = colors.ink; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(qx, qy, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = colors.ink;
+    ctx.beginPath(); ctx.arc(qx, qy, 2.4, 0, Math.PI * 2); ctx.fill();
+  };
+  let running = false, raf = 0;
+  const loop = (t) => { draw(t); raf = requestAnimationFrame(loop); };
+  const start = () => { if (reduce || running) return; running = true; raf = requestAnimationFrame(loop); };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  size(); draw(12000);
+  new ResizeObserver(() => { size(); draw(performance.now()); }).observe(canvas);
+  new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(canvas);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+})();
