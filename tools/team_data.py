@@ -144,7 +144,7 @@ PEOPLE = [
       ]),
     ]),
   dict(
-    key='nguyen', name='TS. Nguyễn Trình Nguyên', role='Thành viên',
+    key='nguyen', name='TS. Nguyễn Trịnh Nguyên', role='Thành viên',
     photo=None, initials='NN',
     unit='Giảng viên Khoa Cơ khí – Công nghệ, Trường Đại học Nông Lâm TP. Hồ Chí Minh',
     degree='Tiến sĩ Kỹ thuật cơ khí động lực (2021), Học viện Kỹ thuật Quân sự',

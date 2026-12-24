@@ -328,6 +328,21 @@ dialog.profile::backdrop { background: rgba(10, 16, 28, .55); backdrop-filter: b
 .profile-meta dt { color: var(--muted); }
 .profile-meta dd { margin: 0; }
 
+/* Thành viên: mỗi người một hàng rộng */
+.members { display: grid; gap: clamp(20px, 3vw, 32px); }
+.member { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(20px, 4vw, 48px); align-items: start; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 3vw, 32px); }
+.member-visual img, .member-initials { width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; object-fit: cover; object-position: top; background: #fff; border: 1px solid var(--line); }
+.member-initials { display: grid; place-items: center; font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); font-weight: 700; color: var(--cobalt); background: linear-gradient(140deg, #e8f7f2, #cdeee3 60%, #d5ecf5); letter-spacing: .02em; }
+html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #123a35, #0f2a2f); }
+.member .role { color: var(--cobalt); font-weight: 600; margin: 0 0 4px; }
+.member h3 { font-size: var(--step-3); letter-spacing: -.02em; }
+.member .unit { color: var(--ink-2); font-size: var(--step-1); margin: 8px 0 14px; }
+.member .bio { color: var(--ink-2); margin: 0; }
+@media (max-width: 760px) {
+  .member { grid-template-columns: 1fr; }
+  .member-visual { max-width: 220px; }
+}
+
 /* ---------- Activities ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .timeline li { margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px 32px; padding: 20px 0; border-bottom: 1px solid var(--line); }

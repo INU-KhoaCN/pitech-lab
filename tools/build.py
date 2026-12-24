@@ -139,7 +139,7 @@ def build_index():
 <img src="{leader['photo']}" width="900" height="1200" loading="lazy" alt="Chân dung TS. Ngô Hoàng Huy">
 <div><span class="kicker">Đội ngũ</span><h2 style="margin-top:6px">{e(leader['name'])}</h2><p class="role">Trưởng Lab</p>
 <p>{e(leader['unit'])}. {e(leader['bio'])}</p>
-<p class="muted">Cùng các thành viên: TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trình Nguyên.</p>
+<p class="muted">Cùng các thành viên: TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trịnh Nguyên.</p>
 <div class="actions"><a class="btn btn-ghost" href="team.html">Xem lý lịch khoa học</a></div></div></div>''', mist=True)
 
     recent = section(head('Công bố và đề tài gần đây') + activity_list(ACTIVITIES[:6]) +
@@ -401,15 +401,16 @@ def build_team():
 <button class="btn btn-primary" type="button" data-dialog="hoso-0">Xem lý lịch khoa học</button></div></div>''')
     people = ''
     for i, p in enumerate(PEOPLE[1:], start=1):
-        av = (f'<img class="avatar" src="{p["face"]}" width="64" height="64" alt="" loading="lazy">' if p.get('face')
-              else f'<span class="avatar" aria-hidden="true">{p["initials"]}</span>')
-        people += (f'<article class="card person">{av}<div>'
-                   f'<h3>{e(p["name"])}</h3><p class="role">{e(p["role"])}</p><p class="unit">{e(p["unit"])}</p>'
-                   f'{chips(p["tags"][:4])}<p style="margin-top:16px"><button class="btn btn-ghost btn-sm" type="button" data-dialog="hoso-{i}">Xem lý lịch khoa học</button></p></div></article>')
-    body += section(head('Thành viên') + f'<div class="grid g2">{people}</div>', mist=True)
+        vis = (f'<img src="{p["photo"]}" width="900" height="1200" loading="lazy" alt="Chân dung {e(p["name"])}">' if p.get('photo')
+               else f'<div class="member-initials" aria-hidden="true">{p["initials"]}</div>')
+        people += (f'<article class="member"><div class="member-visual">{vis}</div><div class="member-info">'
+                   f'<p class="role">{e(p["role"])}</p><h3>{e(p["name"])}</h3><p class="unit">{e(p["unit"])}</p>'
+                   f'<p class="bio">{e(p["bio"])}</p>{chips(p["tags"])}'
+                   f'<p style="margin-top:20px"><button class="btn btn-ghost" type="button" data-dialog="hoso-{i}">Xem lý lịch khoa học</button></p></div></article>')
+    body += section(head('Thành viên') + f'<div class="members">{people}</div>', mist=True)
     body += ''.join(profile_dialog(i, p) for i, p in enumerate(PEOPLE))
     body += cta('Muốn tham gia Lab?', 'Sinh viên có thể bắt đầu bằng chương trình thực tập; nhà nghiên cứu có thể đề xuất hợp tác.', href='thuc-tap.html', label='Chương trình thực tập')
-    out('team.html', page('team.html', 'Đội ngũ', 'Đội ngũ Pitech Lab: TS. Ngô Hoàng Huy, TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trình Nguyên.', 'about', body))
+    out('team.html', page('team.html', 'Đội ngũ', 'Đội ngũ Pitech Lab: TS. Ngô Hoàng Huy, TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trịnh Nguyên.', 'about', body))
 
 
 def build_partners():
