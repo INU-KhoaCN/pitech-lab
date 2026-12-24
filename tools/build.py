@@ -256,6 +256,10 @@ def build_poseai():
     body += section(head('Xem PoseAI hoạt động', 'Quay màn hình hệ thống với tài khoản sinh viên demo, dài 1 phút 46 giây.') +
                     '<div class="video"><iframe src="https://drive.google.com/file/d/14PNAKhWMgJZb6k8--YeMV6Eh_Uywu-RH/preview" title="Video demo hệ thống PoseAI" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>', id='demo')
     body += section(head('PoseAI trong buổi tập', 'Camera dựng khung xương của người tập; thiết bị cảm biến đo phản hồi của cơ bắp. Hai nguồn dữ liệu được kết hợp để chấm điểm và cảnh báo.') + '''<div class="figs">
+<figure><img src="assets/img/poseai-minh-hoa-squat.svg" width="1200" height="600" loading="lazy" alt="Minh họa: sinh viên tập squat trước laptop; camera dựng khung xương, đo góc gối 92 độ, màn hình hiện 12 lần và 92 điểm.">
+<figcaption>Minh họa: sinh viên tập squat trước webcam. PoseAI đo góc gối, đếm số lần, chấm điểm và gợi ý chỉnh tư thế ngay trên màn hình.</figcaption></figure>
+<figure><img src="assets/img/poseai-minh-hoa-cam-bien.svg" width="1200" height="600" loading="lazy" alt="Minh họa: sinh viên tập lunge, đeo cảm biến EMG trên đùi và cảm biến quán tính ở cổ tay, chân trước đặt trên bàn đo lực; bảng bên cạnh hiện tín hiệu cơ, nhịp tim và lực chân.">
+<figcaption>Minh họa: cảm biến trên đùi đo phản hồi của cơ, cảm biến ở cổ tay đo chuyển động, bàn đặt chân đo lực. Dữ liệu được kết hợp với khung xương từ camera.</figcaption></figure>
 <figure><img src="assets/img/poseai-plank.webp" width="1400" height="700" loading="lazy" alt="Người tập giữ tư thế plank, các điểm mốc ở đầu, vai, khuỷu tay, cổ tay, hông, gối và cổ chân được nối thành khung xương.">
 <figcaption>Plank: PoseAI dựng khung xương từ camera và kiểm tra vai, hông, gối, cổ chân có nằm trên một đường thẳng.</figcaption></figure>
 <figure><img src="assets/img/poseai-thiet-bi.webp" width="1400" height="700" loading="lazy" alt="Bộ thiết bị đo gồm bàn đặt chân gắn cảm biến, hộp xử lý tín hiệu bằng nhôm và cáp USB.">
