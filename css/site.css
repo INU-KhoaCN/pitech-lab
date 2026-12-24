@@ -308,6 +308,7 @@ html[data-theme="dark"] .hero, html[data-theme="dark"] .page-hero { background:
 .leader .role { color: var(--cobalt); font-weight: 600; margin: 6px 0 16px; }
 .person { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start; }
 .avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.15rem; color: var(--cobalt); background: var(--cobalt-soft); border: 1px solid var(--line); }
+img.avatar { object-fit: cover; object-position: top; padding: 0; }
 .person h3 { font-size: var(--step-1); }
 .person .role { color: var(--cobalt); font-weight: 600; font-size: .9rem; margin: 2px 0 8px; }
 .person .unit { color: var(--ink-2); font-size: .93rem; margin: 0 0 12px; }

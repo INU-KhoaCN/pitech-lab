@@ -40,6 +40,43 @@ PEOPLE = [
       ('Giảng dạy và hướng dẫn', 'text', 'Giảng dạy Trí tuệ nhân tạo, Phân tích dữ liệu, Khoa học dữ liệu, Lập trình Web, Lập trình hệ nhúng, Thiết kế và triển khai phần mềm, Thuật toán. Hướng dẫn chính 2 tiến sĩ CNTT (bảo vệ năm 2024 và 2025) về truy vấn ảnh và xếp hạng đa tạp; đang hướng dẫn 2 nghiên cứu sinh về truy vấn ảnh theo nội dung và hệ gợi ý nhóm.'),
     ]),
   dict(
+    key='trung', name='TS. Trần Trung', role='Giám đốc giải pháp',
+    photo='assets/img/team-tran-trung.webp', face='assets/img/team-tran-trung-mat.webp', initials='TT',
+    unit='Tổ trưởng Khoa học Dữ liệu, Khoa Điện toán và Công nghệ số Năng lượng, Trường Đại học Điện lực',
+    degree='Tiến sĩ Khoa học máy tính (2020), Trường Đại học Công nghệ Thông tin, ĐHQG TP. Hồ Chí Minh',
+    bio='Nghiên cứu và phát triển hệ thống thông tin tích hợp trí tuệ nhân tạo và an ninh an toàn: điện toán đám mây và phòng thực hành ảo, DevSecOps, tích hợp mô hình ngôn ngữ lớn vào bài toán thực tế, thị giác máy tính với từ vựng mở, phát hiện tấn công mạng và an toàn cho hệ thống dữ liệu lớn. Tại Pitech Lab phụ trách thiết kế giải pháp cho các sản phẩm và dự án.',
+    tags=['Hệ thống tích hợp AI', 'An ninh mạng', 'DevSecOps', 'Điện toán đám mây', 'LLM ứng dụng', 'Thị giác máy tính', 'Big Data'],
+    award='Best Paper Award tại SCI-2026 (Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments) và ICMEET-2026 (A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management).',
+    links=[('ORCID', 'https://orcid.org/0009-0005-9116-0855')],
+    sections=[
+      ('Quá trình công tác', 'list', [
+        '2021 – 2023 · Giảng viên chuyên gia, Khoa Công nghệ Thông tin, Trường Đại học Điện lực',
+        '2023 – nay · Giảng viên, Tổ trưởng Khoa học Dữ liệu, Khoa Điện toán và Công nghệ số Năng lượng, Trường Đại học Điện lực: giảng dạy đại học và sau đại học, biên soạn giáo trình, mở ngành mới, hướng dẫn thạc sĩ và nghiên cứu sinh',
+      ]),
+      ('Học vấn', 'list', [
+        '2007 · Cử nhân tài năng Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên, ĐHQG TP. Hồ Chí Minh',
+        '2012 · Thạc sĩ Khoa học máy tính, Trường Đại học Công nghệ Thông tin, ĐHQG TP. Hồ Chí Minh',
+        '2020 · Tiến sĩ Khoa học máy tính, cùng trường; luận án về tóm tắt văn bản tiếng Việt theo hướng tạo sinh',
+      ]),
+      ('Đề tài', 'list', [
+        'Ứng dụng trí tuệ nhân tạo tối ưu quy trình quản lý, bốc xếp và vận chuyển hàng hóa tại cảng biển Việt Nam (cấp Nhà nước, 2025) · thành viên chính',
+        'Xây dựng hệ thống phòng thực hành ảo phục vụ nghiên cứu của sinh viên CNTT (cấp trường, 2024) · chủ nhiệm',
+        'Xây dựng thử nghiệm một phân đoạn mạng dùng công nghệ điện toán đám mây (cấp cơ sở, 2023) · chủ nhiệm',
+        'Phần mềm hỗ trợ chấm thực tập, đồ án cho sinh viên CNTT (cấp trường, 2023) · thành viên chính',
+        'Sinh văn bản tiếng Anh từ cấu trúc Universal Dependencies; biểu diễn ngữ nghĩa văn bản tiếng Việt (cấp cơ sở, 2020 – 2022) · thành viên chính',
+      ]),
+      ('Công bố tiêu biểu', 'pubs', [
+        ('Efficient Open-Vocabulary Visual Relationship Detection via Semantic Filtering and Greedy Matching', 'Discover Artificial Intelligence, 2026 (Scopus Q1)'),
+        ('Natural Language Generation from Universal Dependencies using Data Augmentation and Pre-Trained Language Models', 'International Journal of Intelligent Information and Database Systems, 2023 (Scopus)'),
+        ('Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'SCI-2026, Best Paper Award'),
+        ('A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'ICMEET-2026, Best Paper Award'),
+        ('Relevance feedback for learned fuzzy fusion of distances over optimized normalized image features', 'ISGC 2024'),
+        ('Parameter Distribution Ensemble Learning for Sudden Concept Drift Detection', 'ACIIDS 2022, Lecture Notes in Artificial Intelligence'),
+      ]),
+      ('Tổng quan công bố', 'text', '2 bài tạp chí Scopus (1 bài Q1), 34 báo cáo hội nghị quốc tế phần lớn thuộc Scopus, 8 báo cáo hội thảo quốc gia và 2 giáo trình đồng tác giả: "Phân tích và trực quan hóa dữ liệu", "Phân tích dữ liệu thương mại điện tử" (NXB Đại học Quốc gia Hà Nội, 2025).'),
+      ('Hướng dẫn', 'text', 'Hướng dẫn chính 1 và hướng dẫn phụ 1 nghiên cứu sinh tại Trường Đại học Điện lực (từ 2025), về phát hiện lỗ hổng và tấn công mạng cho hệ thống Big Data, IoT và về độ đo tương tự cho vector đặc trưng; hướng dẫn 2 học viên đã nhận bằng thạc sĩ.'),
+    ]),
+  dict(
     key='khoi', name='Ngô Nguyên Khôi', role='Kỹ sư nghiên cứu AI',
     photo=None, initials='NK',
     unit='Pitech Lab, Innotech AI Solutions · Quản lý dự án và kỹ sư AI, IcanFarm',

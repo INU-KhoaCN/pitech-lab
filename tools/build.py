@@ -21,9 +21,7 @@ def out(name, html):
     OUT[name] = html
 
 
-for p in PEOPLE:
-    if p.get('photo'):
-        p['photo'] = 'assets/img/team-ngo-hoang-huy.webp'
+PEOPLE[0]['photo'] = 'assets/img/team-ngo-hoang-huy.webp'
 
 # ---------------------------------------------------------------- Dữ liệu dùng chung
 DIRECTIONS = [
@@ -61,7 +59,9 @@ DIRECTIONS = [
 ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'Consensus-Driven Group Recommendation on Sparse Explicit Feedback: A Collaborative Filtering and Choquet–Borda Aggregation Framework', 'Bản thảo arXiv:2603.21012 [cs.IR]. Nguyễn Văn Anh, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Mai Bảo Khánh, Nguyễn Văn Quyến.'),
     ('2026', 'cong-bo', 'Công bố', 'Jaccard-Integrated Collaborative Filtering for Group Recommender Systems Based on the Choquet Fuzzy Integral', 'Hội thảo quốc gia VNICT 2026, Trường Đại học Hà Nội. Phạm Thị Ngọc và cộng sự.'),
-    ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026. Phạm Thị Ngọc và cộng sự.'),
+    ('2026', 'cong-bo', 'Công bố', 'Efficient Open-Vocabulary Visual Relationship Detection via Semantic Filtering and Greedy Matching', 'Discover Artificial Intelligence (Scopus Q1). Trần Trung và cộng sự.'),
+    ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026, giải Best Paper Award. Phạm Thị Ngọc, Trần Trung và cộng sự.'),
+    ('2026', 'cong-bo', 'Công bố', 'A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'Hội nghị ICMEET-2026, giải Best Paper Award. Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
     ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo trên ResearchGate.'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
@@ -139,7 +139,7 @@ def build_index():
 <img src="{leader['photo']}" width="900" height="1200" loading="lazy" alt="Chân dung TS. Ngô Hoàng Huy">
 <div><span class="kicker">Đội ngũ</span><h2 style="margin-top:6px">{e(leader['name'])}</h2><p class="role">Trưởng Lab</p>
 <p>{e(leader['unit'])}. {e(leader['bio'])}</p>
-<p class="muted">Cùng các thành viên: Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trình Nguyên.</p>
+<p class="muted">Cùng các thành viên: TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trình Nguyên.</p>
 <div class="actions"><a class="btn btn-ghost" href="team.html">Xem lý lịch khoa học</a></div></div></div>''', mist=True)
 
     recent = section(head('Công bố và đề tài gần đây') + activity_list(ACTIVITIES[:6]) +
@@ -167,8 +167,8 @@ def build_research():
     body += section(head('Cách Lab làm nghiên cứu', 'Mỗi hướng đi từ một kết quả nền tảng vững chắc đến chuỗi công bố tiếp theo. Tác giả kiểm tra lập luận và chịu trách nhiệm về nội dung công bố.') +
                     '<div class="narrow">' + steps([
                         ('Xây dựng kết quả nền tảng', 'Bài công bố đầu tiên đặt nền cho cả hướng nghiên cứu: phương pháp đề xuất, đầy đủ dữ liệu, cơ sở toán học và thực nghiệm so sánh với các phương pháp hiện có. Bộ mã, dữ liệu và kết quả thực nghiệm được chuẩn hóa để từ đó phát triển các nghiên cứu tiếp theo.'),
-                        ('Các bài tiếp theo', 'Từ kết quả nền tảng, hệ AI Agent hỗ trợ mở rộng: khảo sát tài liệu, xác minh trích dẫn, lập lưới thực nghiệm, chạy song song, thống kê, phân tích ablation và phản biện nội bộ.'),
-                        ('Con người quyết định', 'Tác giả kiểm tra lập luận và chứng minh, chọn kết quả đưa vào bài và chịu trách nhiệm về nội dung. Mục tiêu là tạp chí thuộc danh mục Scopus và Web of Science.'),
+                        ('Mở rộng và liên lĩnh vực', 'Xây dựng các kết quả mở rộng và liên lĩnh vực trên kết quả nền tảng: khảo sát tài liệu, lập lưới thực nghiệm, chạy song song, thống kê, phân tích loại bỏ (ablation) và phản biện nội bộ.'),
+                        ('Kiểm tra và công bố', 'Tác giả kiểm tra lập luận và chứng minh, chọn kết quả đưa vào bài và chịu trách nhiệm về nội dung. Mục tiêu là tạp chí thuộc danh mục Scopus và Web of Science.'),
                     ]) + '</div>', mist=True)
     body += section(head('Công bố gần đây') + activity_list([a for a in ACTIVITIES if a[1] == 'cong-bo'][:5]) + f'<p style="margin-top:20px"><a class="more-link" href="hoat-dong.html">Xem tất cả{ARROW}</a></p>')
     body += cta('Bạn có bài toán cần nghiên cứu?', 'Pitech Lab cùng doanh nghiệp, trường đại học và viện nghiên cứu xây dựng đề tài và thử nghiệm giải pháp.')
@@ -351,7 +351,7 @@ def build_about():
     body += section(f'''<div class="split"><div>{head('Nghiên cứu, sản phẩm và đào tạo đi cùng nhau')}</div><div>
 <p>Kết quả nghiên cứu về tìm kiếm ảnh, hệ gợi ý, hệ đa tác tử và AIoT được đưa vào sản phẩm như WebDoc Genadata và PoseAI. Các sản phẩm đó trở thành nơi học viên thực hành: khóa Kỹ sư AI chạy toàn bộ bài tập trên WebDoc Genadata.</p>
 <p>Lab tham gia các đề tài của Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED) và đề tài cấp Bộ, công bố tại các tạp chí, hội nghị trong nước và quốc tế.</p>
-<ul class="stat-line" style="margin-top:28px"><li><strong>3</strong><span>hướng nghiên cứu</span></li><li><strong>3</strong><span>sản phẩm</span></li><li><strong>6</strong><span>khóa học</span></li><li><strong>4</strong><span>thành viên chính</span></li></ul>
+<ul class="stat-line" style="margin-top:28px"><li><strong>3</strong><span>hướng nghiên cứu</span></li><li><strong>3</strong><span>sản phẩm</span></li><li><strong>6</strong><span>khóa học</span></li><li><strong>5</strong><span>thành viên chính</span></li></ul>
 </div></div>''')
     body += section(head('Giá trị Lab theo đuổi') + cards([
         ('', 'Sáng tạo', 'Đề xuất phương pháp mới có cơ sở toán học, không dừng ở việc dùng lại công cụ có sẵn.', None, None),
@@ -381,7 +381,7 @@ def profile_dialog(i, p):
     if p.get('links'):
         links = '<div><dt>Hồ sơ trực tuyến</dt><dd>' + ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in p['links']) + '</dd></div>'
     award = f'<div><dt>Giải thưởng</dt><dd>{e(p["award"])}</dd></div>' if p.get('award') else ''
-    av = f'<img src="{p["photo"]}" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top">' if p.get('photo') else f'<span class="avatar" aria-hidden="true">{p["initials"]}</span>'
+    av = f'<img src="{p.get("face") or p["photo"]}" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top">' if p.get('photo') else f'<span class="avatar" aria-hidden="true">{p["initials"]}</span>'
     return f'''<dialog class="profile" id="hoso-{i}" aria-labelledby="hoso-{i}-t">
 <div class="profile-head">{av}<div><h2 id="hoso-{i}-t">{e(p["name"])}</h2><div class="role">{e(p["role"])}</div></div>
 <button class="icon-btn close" type="button" aria-label="Đóng">{ICON["close"]}</button></div>
@@ -401,13 +401,15 @@ def build_team():
 <button class="btn btn-primary" type="button" data-dialog="hoso-0">Xem lý lịch khoa học</button></div></div>''')
     people = ''
     for i, p in enumerate(PEOPLE[1:], start=1):
-        people += (f'<article class="card person"><span class="avatar" aria-hidden="true">{p["initials"]}</span><div>'
+        av = (f'<img class="avatar" src="{p["face"]}" width="64" height="64" alt="" loading="lazy">' if p.get('face')
+              else f'<span class="avatar" aria-hidden="true">{p["initials"]}</span>')
+        people += (f'<article class="card person">{av}<div>'
                    f'<h3>{e(p["name"])}</h3><p class="role">{e(p["role"])}</p><p class="unit">{e(p["unit"])}</p>'
                    f'{chips(p["tags"][:4])}<p style="margin-top:16px"><button class="btn btn-ghost btn-sm" type="button" data-dialog="hoso-{i}">Xem lý lịch khoa học</button></p></div></article>')
-    body += section(head('Thành viên') + f'<div class="grid g3">{people}</div>', mist=True)
+    body += section(head('Thành viên') + f'<div class="grid g2">{people}</div>', mist=True)
     body += ''.join(profile_dialog(i, p) for i, p in enumerate(PEOPLE))
     body += cta('Muốn tham gia Lab?', 'Sinh viên có thể bắt đầu bằng chương trình thực tập; nhà nghiên cứu có thể đề xuất hợp tác.', href='thuc-tap.html', label='Chương trình thực tập')
-    out('team.html', page('team.html', 'Đội ngũ', 'Đội ngũ Pitech Lab: TS. Ngô Hoàng Huy, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trình Nguyên.', 'about', body))
+    out('team.html', page('team.html', 'Đội ngũ', 'Đội ngũ Pitech Lab: TS. Ngô Hoàng Huy, TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trình Nguyên.', 'about', body))
 
 
 def build_partners():
