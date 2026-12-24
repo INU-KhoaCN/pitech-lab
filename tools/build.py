@@ -255,6 +255,12 @@ def build_poseai():
                      '<div class="actions"><a class="btn btn-primary" href="#demo">Xem video demo</a><a class="btn btn-ghost" href="contact.html">Đặt lịch demo</a></div>')
     body += section(head('Xem PoseAI hoạt động', 'Quay màn hình hệ thống với tài khoản sinh viên demo, dài 1 phút 46 giây.') +
                     '<div class="video"><iframe src="https://drive.google.com/file/d/14PNAKhWMgJZb6k8--YeMV6Eh_Uywu-RH/preview" title="Video demo hệ thống PoseAI" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>', id='demo')
+    body += section(head('PoseAI trong buổi tập', 'Camera dựng khung xương của người tập; thiết bị cảm biến đo phản hồi của cơ bắp. Hai nguồn dữ liệu được kết hợp để chấm điểm và cảnh báo.') + '''<div class="figs">
+<figure><img src="assets/img/poseai-plank.webp" width="1400" height="700" loading="lazy" alt="Người tập giữ tư thế plank, các điểm mốc ở đầu, vai, khuỷu tay, cổ tay, hông, gối và cổ chân được nối thành khung xương.">
+<figcaption>Plank: PoseAI dựng khung xương từ camera và kiểm tra vai, hông, gối, cổ chân có nằm trên một đường thẳng.</figcaption></figure>
+<figure><img src="assets/img/poseai-thiet-bi.webp" width="1400" height="700" loading="lazy" alt="Bộ thiết bị đo gồm bàn đặt chân gắn cảm biến, hộp xử lý tín hiệu bằng nhôm và cáp USB.">
+<figcaption>Thiết bị đo phản hồi cơ bắp do Lab chế tạo: bàn đặt chân gắn cảm biến, hộp xử lý tín hiệu và cáp USB nối với máy tính chạy PoseAI.</figcaption></figure>
+</div>''')
     body += section(head('Từ đề tài nghiên cứu đến sản phẩm', 'PoseAI là sản phẩm của đề tài NAFOSTED về ứng dụng AI và Big Data trong đánh giá thể chất sinh viên. Phiên bản hiện tại có 33 chức năng cho sinh viên, giảng viên và quản trị viên.') + cards([
         ('Sinh viên', 'Tập và nhận phản hồi ngay', 'Chọn bài tập, xem điểm, số lần lặp, gợi ý chỉnh tư thế và cảnh báo chấn thương; xuất báo cáo Squat, Plank ra PDF.', None, None),
         ('Giảng viên', 'Kiểm duyệt và quản lý lớp', 'Nhận các phiên tập có rủi ro để duyệt trong 48 giờ, xác nhận hoặc điều chỉnh điểm của AI; xem xu hướng và bảng xếp hạng lớp.', None, None),
