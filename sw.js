@@ -6,7 +6,7 @@ const { khoGoc, nhanh } = self.CAU_HINH;
 const API = 'https://api.github.com';
 const RAW = 'https://raw.githubusercontent.com';
 const KHO = 'pitech-lab-ban-goc';
-const HAN = 10 * 60 * 1000; // hỏi GitHub nhiều nhất 10 phút một lần
+const HAN = 2 * 60 * 1000; // hỏi GitHub nhiều nhất 2 phút một lần (giới hạn API: 60 lần/giờ mỗi IP)
 const GOC = new URL('./', self.location.href);
 const KHOA_DANH_SACH = new URL('__danh-sach__', GOC).href;
 
