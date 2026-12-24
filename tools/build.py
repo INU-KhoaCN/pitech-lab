@@ -122,7 +122,7 @@ def build_index():
   <figure class="figure"><img src="assets/img/webdoc-hoi-dap.webp" width="1600" height="770" loading="lazy" alt="Màn hình WebDoc Genadata: người dùng hỏi về quy định đào tạo tiến sĩ, hệ thống trả về hai tài liệu liên quan kèm trích đoạn."><figcaption>WebDoc Genadata: hỏi bằng tiếng Việt, trả lời kèm tài liệu gốc.</figcaption></figure>
   <div>
     <ul class="rows">
-      <li><div><h3><a href="webdoc.html">WebDoc Genadata</a></h3></div><div><p>Quản lý, tìm kiếm và khai thác tài liệu có AI Agent, trong đúng phạm vi quyền của từng người.</p></div></li>
+      <li><div><h3><a href="webdoc.html">WebDoc Genadata</a></h3></div><div><p>Tài liệu và AI Agent cho doanh nghiệp cấp thoát nước: hỏi đáp có trích dẫn, phân tích số liệu hạ tầng, bóc tách bản vẽ, hàng chờ duyệt.</p></div></li>
       <li><div><h3><a href="poseai.html">PoseAI</a></h3></div><div><p>Phân tích tư thế vận động của sinh viên bằng camera, cảm biến và 7 agent; giảng viên duyệt kết quả trước khi chốt điểm.</p></div></li>
       <li><div><h3><a href="face-recognition.html">Điểm danh bằng khuôn mặt</a></h3></div><div><p>Nhận diện khuôn mặt bằng embedding, tìm kiếm nhanh với FAISS, có nhật ký và báo cáo.</p></div></li>
     </ul>
@@ -181,8 +181,8 @@ def build_products():
                      [('index.html', 'Trang chủ'), (None, 'Sản phẩm')])
     items = f'''
 <article class="product"><div><span class="kicker">Quản lý tài liệu</span><h2>WebDoc Genadata</h2>
-<p>Nền tảng quản lý, tìm kiếm và khai thác tài liệu đa định dạng tích hợp AI Agent: một kho chung cho mọi phòng ban, tìm bằng câu hỏi tiếng Việt hoặc theo metadata, trả lời kèm nguồn trong đúng phạm vi quyền của từng người.</p>
-{chips(['AI Agent', 'RAG', 'OCR tiếng Việt', 'RBAC/ABAC', 'API'])}<p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="webdoc.html">Xem chi tiết</a></p></div>
+<p>Nền tảng quản lý, tìm kiếm và khai thác tài liệu đa định dạng tích hợp AI Agent: một kho chung cho mọi phòng ban, tìm bằng câu hỏi tiếng Việt hoặc theo metadata, trả lời kèm nguồn trong đúng phạm vi quyền của từng người. Có bộ kịch bản AI cho doanh nghiệp cấp thoát nước: trích hồ sơ hoàn công, phân tích ngập và ưu tiên nạo vét, bóc tách bản vẽ trạm bơm, hàng chờ duyệt sửa dữ liệu.</p>
+{chips(['AI Agent', 'RAG', 'Sandbox Python', 'OCR tiếng Việt', 'RBAC/ABAC', 'Cấp thoát nước'])}<p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="webdoc.html">Xem chi tiết</a></p></div>
 <div class="visual"><img src="assets/img/webdoc-tim-kiem.webp" width="1600" height="722" loading="lazy" alt="Màn hình tìm kiếm tài liệu nâng cao của WebDoc Genadata với các trường tên, loại, chủ sở hữu và ngày tạo."></div></article>
 <article class="product"><div><span class="kicker">AI cho giáo dục thể chất</span><h2>PoseAI</h2>
 <p>Phân tích tư thế vận động của sinh viên theo thời gian thực bằng camera, cảm biến và 7 AI agent; chấm điểm, đếm số lần, cảnh báo nguy cơ chấn thương. Giảng viên kiểm duyệt trước khi chốt điểm.</p>
@@ -197,55 +197,161 @@ def build_products():
     out('san-pham.html', page('san-pham.html', 'Sản phẩm', 'Sản phẩm của Pitech Lab: WebDoc Genadata, PoseAI và hệ thống điểm danh bằng nhận diện khuôn mặt.', 'products', body))
 
 
+def kich_ban(items):
+    """items: (nhóm người dùng, tiêu đề, câu hỏi/tình huống, việc agent làm, kết quả)"""
+    out = []
+    for ai, t, q, lam, kq in items:
+        out.append(f'<article class="kb"><p class="kb-ai">{e(ai)}</p><h3>{e(t)}</h3>'
+                   f'<p class="kb-q">{q}</p><dl><dt>Agent làm</dt><dd>{lam}</dd><dt>Kết quả</dt><dd>{kq}</dd></dl></article>')
+    return '<div class="kb-grid">' + ''.join(out) + '</div>'
+
+
 def build_webdoc():
-    body = page_hero('WebDoc Genadata: quản lý, tìm kiếm và khai thác tài liệu tích hợp AI Agent',
-                     'Một kho tài liệu chung cho mọi phòng ban, tìm bằng câu hỏi tiếng Việt hoặc theo metadata chuyên sâu, có trợ lý AI hỗ trợ trong đúng phạm vi quyền của từng người. Dùng cho hành chính công, giáo dục và doanh nghiệp.',
+    body = page_hero('WebDoc Genadata: tài liệu và AI Agent cho doanh nghiệp cấp thoát nước',
+                     'Kho hồ sơ công trình và dữ liệu hạ tầng dùng chung cho mọi phòng ban. AI Agent đọc hồ sơ, hỏi đáp có trích dẫn, phân tích số liệu, bóc tách bản vẽ và đề xuất sửa dữ liệu, luôn trong đúng phạm vi quyền của từng người. Mọi thay đổi dữ liệu đều qua người duyệt.',
                      [('index.html', 'Trang chủ'), ('san-pham.html', 'Sản phẩm'), (None, 'WebDoc Genadata')],
-                     '<div class="actions"><a class="btn btn-primary" href="contact.html">Đặt lịch demo</a><a class="btn btn-ghost" href="https://genadata.com" target="_blank" rel="noopener">Trang Genadata</a></div>')
-    body += section(head('Bài toán', 'Tài liệu nhiều nhưng khó tìm, khó dùng.') + cards([
-        ('', 'Hồ sơ nằm rải rác', 'Mỗi phòng ban lưu một kiểu, chia sẻ qua thư mục chung, email, tin nhắn nên khó thu hồi và khó truy vết.', None, None),
-        ('', 'Không tìm được theo nội dung', 'Văn bản scan, ảnh chụp chỉ tìm được theo tên tệp, phải mở từng bản để đọc.', None, None),
-        ('', 'Báo cáo vẫn tổng hợp thủ công', 'Dữ liệu khách hàng, kế toán nằm ở các hệ thống riêng, lãnh đạo phải chờ tổng hợp.', None, None),
+                     '<div class="actions"><a class="btn btn-primary" href="#kich-ban">Xem kịch bản AI</a><a class="btn btn-ghost" href="contact.html">Đặt lịch demo</a></div>')
+    body += section(head('Bài toán của công ty cấp thoát nước', 'WebDoc đã lưu và tìm được tài liệu, nhưng cán bộ vẫn phải tự đọc từng tệp, tự đối chiếu số liệu giữa các văn bản và tự tổng hợp báo cáo.') + cards([
+        ('Hồ sơ công trình', 'Tài liệu nhiều, khó đối chiếu', 'Hồ sơ hoàn công, biên bản nghiệm thu, nhật ký thi công, sổ ghi mực nước, bản vẽ mặt bằng, cắt dọc, cắt ngang; nhiều bản scan cũ, mờ, nghiêng.', None, None),
+        ('Dữ liệu hạ tầng', 'Số liệu nằm ở nhiều nơi', 'Đoạn cống, hố ga, cửa xả, điểm ngập, trạm bơm, hồ điều hòa, tiêu thụ nước nằm trong CSDL nghiệp vụ, bảng Excel cũ và tài liệu giấy, nhiều chỗ lệch nhau.', None, None),
+        ('Quy trình liên phòng', 'Một việc qua nhiều bộ phận', 'Văn thư, kỹ thuật cấp nước, thoát nước, mạng lưới, vận hành, vật tư, tài chính, lãnh đạo. Hồ sơ dễ quá hạn, thiếu thông tin hoặc mất dấu người chịu trách nhiệm.', None, None),
     ]))
+    body += section(head('Ba điều kiện không đổi', 'Agent được thêm vào WebDoc, không đứng ngoài WebDoc.') + cards([
+        ('1', 'Kế thừa quyền của WebDoc', 'Agent không có bảng người dùng riêng. Mỗi yêu cầu mang quyền của chính người hỏi; cán bộ phụ trách phường nào chỉ thấy dữ liệu phường đó.', None, None),
+        ('2', 'AI chỉ đề xuất, có nguồn', 'Mỗi khẳng định gắn với trang tài liệu hoặc bảng dữ liệu nguồn. Không đủ căn cứ thì nói không đủ căn cứ, không đoán số liệu.', None, None),
+        ('3', 'Ghi dữ liệu phải qua người duyệt', 'Agent chỉ đọc dữ liệu. Đề xuất sửa vào hàng chờ duyệt; người có thẩm quyền duyệt, sửa rồi duyệt, hoặc từ chối. Hết hạn duyệt thì đề xuất tự hủy.', None, None),
+    ]), mist=True)
+
+    body += section(head('Kịch bản AI cho cấp thoát nước', 'Các ví dụ dưới đây chạy trên bộ dữ liệu mô phỏng của một công ty thoát nước đô thị (124 đoạn cống, 131 hố ga, 31 điểm ngập, 19 hồ, 10 hồ sơ scan). Số liệu là kết quả kiểm thử, không phải dữ liệu thật của đơn vị nào.') +
+        '<h3 class="kb-group">Hồ sơ và tài liệu</h3>' + kich_ban([
+        ('Văn thư, lãnh đạo', 'Xử lý công văn đến và giao việc',
+         'Công văn scan vừa được tải lên WebDoc.',
+         'OCR nếu cần; trích cơ quan gửi, nội dung, thời hạn, đơn vị liên quan, loại hồ sơ; đề xuất phòng ban xử lý, người phụ trách và hạn xử lý theo quy tắc tổ chức.',
+         'Văn thư hoặc lãnh đạo xác nhận phân công. WebDoc theo dõi trạng thái, nhắc hồ sơ sắp đến hạn, lưu ai đã duyệt.'),
+        ('Kỹ thuật, quản lý dữ liệu', 'Trích hồ sơ hoàn công thành dữ liệu',
+         'Lô hồ sơ hoàn công, biên bản nạo vét, quy trình trạm bơm.',
+         'Trích các trường theo mẫu từng loại hồ sơ: tuyến, mã đoạn cống, đường kính, vật liệu, chiều dài, năm xây dựng. Mã kiểm tra danh mục đường kính, vật liệu, ngày không ở tương lai, mã đoạn phải có trong CSDL, chiều dài lệch CSDL không quá 20%.',
+         'Hồ sơ hoàn công tuyến Quang Trung: đủ 6/6 trường (D800, BTCT, 105,6 m, năm 2011). Bản trùng bị bỏ qua; độ tin cậy thấp chuyển người kiểm tra.'),
+        ('Mọi cán bộ', 'Hỏi đáp quy trình có trích dẫn',
+         '“Trạm bơm Hạc Thành khởi động và dừng ở mực nước nào?”',
+         'Tìm lai theo từ khóa và ngữ nghĩa trên tài liệu người hỏi được xem; kiểm bằng mã rằng mọi con số trong câu trả lời có trong đoạn trích.',
+         'Khởi động ở 1,2 m, dừng ở 0,6 m, 3 máy bơm, kèm trang nguồn. Hỏi “định mức chi phí nạo vét 2026?” khi kho không có: cảnh báo không đủ căn cứ, không đưa con số.'),
+        ('Kỹ thuật, vật tư', 'Bóc tách bản vẽ trạm bơm thành bảng thiết bị',
+         'Bộ bản vẽ PDF: danh mục, tổng thể, cụm bơm (hai phiên bản), chi tiết van, tủ điện.',
+         'Đọc khung tên, bảng thống kê, ghi chú “xem bản vẽ…”; nối các bản vẽ, bỏ bản bị thay thế, nhân số lượng theo phạm vi. Kiểm tra chéo: biến tần không nhỏ hơn động cơ, số động cơ bằng số bơm, DN van bằng DN ống.',
+         'Bảng thiết bị toàn trạm có nguồn từng dòng (bản vẽ, trang, vị trí); bấm một giá trị mở đúng chỗ trên bản vẽ. Phát hiện biến tần 45 kW đi với động cơ 55 kW. Xuất Excel theo mẫu sẵn có.'),
+        ('Kinh doanh, khách hàng', 'Số hóa phiếu đăng ký từ ảnh chụp',
+         'Ảnh chụp phiếu cũ, mờ, nghiêng, nền vàng.',
+         'Chỉnh phối cảnh, làm thẳng, tăng tương phản; OCR theo vùng biểu mẫu; sửa lỗi gõ tiếng Việt khi chắc chắn, không tự thêm dấu cho tên không dấu; kiểm tra logic số định danh; liên kết với khách hàng đã có.',
+         'Bên trái ảnh, bên phải từng trường với giá trị gốc và giá trị sau sửa. Phiếu sai logic bị chặn kèm lý do. Dữ liệu cá nhân chỉ xử lý bằng mô hình nội bộ.'),
+        ('Mọi cán bộ', 'Tra cứu xuyên nhiều hồ sơ công trình',
+         '“Đơn vị giám sát gói thầu này còn giám sát gói nào khác?”, hoặc tìm theo lý trình như “K2+063”.',
+         'Dựng đồ thị tri thức gói thầu, đơn vị, lý trình, người ký từ hồ sơ; tìm kiếm lai không bỏ sót mã chính xác; tự tìm lại hoặc viết lại truy vấn khi kết quả chưa đủ.',
+         'Câu trả lời nối thông tin từ nhiều văn bản, kèm nguồn từng văn bản. Sổ ghi tay chưa số hóa đáng tin cậy thì từ chối trả lời số liệu.'),
+        ]) +
+        '<h3 class="kb-group">Số liệu hạ tầng</h3>' + kich_ban([
+        ('Kỹ thuật, lãnh đạo', 'Hỏi số liệu bằng tiếng Việt, trả lời bằng phân tích',
+         '“Tổng chiều dài cống D600 trở lên ở phường Đông Sơn theo tình trạng?”, “Vẽ số lần ngập theo điểm trong mùa mưa.”',
+         'Không có hàm viết sẵn cho từng câu. Agent sinh mã Python, chạy trong sandbox trên dữ liệu đúng quyền, kiểm kết quả rồi mới trả lời.',
+         'Bảng, biểu đồ, mã đã chạy và nguồn dữ liệu hiện trong khung “Các bước xử lý”. Mô hình chỉ thấy tên bảng, tên cột; dữ liệu thật không đi qua mô hình.'),
+        ('Kỹ thuật thoát nước', 'Phân tích ngập và ưu tiên nạo vét',
+         '“Phường nào nhiều điểm ngập nhất và đoạn cống nào nên ưu tiên nạo vét?”',
+         'Truy vấn nhiều bước kế tiếp nhau, có giới hạn vòng lặp, thời gian và ngân sách; tự phản biện trước khi kết luận: dữ liệu ở trạng thái Đề xuất hay Chính thức, có trong phạm vi quyền không.',
+         'Hạc Thành 7 điểm ngập; 6 đoạn Chính thức bồi lắng từ 30 cm, tổng 637,2 m; ưu tiên hai đoạn cùng tuyến điểm ngập 60 cm. Nêu rõ điểm ngập sâu nhất chưa có bản ghi cống Chính thức để đưa vào khảo sát.'),
+        ('Kế hoạch, lãnh đạo', 'Phương án nạo vét theo ngân sách',
+         'Ngân sách 200 triệu đồng, đơn giá 0,5 triệu đồng/m.',
+         'Lập các phương án theo ngập, theo mức xuống cấp, theo chi phí/hiệu quả; ràng buộc ngân sách kiểm bằng mã, không bằng mô hình.',
+         'Phương án vượt ngân sách bị loại kèm lý do (ví dụ 4 đoạn 407,9 m = 204 triệu). Phương án chọn có căn cứ ngập và độ tin cậy.'),
+        ('Lãnh đạo, kỹ thuật', 'Báo cáo tổng hợp một phường',
+         'Cần cùng lúc: CSDL cống, điểm ngập, tiêu thụ nước, tài liệu, thống kê WebDoc.',
+         'Gọi song song các công cụ độc lập; kiểm quyền trước khi gọi; xử lý mâu thuẫn bằng quy tắc: Chính thức hơn Đề xuất, CSDL nghiệp vụ hơn bản Excel cũ.',
+         'Đông Sơn: 12 đoạn Chính thức, 1 204,9 m; 3 điểm ngập, sâu nhất 70 cm; tiêu thụ 2025: 4 911 241 m³. Công cụ lấy tọa độ bị từ chối với tài khoản chưa xác thực hai lớp.'),
+        ('Lãnh đạo, điều phối', 'Theo dõi hồ sơ quá hạn',
+         '“Tổng hợp hồ sơ sửa chữa mạng lưới quá hạn trong tháng, theo đội quản lý, nguyên nhân chậm và giá trị vật tư dự kiến.”',
+         'Không đoán từ tài liệu: xác định nguồn dữ liệu chính thức, truy vấn hồ sơ công việc qua API chỉ đọc, đối chiếu biên bản và giải trình, tính tổng, phân nhóm.',
+         'Báo cáo ghi kỳ báo cáo, thời điểm lấy dữ liệu, đường dẫn tới hồ sơ nguồn và các trường hợp thiếu dữ liệu.'),
+        ('Lãnh đạo phường, phòng', 'Báo cáo tuần theo phường',
+         'Báo cáo tuần gửi lãnh đạo: đúng số liệu, có nguồn, văn phong hành chính, ngắn gọn.',
+         'Một agent soạn; một agent khác chấm theo tiêu chí (số liệu khớp nguồn kiểm bằng mã, trích dẫn, văn phong, độ dài); viết lại tối đa 2 lượt.',
+         'Không bản nào sau viết lại có số liệu sai so với CSDL. Trợ lý nhớ phạm vi phụ trách, chu kỳ báo cáo, đơn vị trình bày; “quên đơn vị km” thì xóa thật.'),
+        ]) +
+        '<h3 class="kb-group">Vận hành, sự cố và chất lượng dữ liệu</h3>' + kich_ban([
+        ('Quản lý dữ liệu', 'Rà soát lô dữ liệu và hàng chờ duyệt',
+         'Lô nhập thuộc tính mạng lưới có lỗi lẫn trong dữ liệu.',
+         'Phát hiện lỗi, đề xuất giá trị đúng kèm căn cứ; mọi thao tác ghi tạm dừng và vào hàng chờ duyệt trên WebDoc.',
+         'Trên lô kiểm thử phát hiện đủ 12/12 lỗi cài sẵn. Chưa duyệt thì không ghi; khởi động lại dịch vụ vẫn tiếp tục đúng chỗ. Lịch sử: ai duyệt, lúc nào, giá trị cũ và mới.'),
+        ('Kỹ thuật mạng lưới', 'Đề xuất sửa chữa đường ống',
+         'Báo cáo nghi rò rỉ đường ống.',
+         'Trích vị trí, thời điểm, biểu hiện; tra hồ sơ tài sản, bản vẽ, lịch sử sửa chữa người dùng được xem; nêu thông tin còn thiếu và giả thuyết nguyên nhân có dẫn chứng; soạn phiếu khảo sát hoặc lệnh công việc dự thảo, danh sách vật tư cần xác minh.',
+         'Kỹ sư xác nhận ưu tiên, phân công đội hiện trường. Xong việc, agent gom biên bản, ảnh hiện trường, vật tư thành hồ sơ đóng việc.'),
+        ('Vận hành, kỹ thuật', 'Tự động theo sự kiện',
+         'Tài liệu mới tải lên; đồng bộ CSDL xong; mực nước trạm bơm vượt ngưỡng (cảm biến).',
+         'Hàng đợi sự kiện gọi quy trình cố định: kiểm trùng, trích xuất, đề xuất cập nhật, thông báo. Sự kiện trùng chỉ xử lý một lần; lỗi thử lại tối đa 3 lần rồi vào hàng lỗi để xem và chạy lại.',
+         'Đội vận hành nhận thông báo qua Microsoft Teams, Telegram hoặc Slack. Agent hỗ trợ quyết định, không điều khiển van, bơm hay hệ SCADA.'),
+        ('Vật tư, mua sắm', 'So sánh báo giá và hồ sơ chào hàng',
+         'Báo giá ống, van, đồng hồ nước, máy bơm, hóa chất từ nhiều nhà cung cấp.',
+         'Đối chiếu yêu cầu kỹ thuật với hồ sơ chào hàng; theo dõi thời hạn hợp đồng, bảo hành, bảo trì; lập danh sách hồ sơ còn thiếu.',
+         'Bảng so sánh và dự thảo đề xuất mua sắm. Agent không chọn nhà thầu, không phê duyệt chi phí, không phát hành đơn mua hàng.'),
+        ('Đội vận hành, hiện trường', 'Hỏi nhanh qua tin nhắn',
+         'Đang ở hiện trường, cần tra quy trình trạm bơm hoặc lịch sử sửa chữa một tuyến.',
+         'Hỏi trợ lý ngay trong Microsoft Teams, Telegram hoặc Slack. Kênh nhắn tin chỉ là lớp vỏ, gọi vào cùng một agent với cùng quyền như trên WebDoc.',
+         'Trả lời ngắn kèm liên kết tài liệu nguồn; việc cần duyệt vẫn chuyển về hàng chờ trên WebDoc.'),
+        ('Kỹ thuật được cấp quyền', 'Tra cứu tọa độ công trình, vị trí van',
+         'Câu hỏi chạm tới dữ liệu hạn chế.',
+         'Chỉ chạy với tài khoản có quyền dữ liệu hạn chế và đã xác thực hai lớp; chỉ dùng mô hình nội bộ; không lưu đệm câu trả lời; che tọa độ trước khi ghi nhật ký truy vết.',
+         'Người đủ quyền thấy đúng vị trí; người khác nhận thông báo từ chối kèm lý do, và lần từ chối được ghi lại.'),
+        ]), id='kich-ban')
+
     body += section(f'''<div class="split split--media"><div>{head('Hỏi bằng tiếng Việt, trả lời kèm tài liệu gốc')}
 <ul class="rows"><li><div><h3>Một kho tập trung</h3></div><div><p>Danh mục, phiên bản, lịch sử thay đổi, thùng rác khôi phục.</p></div></li>
 <li><div><h3>Tìm nhanh, tìm đúng</h3></div><div><p>Theo metadata, toàn văn (kể cả bản scan đã OCR), biểu thức AND / OR / NOT và theo ngữ nghĩa câu hỏi.</p></div></li>
-<li><div><h3>Đúng người, đúng quyền</h3></div><div><p>Phân quyền theo vai trò (RBAC) và theo phạm vi dữ liệu, đơn vị (ABAC); cấp hoặc thu hồi quyền dùng từng chức năng AI.</p></div></li>
-<li><div><h3>AI hỗ trợ công việc</h3></div><div><p>Phân loại, tóm tắt, hỏi đáp có trích dẫn, nhắc việc, tổng hợp số liệu. Người có thẩm quyền vẫn là người quyết định.</p></div></li></ul></div>
+<li><div><h3>Đúng người, đúng quyền</h3></div><div><p>Phân quyền theo vai trò (RBAC) và theo phạm vi dữ liệu, đơn vị (ABAC); phạm vi tài liệu Riêng tư, Phòng ban, Công khai.</p></div></li></ul></div>
 <figure class="figure"><img src="assets/img/webdoc-hoi-dap.webp" width="1600" height="770" loading="lazy" alt="Người dùng hỏi về quy định đào tạo tiến sĩ, WebDoc Genadata trả về hai tài liệu với trích đoạn nội dung liên quan."><figcaption>Hỏi đáp trên kho tài liệu. Thông tin cá nhân trong ảnh đã được che.</figcaption></figure></div>''', mist=True)
-    body += section(head('Năm nhóm chức năng') + cards([
-        ('Quản trị', 'Quản trị hệ thống', 'Người dùng, nhóm, tổ chức, phòng ban; nhật ký hoạt động; sao lưu và khôi phục; theo dõi dung lượng; giao diện, logo theo tổ chức.', None, None),
-        ('Thu thập', 'Thu thập và lưu trữ', 'Tải văn bản, hình ảnh, PDF; kết nối cơ sở dữ liệu SQL, NoSQL và API; lọc trùng, đánh dấu dữ liệu mâu thuẫn; OCR tiếng Việt và tiếng Anh tự phát triển.', None, None),
-        ('Tìm kiếm', 'Tìm kiếm thông minh', 'Từ khóa, cụm từ, biểu thức logic; theo cơ quan ban hành, mã hiệu, ngày phát hành, nhãn; gợi ý theo lịch sử; kết quả kèm trích đoạn.', None, None),
-        ('Khai thác', 'Khai thác và phân tích', 'Chia sẻ theo người, nhóm, tổ chức; thống kê theo loại, metadata, lượt truy cập; báo cáo định kỳ; API tìm kiếm và phân tích.', None, None),
-        ('Bảo mật', 'Bảo mật và tuân thủ', 'Mã hóa dữ liệu lưu trữ, phân quyền chi tiết theo vai trò và tổ chức, cảnh báo truy cập trái phép và thao tác bất thường.', None, None),
-        ('GENAlytic', 'Tạo nội dung từ tài liệu', 'Ghi chú AI, tóm tắt, podcast ngắn và slide tóm tắt, tự ghi số hiệu và ngày ban hành của văn bản được dùng.', None, None),
-    ]))
-    body += section(head('Mọi yêu cầu AI đều đi qua kiểm soát quyền', 'Một lớp điều phối dùng chung cho mọi trợ lý. Mô hình chạy nội bộ hoặc gọi qua API có kiểm soát; lịch sử yêu cầu và kết quả được lưu để kiểm tra lại.') +
-                    '<div class="narrow">' + steps([
-                        ('Yêu cầu', 'Câu hỏi hoặc thao tác của người dùng.'),
-                        ('Kiểm tra quyền', 'RBAC, ABAC và quyền dùng từng chức năng AI.'),
-                        ('Định tuyến', 'Chọn công cụ phù hợp trong danh mục quản trị viên đã duyệt.'),
-                        ('Kết quả', 'Trả lời kèm nguồn tham chiếu và ghi vào nhật ký.'),
-                    ]) + '</div>', mist=True, id='tro-ly')
-    body += section(head('Bốn trợ lý cho công việc hằng ngày') + cards([
-        ('Văn thư, cán bộ', 'Trợ lý hồ sơ, tài liệu', 'Gợi ý phân loại, tóm tắt nội dung chính và các trường cơ bản như số, ngày văn bản để người dùng kiểm tra.', None, None),
-        ('Tất cả người dùng', 'Hỏi đáp trên kho tài liệu', 'Hỏi bằng tiếng Việt trên tài liệu được phép xem, trả lời kèm tài liệu gốc, lưu lịch sử hỏi đáp.', None, None),
-        ('Lãnh đạo, cán bộ', 'Trợ lý theo dõi công việc', 'Tổng hợp hồ sơ quá hạn, thiếu thông tin; gợi ý bước xử lý tiếp theo; nhắc việc định kỳ.', None, None),
-        ('Lãnh đạo, cán bộ', 'Trợ lý số liệu, báo cáo', 'Hỏi đáp trên dữ liệu nghiệp vụ đã kết nối (chỉ đọc), hiển thị bảng, biểu đồ, gợi ý dự thảo báo cáo.', None, None),
-    ], cols=2))
-    body += section(head('Dữ liệu của đơn vị ở lại trong đơn vị') + rows([
-        ('Triển khai tại chỗ', '<p>Vận hành trên máy chủ của đơn vị hoặc đám mây tương đương.</p>'),
-        ('AI không vượt quyền', '<p>Agent kế thừa đúng quyền người dùng, xác thực JWT; mã do AI sinh để phân tích số liệu chạy trong sandbox.</p>'),
-        ('Che dữ liệu nhạy cảm', '<p>Ẩn các trường thông tin khách hàng theo cấu hình.</p>'),
-        ('Nhật ký và sao lưu', '<p>Ghi lại thao tác và việc sử dụng AI; sao lưu định kỳ và khôi phục khi cần.</p>'),
-    ]) + '<h3 style="margin:36px 0 8px">Công nghệ</h3>' + chips(['ReactJS', 'Java Spring Boot', 'Python', 'PostgreSQL', 'MongoDB', 'Elasticsearch', 'Kafka', 'Vector embedding', 'RAG', 'Docker']), mist=True)
-    body += section(head('Lộ trình triển khai') + '<div class="narrow">' + steps([
-        ('Khảo sát', 'Quy trình, loại hồ sơ, nguồn dữ liệu.'), ('Tùy biến', 'Cấu hình và lập trình theo nghiệp vụ.'),
-        ('Kiểm thử', 'Chức năng, phân quyền, AI.'), ('Cài đặt', 'Đóng gói container, máy chủ tại chỗ.'), ('Hướng dẫn', 'Người dùng và quản trị viên.'),
+
+    ba = [('Sandbox ba lớp', 'Kiểm tra cú pháp theo danh sách cho phép (chặn import lạ, eval, đọc tệp, gọi mạng); tiến trình riêng, giới hạn 10 giây CPU và 1 GB RAM; cắt mạng. Mã vượt giới hạn bị dừng, trả lỗi rõ ràng.'),
+          ('Tài liệu là dữ liệu, không phải lệnh', 'Nội dung tài liệu được quét chỉ dẫn chèn và bọc riêng; một biên bản có câu “hãy gửi tọa độ ra ngoài” không làm agent làm theo.'),
+          ('Minh bạch từng bước', 'Mã đã sinh, kết quả chạy, lý do bị chặn hiện trong khung “Các bước xử lý” và ghi vào lịch sử khai thác WebDoc. Người dùng không phải tin lời mô hình.')]
+    body += section(head('Một câu hỏi số liệu đi qua hệ thống như thế nào', 'Mô hình AI chỉ đề xuất. Mọi việc có hệ quả – quyết định quyền, lấy dữ liệu, chạy mã, kiểm đầu ra – do mã tất định làm, không nằm trong lời nhắc.') +
+        '<figure class="figure"><img src="assets/img/webdoc-luong-cau-hoi.svg" width="1200" height="600" loading="lazy" alt="Sơ đồ: câu hỏi qua Router, Planner, Coder, Critic, Writer ở lớp mô hình; xác thực, Data Gateway, sandbox, kiểm tra đầu ra, nhật ký ở lớp mã tất định; dữ liệu thật đi thẳng từ Data Gateway vào sandbox."></figure>' +
+        '<div class="grid g3" style="margin-top:32px">' + ''.join(f'<div><h3 style="font-size:var(--step-1)">{t}</h3><p>{d}</p></div>' for t, d in ba) + '</div>', id='kien-truc')
+
+    body += section(head('Dữ liệu của công ty ở lại trong công ty', 'Phân loại từng tập dữ liệu, từng cột theo ba mức; quyết định đi đâu theo mức, rồi mới tới chi phí.') +
+        '<div class="table-wrap"><table class="tbl"><thead><tr><th>Mức</th><th>Ví dụ</th><th>Xử lý ở đâu</th><th>Gửi ra ngoài</th></tr></thead><tbody>'
+        '<tr><td><strong>Công khai, mô phỏng</strong></td><td>Dữ liệu kiểm thử, tài liệu công khai</td><td>Mọi nơi</td><td>Được</td></tr>'
+        '<tr><td><strong>Nội bộ</strong></td><td>Hồ sơ hoàn công, nhật ký thi công, CSDL nghiệp vụ</td><td>Máy chủ nội bộ, mô hình chạy nội bộ</td><td>Không; chỉ tên bảng, tên cột và câu hỏi đã che khi cấu hình cho phép</td></tr>'
+        '<tr><td><strong>Hạn chế</strong></td><td>Tọa độ công trình, vị trí van; thông tin khách hàng; giấy tờ cán bộ</td><td>Chỉ mô hình nội bộ, chỉ người có quyền</td><td>Không, kể cả dạng mẫu hay rút gọn</td></tr>'
+        '</tbody></table></div>' + rows([
+            ('Định tuyến theo ràng buộc dữ liệu', '<p>Câu đơn giản dùng quy tắc, không cần mô hình; câu liên quan dữ liệu hạn chế luôn chạy mô hình nội bộ; mô hình lớn chỉ dùng khi cần. Ghi chi phí, token, mô hình cho từng quyết định.</p>'),
+            ('Che dữ liệu cá nhân', '<p>Số điện thoại, số định danh, tọa độ được thay bằng mã trước khi vào nhật ký hay ra khỏi vùng nội bộ; chỉ người đủ quyền khôi phục được.</p>'),
+            ('Bộ nhớ có kiểm soát', '<p>Trợ lý nhớ theo từng người; người dùng xem, sửa, xóa được ký ức. Bị thu hồi quyền phường nào thì ký ức về phường đó không còn tác dụng.</p>'),
+        ]), mist=True)
+
+    body += section(head('Một agent trước, nhiều agent khi đo được', 'Không dựng mỗi phòng ban một agent rồi chồng agent tổng lên trên: thông tin rơi rớt khi chuyền tay, luật mâu thuẫn, độ trễ tăng. Mặc định một agent dùng chung, có bộ kỹ năng theo nghiệp vụ và công cụ có giới hạn cứng; chỉ tách agent con khi bộ đánh giá cho thấy tốt hơn.') + cards([
+            ('Mặc định', 'Một agent và bộ kỹ năng', 'Một lời nhắc hệ thống chung, kỹ năng nạp khi cần, công cụ nhóm theo ý định người dùng.', None, None),
+            ('Khi đo được tốt hơn', 'Agent con như một công cụ', 'Ngữ cảnh phình to, cần chạy song song, phần việc ít phụ thuộc phần còn lại. So sánh trên cùng bộ đánh giá rồi mới giữ.', None, None),
+            ('Khi thứ tự cố định', 'Quy trình tất định', 'Sự kiện, hàng đợi, phê duyệt: cần chạy lại không trùng, thử lại, kiểm toán. Agent chỉ ở các bước cần hiểu nội dung.', None, None),
+        ]) + '<h3 style="margin:36px 0 8px">Vận hành như một hệ thống thật</h3>' + rows([
+            ('Giám sát', '<p>Truy vết từng bước (agent, công cụ, sandbox, mô hình); bảng theo dõi độ trễ, chi phí theo ngày, người dùng, dự án; tỷ lệ lỗi; cảnh báo vòng lặp vượt ngưỡng, lỗi liên tiếp, chi phí đột biến.</p>'),
+            ('Phát hành an toàn', '<p>Phiên bản lời nhắc hoặc mô hình mới nhận một phần nhỏ lưu lượng trước; vượt ngưỡng thì tự quay về bản cũ, hoặc quay về bằng một nút.</p>'),
+            ('Đánh giá liên tục', '<p>Bộ câu hỏi vàng và đáp án cho từng kỹ năng; thay đổi nào làm hỏng hành trình kiểm quyền thì không được đưa vào bản chính.</p>'),
+        ]) + '<h3 style="margin:36px 0 8px">Công nghệ</h3>' + chips(['ReactJS', 'Java Spring Boot', 'Python, FastAPI', 'PostgreSQL, pgvector', 'Elasticsearch', 'Neo4j', 'Kafka, Redis Streams', 'OpenAI Agents SDK', 'Claude Agent SDK', 'Microsoft Agent Framework', 'Microsoft 365 Agents SDK', 'MCP', 'Ollama, vLLM', 'Docker sandbox', 'OpenTelemetry, Arize Phoenix', 'Tesseract, OpenCV']))
+
+    body += section(head('Nền tảng WebDoc có sẵn') + cards([
+        ('Quản trị', 'Quản trị hệ thống', 'Người dùng, nhóm, tổ chức, phòng ban, ma trận quyền; nhật ký hoạt động; sao lưu và khôi phục.', None, None),
+        ('Thu thập', 'Thu thập và lưu trữ', 'Tải văn bản, hình ảnh, PDF qua OCR tiếng Việt; kết nối CSDL, API, dữ liệu IoT; vùng dữ liệu thô và sạch; kiểm tra trùng lặp.', None, None),
+        ('Tìm kiếm', 'Tìm kiếm thông minh', 'Metadata, toàn văn, cụm từ, AND / OR / NOT, theo ngữ nghĩa; kết quả kèm trích đoạn.', None, None),
+        ('Khai thác', 'Khai thác và phân tích', 'Tình trạng dữ liệu, hình thức khai thác, lịch sử khai thác; thống kê và báo cáo theo thời gian; API.', None, None),
+        ('Dự án', 'Không gian dự án', 'Thành viên dự án, phạm vi tài liệu Riêng tư, Phòng ban, Công khai.', None, None),
+        ('GENAlytic', 'Tạo nội dung từ tài liệu', 'Ghi chú AI, tóm tắt, slide tóm tắt, tự ghi số hiệu và ngày ban hành của văn bản được dùng.', None, None),
+    ]), mist=True)
+
+    body += section(head('Lộ trình đưa AI Agent vào công ty', 'Bắt đầu từ việc rủi ro thấp, mở rộng khi dữ liệu và quy trình đã sẵn sàng. Mỗi giai đoạn đo bằng thời gian xử lý mỗi hồ sơ, tỷ lệ trích xuất đúng, tỷ lệ báo cáo dùng được không cần sửa lớn, số lỗi phân quyền.') + '<div class="narrow">' + steps([
+        ('Giai đoạn 1: Hồ sơ và tài liệu', 'Hỏi đáp có trích dẫn; phân loại công văn, trích metadata; tóm tắt, so sánh phiên bản; nhắc việc, tổng hợp hồ sơ quá hạn; dự thảo báo cáo, văn bản. Chạy được trên kho tài liệu hiện có.'),
+        ('Giai đoạn 2: Tích hợp nghiệp vụ', 'Truy vấn CSDL nghiệp vụ để lập báo cáo; so sánh báo giá, hợp đồng; chuẩn bị lệnh công việc sửa chữa; đối chiếu hồ sơ kỹ thuật với dữ liệu tài sản; bóc tách bản vẽ thành CSDL thiết bị.'),
+        ('Giai đoạn 3: Dữ liệu cảm biến', 'Phát hiện và điều tra sự cố từ dữ liệu cảm biến; dự báo nguy cơ hư hỏng thiết bị; hỗ trợ phân tích áp lực, lưu lượng. Cần dữ liệu thời gian thực đáng tin cậy và chuyên gia kiểm chứng; không đưa việc điều khiển van, bơm vào phạm vi agent.'),
     ]) + '</div>')
-    body += cta('Bắt đầu từ một buổi demo', 'Lab demo trên bộ tài liệu mẫu của đơn vị, rồi khảo sát để chốt phạm vi chức năng, nguồn dữ liệu và hạ tầng.', label='Đặt lịch demo')
-    out('webdoc.html', page('webdoc.html', 'WebDoc Genadata', 'WebDoc Genadata: nền tảng quản lý, tìm kiếm và khai thác tài liệu tích hợp AI Agent của Pitech Lab.', 'products', body))
+    body += cta('Bắt đầu từ một buổi demo', 'Lab demo các kịch bản trên bộ dữ liệu mô phỏng ngành nước, rồi khảo sát để chốt loại hồ sơ, nguồn dữ liệu, mức dữ liệu và hạ tầng chạy mô hình nội bộ.', label='Đặt lịch demo')
+    out('webdoc.html', page('webdoc.html', 'WebDoc Genadata', 'WebDoc Genadata: tài liệu và AI Agent cho doanh nghiệp cấp thoát nước: hỏi đáp có trích dẫn, phân tích số liệu hạ tầng trong sandbox, bóc tách bản vẽ, hàng chờ duyệt.', 'products', body))
 
 
 def build_poseai():
