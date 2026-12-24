@@ -37,3 +37,36 @@ img.img-missing { visibility: visible; background: linear-gradient(135deg, #dbea
 .lab-page section[id] { scroll-margin-top: 90px; }
 .lab-video { position: relative; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0f172a; box-shadow: 0 20px 50px rgba(15, 23, 42, .18); }
 .lab-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Đội ngũ: lý lịch khoa học ---------- */
+.tpq-avatar { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, #1e3a8a 0%, #2563eb 55%, #38bdf8 100%); color: #fff; }
+.tpq-avatar span { font-size: 3.4rem; font-weight: 700; letter-spacing: .04em; opacity: .92; }
+.tpq-avatar--dialog { min-height: 450px; }
+.tpq-avatar--dialog span { font-size: 5rem; margin-bottom: 120px; }
+.tpq-card { cursor: pointer; }
+.tpq-card:focus-visible, .tpq-founder-cta:focus-visible, .tpq-close:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.tpq-card-unit { font-size: .84rem; line-height: 1.45; color: var(--on-surface-variant, #64748b); margin: 6px 0 12px; }
+.tpq-founder-photo img { object-position: center top; }
+.tpq-founder-facts { list-style: none; padding: 0; margin: 18px 0 22px; display: grid; gap: 8px; }
+.tpq-founder-facts li { font-size: .95rem; color: var(--on-surface-variant, #475569); }
+.tpq-founder-facts strong { display: inline-block; min-width: 2.2em; font-size: 1.35rem; color: var(--primary, #2563eb); }
+.tpq-cv { margin-top: 18px; border-top: 1px solid var(--border-color, #e2e8f0); padding-top: 16px; }
+.tpq-cv-bio { font-size: .92rem; line-height: 1.6; margin: 0 0 14px; }
+.tpq-cv-sec { margin: 0 0 16px; }
+.tpq-cv-h { font-size: .95rem; font-weight: 700; margin: 0 0 8px; color: var(--primary, #2563eb); }
+.tpq-cv-list, .tpq-cv-pubs { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.tpq-cv-list li, .tpq-cv-pubs li, .tpq-cv-text { font-size: .86rem; line-height: 1.55; }
+.tpq-cv-text { margin: 0; }
+.tpq-cv-pub-title { display: block; font-weight: 600; }
+.tpq-cv-pub-venue { display: block; font-style: italic; color: var(--on-surface-variant, #64748b); }
+@media (max-width: 860px) {
+  .tpq-dialog-body { grid-template-columns: 1fr !important; overflow-y: auto !important; }
+  .tpq-dialog-photo { min-height: 300px !important; max-height: 360px; }
+  .tpq-avatar--dialog { min-height: 300px; }
+  .tpq-avatar--dialog span { margin-bottom: 90px; font-size: 3.6rem; }
+  .tpq-dialog-info { overflow: visible !important; }
+  .tpq-modal { padding: 10px !important; }
+  .tpq-dialog { max-height: 94vh !important; }
+}
+.tpq-modal { z-index: 10050 !important; }

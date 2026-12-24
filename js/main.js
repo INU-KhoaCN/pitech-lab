@@ -179,6 +179,33 @@
   }
 
   /* ---------- Click chung (dùng event delegation) ---------- */
+  /* ---------- Đội ngũ: hồ sơ khoa học ---------- */
+  let lastFocus = null;
+  function openProfile(i) {
+    const tpl = $("#tpl-modal-" + i);
+    if (!tpl) return;
+    $(".tpq-modal")?.remove();
+    lastFocus = document.activeElement;
+    document.body.appendChild(tpl.content.cloneNode(true));
+    document.body.style.overflow = "hidden";
+    $(".tpq-modal .tpq-close")?.focus();
+  }
+  function closeProfile() {
+    const m = $(".tpq-modal");
+    if (!m) return;
+    m.remove();
+    document.body.style.overflow = "";
+    lastFocus?.focus?.();
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") return closeProfile();
+    const card = event.target.closest?.(".tpq-card[data-modal]");
+    if (card && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      openProfile(card.dataset.modal);
+    }
+  });
+
   document.addEventListener("click", (event) => {
     const t = event.target;
     const hit = (sel) => t.closest(sel);
@@ -186,17 +213,10 @@
 
     // Đội ngũ: modal hồ sơ
     if (hit(".tpq-close") || t.classList.contains("tpq-modal")) {
-      hit(".tpq-modal")?.remove();
-      return;
+      return closeProfile();
     }
-    const founder = hit(".tpq-social-btn[type=button], .tpq-founder-cta");
-    el = hit(".tpq-card");
-    if (el || founder) {
-      const i = founder ? 0 : $$(".tpq-card").indexOf(el);
-      const tpl = $("#tpl-modal-" + i);
-      if (tpl) document.body.appendChild(tpl.content.cloneNode(true));
-      return;
-    }
+    el = hit("[data-modal]");
+    if (el) return openProfile(el.dataset.modal);
 
     if (hit(".mobile-menu-btn")) return toggleMobileMenu();
     if (hit(".darkmode-switch")) {
