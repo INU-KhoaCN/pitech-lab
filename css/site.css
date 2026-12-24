@@ -367,4 +367,4 @@ dialog.profile::backdrop { background: rgba(10, 16, 28, .55); backdrop-filter: b
 @media print {
   .site-header, .site-footer, .actions, .cta-band { display: none; }
 }
-@media (min-width: 900px) { .facts div:first-child { grid-column: span 2; } }
+@media (min-width: 900px) { .facts { grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); } }
