@@ -79,13 +79,25 @@
   });
 
   /* ---------- Bộ lọc hoạt động ---------- */
+  // Hai bộ lọc (loại, lĩnh vực) cùng tác động lên một danh sách; chọn lĩnh vực thì chỉ còn công bố.
+  const boLoc = {};
+  const apDung = (list) => {
+    const st = boLoc[list.id] || {};
+    $$('li', list).forEach((li) => {
+      const okType = !st.type || st.type === 'all' || li.dataset.type === st.type;
+      const okField = !st.field || st.field === 'all' || (li.dataset.field || '').split(' ').includes(st.field);
+      li.hidden = !(okType && okField);
+    });
+  };
   $$('.filter').forEach((bar) => {
     const list = document.getElementById(bar.dataset.for);
+    const key = bar.dataset.key || 'type';
     bar.addEventListener('click', (e) => {
       const b = e.target.closest('button');
-      if (!b) return;
+      if (!b || !list) return;
       $$('button', bar).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      $$('li', list).forEach((li) => { li.hidden = b.dataset.type !== 'all' && li.dataset.type !== b.dataset.type; });
+      (boLoc[list.id] ||= {})[key] = b.dataset.val || b.dataset.type;
+      apDung(list);
     });
   });
 

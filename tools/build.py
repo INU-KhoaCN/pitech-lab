@@ -96,13 +96,40 @@ ACTIVITIES = [
 ACTIVITIES.sort(key=lambda a: -int(a[0][:4]))
 
 
+# Lĩnh vực của từng công bố (khớp theo đầu tiêu đề). Một bài có thể thuộc nhiều lĩnh vực.
+FIELDS = [('cbir', 'CBIR'), ('grs', 'GRS'), ('llm', 'LLM'), ('ha', 'HA'), ('khac', 'Khác')]
+FIELD_NAME = {'cbir': 'Truy vấn ảnh theo nội dung (CBIR)', 'grs': 'Hệ gợi ý nhóm (GRS)', 'llm': 'Mô hình ngôn ngữ lớn (LLM)',
+              'ha': 'Đại số gia tử (HA)', 'khac': 'Lĩnh vực khác'}
+FIELD_OF = [
+    ('Towards Open-Set Dermatology', 'cbir'), ('U-Norm', 'cbir'), ('Learning Linear Fusion Weights', 'cbir'),
+    ('A Novel Fusion Ranking Multi-Query', 'cbir'), ('Nonlinear Fusion of Multiple', 'cbir'), ('Combining EMR', 'cbir'),
+    ('Efficient Content-based Image Retrieval', 'cbir'), ('Enhancing the Performance of Manifold Ranking', 'cbir'),
+    ('A Modified Efficient Manifold Ranking', 'cbir'), ('A Novel Non-Gaussian Feature', 'cbir'),
+    ('Learning Interaction Measure', 'cbir'), ('Ba báo cáo tại Hội nghị FAIR 2024', 'cbir khac'), ('Hai báo cáo tại Hội nghị FAIR X', 'cbir khac'),
+    ('Consensus-Driven Group Recommendation', 'grs'), ('Jaccard-Integrated Collaborative', 'grs'),
+    ('Evaluating Open-Weight Language Models', 'llm'), ('Reliability-Oriented Vietnamese Legal', 'llm'), ('A RabbitMQ-Driven Microservice', 'llm'),
+    ('Multichannel Image Contrast', 'ha'), ('Về hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Hai bài về tăng cường độ tương phản', 'ha'),
+    ('Enhancing Remote Sensing Image Contrast', 'ha'),
+]
+
+
+def field_of(title):
+    for k, f in FIELD_OF:
+        if title.startswith(k):
+            return f
+    return 'khac'
+
+
 def activity_list(items, list_id=None, show_type=True):
     lis = []
     for it in items:
         year, typ, label, title, body = it[:5]
         t = f'<span class="type">{label}</span>' if show_type else ''
+        fld = field_of(title) if typ == 'cong-bo' else ''
+        if fld and show_type:
+            t += ''.join(f'<span class="type type--field">{dict(FIELDS)[f]}</span>' for f in fld.split())
         link = (f' <a href="{it[5]}" target="_blank" rel="noopener">{e(it[6] if len(it) > 6 else "Xem")}</a>') if len(it) > 5 else ''
-        lis.append(f'<li data-type="{typ}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p></div></li>')
+        lis.append(f'<li data-type="{typ}" data-field="{fld}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p></div></li>')
     i = f' id="{list_id}"' if list_id else ''
     return f'<ol class="timeline"{i}>' + ''.join(lis) + '</ol>'
 
@@ -358,7 +385,7 @@ def build_webdoc():
              ('Gateway', '93 dòng đi thẳng vào vùng xử lý biệt lập; mô hình không thấy giá trị dòng'),
              ('Kết quả', '9 378,5 m, 93 đoạn; cao nhất 2 024,1 m'),
              ('Người khác hỏi', 'Thành viên phụ trách một phường, cùng câu hỏi, cùng đoạn mã → 1 008,8 m, 10 đoạn: khác nhau chỉ ở bộ lọc Gateway áp theo thuộc tính')]) +
-        '<p class="note">Ví dụ trên chạy với dữ liệu mô phỏng.</p>' +
+        '<p class="note-sm">Ví dụ trên chạy với dữ liệu mô phỏng.</p>' +
 
         '<h3 class="kb-group" id="dinh-tuyen" style="margin-top:56px">2. Định tuyến tự động – bốn tầng quyết định</h3>'
         '<div class="narrow"><p>“Định tuyến” trong WebDoc không phải một hộp đen chọn ngẫu nhiên. Mỗi yêu cầu đi qua bốn quyết định nối tiếp; tầng nào có hệ quả về quyền, dữ liệu hay chi phí thì luật bằng mã quyết định trước, mô hình chỉ phân loại phần còn lại.</p></div>' +
@@ -398,7 +425,7 @@ def build_webdoc():
             ['Bản vẽ kỹ thuật', 'Số hiệu, tên, phiên bản, công trình (khung tên); bảng thống kê: ký hiệu, tên, thông số, đơn vị, số lượng, tham chiếu bản vẽ khác'],
             ['Biểu mẫu, phiếu', 'Họ tên, ngày sinh, số định danh (kiểm tra logic), địa chỉ, số điện thoại, nội dung đăng ký; dữ liệu cá nhân chỉ xử lý bằng mô hình nội bộ'],
         ]) +
-        '<p class="note">Kết quả kiểm thử trên bộ hồ sơ mô phỏng: hồ sơ hoàn công đủ 6/6 trường; mục tiêu ≥ 95% trường đúng và 100% đầu ra qua được schema. Tìm theo metadata đúng 100% trên 2 000 tệp.</p>',
+        '<p class="note-sm">Kết quả kiểm thử trên bộ hồ sơ mô phỏng: hồ sơ hoàn công đủ 6/6 trường; mục tiêu ≥ 95% trường đúng và 100% đầu ra qua được schema. Tìm theo metadata đúng 100% trên 2 000 tệp.</p>',
         mist=True, id='chuyen-sau')
 
     body += section(head('Dữ liệu của tổ chức ở lại trong tổ chức', 'Phân loại từng tập dữ liệu, từng cột theo ba mức; quyết định đi đâu theo mức, rồi mới tới chi phí.') +
@@ -756,11 +783,18 @@ def build_partners():
 def build_activity():
     body = page_hero('Công bố và đề tài', 'Các công bố, đề tài và kết quả đào tạo sau đại học của thành viên Lab.',
                      [('index.html', 'Trang chủ'), (None, 'Hoạt động')])
-    body += section('<div class="filter" data-for="act-list" role="group" aria-label="Lọc theo loại">'
-                    '<button type="button" data-type="all" aria-pressed="true">Tất cả</button>'
-                    '<button type="button" data-type="cong-bo" aria-pressed="false">Công bố</button>'
-                    '<button type="button" data-type="de-tai" aria-pressed="false">Đề tài</button>'
-                    '<button type="button" data-type="dao-tao" aria-pressed="false">Đào tạo</button></div>' + activity_list(ACTIVITIES, 'act-list'))
+    pubs = [a for a in ACTIVITIES if a[1] == 'cong-bo']
+    dem = {k: sum(1 for a in pubs if k in field_of(a[3]).split()) for k, _ in FIELDS}
+    loai = ('<div class="filter" data-for="act-list" data-key="type" role="group" aria-label="Lọc theo loại"><span class="filter-label">Loại</span>'
+            '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
+            '<button type="button" data-val="cong-bo" aria-pressed="false">Công bố</button>'
+            '<button type="button" data-val="de-tai" aria-pressed="false">Đề tài</button>'
+            '<button type="button" data-val="dao-tao" aria-pressed="false">Đào tạo</button></div>')
+    linh_vuc = ('<div class="filter" data-for="act-list" data-key="field" role="group" aria-label="Lọc công bố theo lĩnh vực"><span class="filter-label">Lĩnh vực</span>'
+                '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
+                + ''.join(f'<button type="button" data-val="{k}" aria-pressed="false" title="{e(FIELD_NAME[k])}">{e(n)} <span class="count">{dem[k]}</span></button>' for k, n in FIELDS) + '</div>')
+    chu_thich = '<p class="field-note">' + ' · '.join(f'<strong>{n}</strong>: {e(FIELD_NAME[k])}' for k, n in FIELDS[:4]) + '</p>'
+    body += section(loai + linh_vuc + chu_thich + activity_list(ACTIVITIES, 'act-list'))
     body += cta('Muốn cùng thực hiện một đề tài?', 'Lab sẵn sàng hợp tác với trường, viện và doanh nghiệp.')
     out('hoat-dong.html', page('hoat-dong.html', 'Công bố và đề tài', 'Công bố khoa học, đề tài nghiên cứu và kết quả đào tạo của các thành viên Pitech Lab.', 'activity', body))
 
