@@ -11,6 +11,7 @@ from layout import (page, redirect, page_hero, section, head, chips, rows, steps
 from courses import COURSES, TRACK
 from team_data import PEOPLE
 
+ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = {}
 
@@ -113,7 +114,7 @@ def build_index():
 </div></section>'''
 
     dirs = ''.join(f'<li><div><span class="kicker">{d["label"]}</span><h3>{e(d["name"])}</h3></div>'
-                   f'<div><p>{e(d["intro"])}</p>{chips(d["tags"])}<p style="margin-top:12px"><a href="nghien-cuu.html#{d["id"]}">Đọc thêm về {d["label"].lower()}</a></p></div></li>'
+                   f'<div><p>{e(d["intro"])}</p>{chips(d["tags"])}<p style="margin-top:12px"><a class="more-link" href="nghien-cuu.html#{d["id"]}" aria-label="Chi tiết {d["label"].lower()}">Chi tiết{ARROW}</a></p></div></li>'
                    for d in DIRECTIONS)
     research = section(head('Ba hướng nghiên cứu', 'Mỗi nghiên cứu gồm đề xuất phương pháp, cơ sở toán học và thực nghiệm so với các phương pháp hiện có, hướng tới công bố quốc tế.') +
                        f'<ul class="rows">{dirs}</ul>')
@@ -133,7 +134,7 @@ def build_index():
 
     courses = section(head('Khóa học', 'Sáu khóa đi từ nền tảng toán và dữ liệu đến tác nhân AI, cộng một khóa cho người đi làm không cần lập trình.') +
                       track_html() + '<div style="height:32px"></div>' + course_cards() +
-                      '<p style="margin-top:24px"><a href="khoa-hoc.html">So sánh các khóa và lộ trình học</a></p>')
+                      f'<p style="margin-top:24px"><a class="more-link" href="khoa-hoc.html">Lộ trình học{ARROW}</a></p>')
 
     leader = PEOPLE[0]
     team = section(f'''<div class="leader">
@@ -144,7 +145,7 @@ def build_index():
 <div class="actions"><a class="btn btn-ghost" href="team.html">Xem lý lịch khoa học</a></div></div></div>''', mist=True)
 
     recent = section(head('Công bố và đề tài gần đây') + activity_list(ACTIVITIES[:6]) +
-                     '<p style="margin-top:20px"><a href="hoat-dong.html">Xem toàn bộ</a></p>')
+                     f'<p style="margin-top:20px"><a class="more-link" href="hoat-dong.html">Xem tất cả{ARROW}</a></p>')
 
     body = hero + research + products + courses + team + recent + cta(
         'Có bài toán cần nghiên cứu hoặc cần đội làm sản phẩm AI?',
@@ -171,7 +172,7 @@ def build_research():
                         ('Các bài tiếp theo', 'Hệ AI Agent khai thác bộ tài sản đó: khảo sát tài liệu, xác minh trích dẫn, lập lưới thực nghiệm, chạy song song, thống kê, phân tích ablation và phản biện nội bộ.'),
                         ('Con người quyết định', 'Tác giả kiểm tra lập luận và chứng minh, chọn kết quả đưa vào bài và chịu trách nhiệm về nội dung. Mục tiêu là tạp chí thuộc danh mục Scopus và Web of Science.'),
                     ]) + '</div>', mist=True)
-    body += section(head('Công bố gần đây') + activity_list([a for a in ACTIVITIES if a[1] == 'cong-bo'][:5]) + '<p style="margin-top:20px"><a href="hoat-dong.html">Toàn bộ công bố và đề tài</a></p>')
+    body += section(head('Công bố gần đây') + activity_list([a for a in ACTIVITIES if a[1] == 'cong-bo'][:5]) + f'<p style="margin-top:20px"><a class="more-link" href="hoat-dong.html">Xem tất cả{ARROW}</a></p>')
     body += cta('Bạn có bài toán cần nghiên cứu?', 'Pitech Lab cùng doanh nghiệp, trường đại học và viện nghiên cứu xây dựng đề tài và thử nghiệm giải pháp.')
     out('nghien-cuu.html', page('nghien-cuu.html', 'Nghiên cứu', 'Ba hướng nghiên cứu của Pitech Lab: Trí tuệ nhân tạo và Khoa học dữ liệu; An toàn thông tin và tính toán tin cậy; AIoT và hệ thống thông minh.', 'research', body))
 

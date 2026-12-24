@@ -168,6 +168,9 @@ html[data-theme="dark"] .btn-primary:hover { color: #0d1420; background: var(--c
 .crumbs a { color: var(--muted); }
 .crumbs span { margin: 0 6px; }
 
+.more-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .93rem; text-decoration: none; }
+.more-link svg { width: 16px; height: 16px; transition: transform .15s; }
+.more-link:hover svg { transform: translateX(3px); }
 /* ---------- Layout helpers ---------- */
 .grid { display: grid; gap: clamp(16px, 2.4vw, 28px); }
 .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
