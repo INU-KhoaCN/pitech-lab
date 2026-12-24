@@ -172,10 +172,10 @@ COURSES = [
     why=[
       ('AI Agent', 'Đầu ra có cấu trúc, RAG có trích dẫn, ReAct, điều phối công cụ, bộ nhớ hội thoại, MCP server và client, GraphRAG, RAG tự đánh giá và sửa lỗi.'),
       ('AgentOps', 'Ghi vết từng bước, cổng CI đánh giá hành trình agent, định tuyến theo chi phí, cache ngữ nghĩa, proxy che dữ liệu cá nhân, người duyệt trước thao tác ghi.'),
-      ('WebAI', 'Nối giao diện React, dịch vụ Java Spring Boot và dịch vụ AI Python; sandbox chạy mã; cổng dữ liệu kế thừa phân quyền RBAC/ABAC; bóc tách tài liệu vào cơ sở dữ liệu có kiểm duyệt.'),
+      ('WebAI', 'Nối giao diện React, dịch vụ Java Spring Boot và dịch vụ AI Python; cơ chế trả lời câu hỏi động theo ngữ cảnh; cổng dữ liệu kế thừa phân quyền RBAC/ABAC; bóc tách tài liệu vào cơ sở dữ liệu có kiểm duyệt.'),
     ],
     modules=[
-      ('Bài tập 1. Hệ tích hợp Agent – Sandbox', '2 ngày', ['Nối WebDoc với dịch vụ Python', 'Chạy mã do AI sinh trong sandbox', 'Cổng dữ liệu có phân quyền', 'Vòng lặp agent: định tuyến, lập kế hoạch, viết mã, phản biện, tổng hợp']),
+      ('Bài tập 1. Hệ tích hợp Agent trả lời theo ngữ cảnh', '2 ngày', ['Nối WebDoc với dịch vụ Python', 'Trả lời câu hỏi động: dựng cách tính, chạy trong vùng xử lý biệt lập', 'Cổng dữ liệu có phân quyền', 'Vòng lặp agent: định tuyến, lập kế hoạch, viết mã, phản biện, tổng hợp']),
       ('Bài tập 2. Nền tảng Agentic AI', '3 tuần', ['12 dự án, mỗi dự án chứng minh một năng lực cần cho môi trường thật', 'Quyết định dùng một agent hay nhiều agent bằng số đo, không bằng sơ đồ']),
       ('Bài tập 3. Bóc tách tài liệu thành cơ sở dữ liệu', '2 tuần', ['Nạp lô bản vẽ kỹ thuật và ảnh hồ sơ, làm rõ ảnh cũ mờ', 'Trích xuất có cấu trúc, liên kết nhiều tài liệu, sửa lỗi tiếng Việt, phát hiện trùng', 'Đưa vào cơ sở dữ liệu có kiểm duyệt']),
       ('Bài tập 4. Hạ tầng Agent và RAG nâng cao', '3 tuần', ['Lắp ráp ngữ cảnh động', 'Tìm kiếm lai và xếp hạng lại', 'Bộ nhớ ba tầng; nhóm agent có kiểu dữ liệu chặt', 'Harness tự tối ưu bằng vòng lặp AI']),
@@ -218,7 +218,7 @@ COURSES = [
         'Tổ chức cổng MCP, danh mục, phân quyền, nhật ký; thư viện skill có phiên bản và quy trình duyệt',
         'Đánh giá: bộ chấm điểm ba phần (tập phát triển, tập kiểm tra độc lập, tập an toàn), đánh giá hành trình, cổng CI',
         'Agent harness: vòng lặp, công cụ, quản lý ngữ cảnh, giới hạn thời gian và chi phí, tự kiểm tra; benchmark tác vụ dài',
-        'An toàn: proxy dữ liệu cá nhân, chặn chỉ dẫn độc giữa các agent, quyền tối thiểu, sandbox',
+        'An toàn: proxy dữ liệu cá nhân, chặn chỉ dẫn độc giữa các agent, quyền tối thiểu, vùng xử lý biệt lập',
         'Cổng mô hình: định tuyến mô hình nhỏ – lớn, cache ngữ nghĩa theo phạm vi quyền, quan sát và chi phí',
       ]),
     ],
