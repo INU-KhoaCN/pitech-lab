@@ -421,10 +421,13 @@ def build_webdoc():
          'Vòng lặp Python, mô hình nội bộ, YAML + Markdown; DSPy làm mốc so sánh', 'Công cụ'),
         ], hai_cot=True), mist=True, id='ky-thuat')
 
-    body += section(head('Một agent trước, nhiều agent khi đo được', 'Không dựng mỗi phòng ban một agent rồi chồng agent tổng lên trên: thông tin rơi rớt khi chuyền tay, luật mâu thuẫn, độ trễ tăng. Mặc định một agent dùng chung, có bộ kỹ năng theo nghiệp vụ và công cụ có giới hạn cứng; chỉ tách agent con khi bộ đánh giá cho thấy tốt hơn.') + cards([
-            ('Mặc định', 'Một agent và bộ kỹ năng', 'Một lời nhắc hệ thống chung, kỹ năng nạp khi cần, công cụ nhóm theo ý định người dùng.', None, None),
-            ('Khi đo được tốt hơn', 'Agent con như một công cụ', 'Ngữ cảnh phình to, cần chạy song song, phần việc ít phụ thuộc phần còn lại. So sánh trên cùng bộ đánh giá rồi mới giữ.', None, None),
-            ('Khi thứ tự cố định', 'Quy trình tất định', 'Sự kiện, hàng đợi, phê duyệt: cần chạy lại không trùng, thử lại, kiểm toán. Agent chỉ ở các bước cần hiểu nội dung.', None, None),
+    body += section(head('Thiết kế hỗ trợ một agent hoặc nhiều agent con', 'Cùng một nền tảng chạy được cả hai cách tổ chức: một agent dùng chung với bộ kỹ năng theo nghiệp vụ, hoặc một agent điều phối giao việc cho các agent con (sub-agent) chuyên trách. Hai cách dùng chung công cụ, phân quyền, nhật ký và bộ đánh giá, nên đơn vị có thể bắt đầu gọn rồi mở rộng, và so sánh hai cách trên cùng số đo trước khi chọn.') + cards([
+            ('Gọn, dễ vận hành', 'Một agent và bộ kỹ năng', 'Một lời nhắc hệ thống chung; kỹ năng nghiệp vụ (văn thư, kỹ thuật, vật tư, báo cáo…) nạp khi cần; công cụ nhóm theo ý định người dùng, có giới hạn cứng. Phù hợp phần lớn câu hỏi hằng ngày.', None, None),
+            ('Chuyên sâu, song song', 'Agent điều phối và agent con', 'Agent điều phối chia việc cho các agent con như Tìm hiểu, Tính toán, Kiểm tra, Soạn thảo; mỗi agent con có ngữ cảnh riêng, bàn giao bằng dữ liệu có cấu trúc, chạy song song khi việc độc lập. Phù hợp hồ sơ dài, báo cáo tổng hợp nhiều nguồn.', None, None),
+            ('Ổn định, kiểm toán được', 'Quy trình kết hợp agent', 'Các bước có thứ tự cố định (tiếp nhận, kiểm trùng, phê duyệt, thông báo) chạy theo quy trình, có thử lại và chống xử lý trùng; agent chỉ tham gia ở bước cần hiểu nội dung.', None, None),
+        ]) + '<div style="margin-top:28px"></div>' + rows([
+            ('Chuyển đổi bằng cấu hình', '<p>Bật hay tắt agent con, thêm kỹ năng, đổi mô hình cho từng vai đều nằm trong cấu hình; không phải viết lại mã nghiệp vụ.</p>'),
+            ('Quyết định bằng số đo', '<p>Mỗi cách tổ chức chạy trên cùng bộ câu hỏi chuẩn: độ đúng, thời gian, chi phí, số lần vượt quyền. Agent con được giữ ở nghiệp vụ nào cho kết quả tốt hơn đủ bù chi phí và độ trễ.</p>'),
         ]) + '<h3 style="margin:36px 0 8px">Vận hành như một hệ thống thật</h3>' + rows([
             ('Giám sát', '<p>Truy vết từng bước (agent, công cụ, bước tính toán, mô hình); bảng theo dõi độ trễ, chi phí theo ngày, người dùng, dự án; tỷ lệ lỗi; cảnh báo vòng lặp vượt ngưỡng, lỗi liên tiếp, chi phí đột biến.</p>'),
             ('Phát hành an toàn', '<p>Phiên bản lời nhắc hoặc mô hình mới nhận một phần nhỏ lưu lượng trước; vượt ngưỡng thì tự quay về bản cũ, hoặc quay về bằng một nút.</p>'),
