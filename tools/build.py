@@ -12,6 +12,7 @@ from courses import COURSES, TRACK
 from team_data import PEOPLE
 
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+UPRIGHT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = {}
 
@@ -26,7 +27,7 @@ for p in PEOPLE:
 
 # ---------------------------------------------------------------- Dữ liệu dùng chung
 DIRECTIONS = [
-    dict(id='huong-1', label='Hướng 1', name='Trí tuệ nhân tạo và Khoa học dữ liệu',
+    dict(id='huong-1', label='Hướng 1', name='Trí tuệ nhân tạo và Khoa học dữ liệu', short='Tìm ảnh tương tự, gợi ý cho nhóm và dự báo từ dữ liệu.',
          intro='Nghiên cứu, phát triển các phương pháp và mô hình trí tuệ nhân tạo, học máy, học sâu, thị giác máy tính, hệ thống gợi ý và phân tích, dự báo dữ liệu.',
          focus='Tập trung ứng dụng trong y tế, công nghiệp, nông nghiệp, kinh tế, kinh doanh và tài chính.',
          topics=[
@@ -36,7 +37,7 @@ DIRECTIONS = [
              ('Hệ hỗ trợ ra quyết định', 'Dùng đại số gia tử để mô hình hóa đánh giá bằng ngôn ngữ, hỗ trợ phân loại và cảnh báo trong kinh tế, tài chính.'),
          ],
          tags=['Học máy', 'Học sâu', 'Thị giác máy tính', 'Hệ thống gợi ý', 'Phân tích và dự báo dữ liệu']),
-    dict(id='huong-2', label='Hướng 2', name='An toàn thông tin và tính toán tin cậy',
+    dict(id='huong-2', label='Hướng 2', name='An toàn thông tin và tính toán tin cậy', short='Mật mã từ lý thuyết số, bảo mật Blockchain và an toàn cho hệ đa tác tử.',
          intro='Nghiên cứu các phương pháp, thuật toán và giải pháp bảo đảm an toàn, bảo mật và tính tin cậy của dữ liệu và hệ thống.',
          focus='Tập trung vào mật mã dựa trên lý thuyết số và bài toán Diophantine, bảo mật dữ liệu và giao dịch Blockchain, an toàn và bảo mật trong các hệ thống đa tác tử (Multi-Agent Systems).',
          topics=[
@@ -46,7 +47,7 @@ DIRECTIONS = [
              ('Kỹ nghệ phần mềm an toàn', 'DevSecOps cho triển khai trên đám mây; bảo mật ứng dụng di động.'),
          ],
          tags=['Mật mã', 'Lý thuyết số', 'Bài toán Diophantine', 'Blockchain', 'Hệ thống đa tác tử']),
-    dict(id='huong-3', label='Hướng 3', name='AIoT và các hệ thống thông minh',
+    dict(id='huong-3', label='Hướng 3', name='AIoT và các hệ thống thông minh', short='Kết hợp AI với camera và cảm biến để phân tích chuyển động, xử lý ngay trên thiết bị.',
          intro='Nghiên cứu, thiết kế và phát triển các hệ thống tích hợp Trí tuệ nhân tạo và Internet vạn vật (AIoT), Edge AI và các hệ thống thông minh, tự hành.',
          focus='Tập trung ứng dụng trong công nghiệp, nông nghiệp và tự động hóa.',
          topics=[
@@ -100,24 +101,21 @@ def track_html():
 def build_index():
     hero = f'''<section class="hero"><div class="wrap hero-grid">
 <div>
-  <h1>Nghiên cứu AI, làm sản phẩm và đào tạo kỹ sư từ bài toán thật</h1>
+  <h1>Nghiên cứu AI, làm sản phẩm và đào tạo kỹ sư từ bài toán thật<span class="dot-accent">.</span></h1>
   <p class="lead">Pitech Lab thuộc Innotech Solutions. Chúng tôi phát triển phương pháp mới về tìm kiếm ảnh, hệ gợi ý và hệ đa tác tử, đưa kết quả vào sản phẩm, và dạy lại chính những gì mình làm.</p>
-  <div class="actions"><a class="btn btn-primary" href="khoa-hoc.html">Xem các khóa học</a><a class="btn btn-ghost" href="nghien-cuu.html">Hướng nghiên cứu</a></div>
+  <div class="actions"><a class="btn btn-primary" href="khoa-hoc.html">Xem các khóa học{ARROW}</a><a class="btn btn-ghost" href="nghien-cuu.html">Hướng nghiên cứu</a></div>
   <ul class="hero-facts">
     <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>2</strong> đề tài cấp quốc gia và cấp Bộ đang tham gia</li>
   </ul>
 </div>
-<figure class="embed-figure">
-  <canvas id="embed-canvas" width="640" height="550" role="img" aria-label="Minh họa: các điểm dữ liệu gom thành ba cụm trên ba đường cong; một điểm truy vấn di chuyển và nối tới bảy điểm gần nhất."></canvas>
-  <figcaption><span><i class="legend-dot" style="background:var(--cobalt)"></i><i class="legend-dot" style="background:var(--jade)"></i><i class="legend-dot" style="background:var(--amber)"></i>Ảnh đã nhúng thành vector, nằm trên các đa tạp</span><span>Vòng tròn: ảnh truy vấn và 7 láng giềng gần nhất</span></figcaption>
-</figure>
+<figure class="hero-art"><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Hình khối 3D dạng nút ba lá có gân, màu xanh ngọc" fetchpriority="high"></figure>
 </div></section>'''
 
-    dirs = ''.join(f'<li><div><span class="kicker">{d["label"]}</span><h3>{e(d["name"])}</h3></div>'
-                   f'<div><p>{e(d["intro"])}</p>{chips(d["tags"])}<p style="margin-top:12px"><a class="more-link" href="nghien-cuu.html#{d["id"]}" aria-label="Chi tiết {d["label"].lower()}">Chi tiết{ARROW}</a></p></div></li>'
-                   for d in DIRECTIONS)
-    research = section(head('Ba hướng nghiên cứu', 'Mỗi nghiên cứu gồm đề xuất phương pháp, cơ sở toán học và thực nghiệm so với các phương pháp hiện có, hướng tới công bố quốc tế.') +
-                       f'<ul class="rows">{dirs}</ul>')
+    dirs = ''.join(f'<a class="dir-card" href="nghien-cuu.html#{d["id"]}"><div class="dir-media t{i}"><span class="n">0{i}</span>'
+                   f'<img src="assets/img/huong-{i}.webp" width="640" height="640" loading="lazy" alt=""></div>'
+                   f'<h3>{e(d["name"])}{UPRIGHT}</h3><p>{e(d["short"])}</p></a>' for i, d in enumerate(DIRECTIONS, start=1))
+    research = section(head('Hướng nghiên cứu', 'Mỗi nghiên cứu gồm đề xuất phương pháp, cơ sở toán học và thực nghiệm so với các phương pháp hiện có, hướng tới công bố quốc tế.') +
+                       f'<div class="dir-cards">{dirs}</div>')
 
     products = section(head('Sản phẩm từ nghiên cứu', 'Ba sản phẩm đang chạy, đều bắt nguồn từ đề tài và bài toán thật.') + f'''
 <div class="split split--media">

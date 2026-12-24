@@ -7,7 +7,7 @@ LAB_PHONE = '0904 140 022'
 LAB_PHONE_TEL = '0904140022'
 LAB_ADDR = '14 Phố Pháo Đài Láng, Hà Nội, phòng 502'
 SITE_URL = 'https://inu-khoacn.github.io/pitech-lab/'
-VERSION = '6'
+VERSION = '7'
 
 COURSES = [
     ('khoa-hoc-toan.html', 'Ngôn ngữ Toán học cho AI'),
@@ -47,9 +47,9 @@ ICON = {
     'close': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 }
 
-LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2350e6"/>'
+LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a088"/><stop offset="1" stop-color="#0b5a54"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/>'
         '<path d="M8 23V9h7.2a4.6 4.6 0 0 1 0 9.2H8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>'
-        '<circle cx="23.5" cy="21.5" r="2.6" fill="#f2a93b"/></svg>')
+        '<circle cx="23.5" cy="21.5" r="2.6" fill="#b7f0dc"/></svg>')
 
 THEME_BOOT = ("<script>(function(){var p=location.pathname;if(/\\.html$/.test(p)){p=p.replace(/index\\.html$/,'').replace(/\\.html$/,'');history.replaceState(null,'',p+location.search+location.hash);}"
               "try{var t=localStorage.getItem('pitech-theme');}catch(e){}"
@@ -80,7 +80,7 @@ def nav_html(current):
         items.append(f'<li class="nav-item{cur}"><button class="nav-link" type="button" aria-expanded="false">{label}{ICON["chev"]}</button>'
                      f'<ul class="submenu">{links}</ul></li>')
     return ('<nav class="nav" id="nav" aria-label="Menu chính"><ul>' + ''.join(items) +
-            '<li class="nav-item"><a href="contact.html" class="btn btn-primary btn-sm">Liên hệ</a></li></ul></nav>')
+            '<li class="nav-item"><a href="contact.html" class="btn btn-primary btn-sm">Liên hệ<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></nav>')
 
 
 def header(current):
@@ -130,7 +130,7 @@ def page(filename, title, desc, current, body, *, full_title=None, extra_head=''
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#2350e6">
+<meta name="theme-color" content="#0f766e">
 <link rel="canonical" href="{SITE_URL}{clean(filename)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(t)}">
