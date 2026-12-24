@@ -22,7 +22,7 @@ PEOPLE = [
       ]),
       ('Đề tài tiêu biểu', 'list', [
         'Ứng dụng AI và Big Data đánh giá thể chất sinh viên các trường sư phạm (NAFOSTED NCUD.10-2025.08, 2025 – nay) · thành viên chủ chốt',
-        'Ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu (Bộ Công an, BCN.2024.H05.02, 2024 – 2025) · thành viên chủ chốt',
+        'Ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu (đề tài cấp Bộ, 2024 – 2025) · thành viên chủ chốt',
         'Phương pháp tính toán trực tiếp trên từ ngôn ngữ dựa trên đại số gia tử (NAFOSTED 102.01-2017.06, 2017 – 2019) · thành viên chủ chốt',
         'Hệ thống điều khiển bằng giọng nói cho robot hút bụi tự hành (TP Hà Nội, 2011 – 2013) · chủ nhiệm',
         'Hệ thống hội thoại tiếng Việt hai chiều cho xe lăn điện thông minh (Bộ TT&TT, 2011) · chủ nhiệm',
@@ -44,7 +44,7 @@ PEOPLE = [
     photo=None, initials='NK',
     unit='Pitech Lab, Innotech AI Solutions · Quản lý dự án và kỹ sư AI, IcanFarm',
     degree='Kỹ sư Systems Engineering (loại Xuất sắc, GPA 3.75), Conestoga College, Canada',
-    bio='Kỹ sư cơ điện tử và tự động hóa, hai năm gần đây chuyên sâu AI và thị giác máy tính. Kết hợp nền tảng phần cứng (robot, PLC/HMI, đồ gá, CNC, đo lường quang học 3D và SPC) với truy vấn ảnh, xếp hạng và hợp nhất kết quả. Thành viên nghiên cứu các đề tài NAFOSTED và Bộ Công an.',
+    bio='Kỹ sư cơ điện tử và tự động hóa, hai năm gần đây chuyên sâu AI và thị giác máy tính. Kết hợp nền tảng phần cứng (robot, PLC/HMI, đồ gá, CNC, đo lường quang học 3D và SPC) với truy vấn ảnh, xếp hạng và hợp nhất kết quả. Thành viên nghiên cứu các đề tài cấp quốc gia (NAFOSTED) và cấp Bộ.',
     tags=['CBIR & Manifold Ranking', 'Rank Fusion', 'Group Recommender Systems', 'Computer Vision', 'Sensor Data & IoT', 'Mechatronics & Automation', 'Precision Metrology'],
     award=None,
     links=[('LinkedIn', 'https://www.linkedin.com/in/nguyen-khoi-ngo'), ('GitHub', 'https://github.com/KhoiNgo0703')],
@@ -58,7 +58,7 @@ PEOPLE = [
       ]),
       ('Đề tài nghiên cứu', 'list', [
         'Ứng dụng AI và Big Data đánh giá thể chất sinh viên (NAFOSTED NCUD.10-2025.08, 2025 – nay) · thành viên',
-        'Ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu (Bộ Công an, BCN.2024.H05.02) · thành viên',
+        'Ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu (đề tài cấp Bộ, 2024 – 2025) · thành viên',
       ]),
       ('Công bố', 'pubs', [
         ('A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 2025 (Scopus)'),
@@ -79,7 +79,7 @@ PEOPLE = [
     photo=None, initials='PN',
     unit='Trưởng Bộ môn Khoa học dữ liệu, Khoa Công nghệ, Trường Đại học Intracom · Kỹ sư phần mềm, Innotech Solution',
     degree='Thạc sĩ CNTT (2026), nghiên cứu sinh CNTT, Trường Đại học Điện lực',
-    bio='Hơn năm năm làm kỹ sư phần mềm về phát triển web, AI, NLP, OCR và hệ thống thông tin. Nghiên cứu hệ gợi ý nhóm với tích phân mờ Choquet, truy vấn ảnh theo nội dung, ứng dụng LLM và AI agent, kỹ nghệ phần mềm an toàn. Thành viên nghiên cứu các đề tài NAFOSTED và Bộ Công an.',
+    bio='Hơn năm năm làm kỹ sư phần mềm về phát triển web, AI, NLP, OCR và hệ thống thông tin. Nghiên cứu hệ gợi ý nhóm với tích phân mờ Choquet, truy vấn ảnh theo nội dung, ứng dụng LLM và AI agent, kỹ nghệ phần mềm an toàn. Thành viên nghiên cứu các đề tài cấp quốc gia (NAFOSTED) và cấp Bộ.',
     tags=['Group Recommender Systems', 'Choquet Fuzzy Integral', 'CBIR', 'NLP & OCR tiếng Việt', 'LLM, RAG & AI Agents', 'DevSecOps'],
     award='Sản phẩm R-One Recycling ATM (phân loại rác bằng AI) đạt giải Most Innovative Product 2022 của EuroCham & NordCham.',
     sections=[
@@ -91,7 +91,7 @@ PEOPLE = [
       ]),
       ('Đề tài nghiên cứu', 'list', [
         'Ứng dụng AI và Big Data đánh giá thể chất sinh viên (NAFOSTED NCUD.10-2025.08, 2025 – nay) · thành viên',
-        'Ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu (Bộ Công an, BCN.2024.H05.02) · thành viên',
+        'Ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu (đề tài cấp Bộ, 2024 – 2025) · thành viên',
       ]),
       ('Công bố', 'pubs', [
         ('Investigating Security Challenges and Implementing Secure Features in Mobile App Development with React Native and Kotlin', 'IEEE EEE-AM 2025 (Scopus)'),

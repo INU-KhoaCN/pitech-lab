@@ -66,7 +66,7 @@ ACTIVITIES = [
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
     ('2025', 'cong-bo', 'Công bố', 'Investigating Security Challenges and Implementing Secure Features in Mobile App Development with React Native and Kotlin', 'IEEE EEE-AM 2025 (Scopus). Phạm Thị Ngọc và cộng sự.'),
     ('2025', 'de-tai', 'Đề tài', 'Ứng dụng AI và Big Data trong đánh giá thể chất sinh viên các trường đại học sư phạm', 'Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED), mã NCUD.10-2025.08, từ 2025. Các thành viên Lab tham gia nghiên cứu; sản phẩm PoseAI phát triển từ đề tài này.'),
-    ('2024–2025', 'de-tai', 'Đề tài', 'Nghiên cứu, ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu', 'Bộ Công an, mã BCN.2024.H05.02, 12/2024 – 12/2025. Các thành viên Lab tham gia nghiên cứu.'),
+    ('2024–2025', 'de-tai', 'Đề tài', 'Nghiên cứu, ứng dụng công nghệ Big Data xây dựng hệ thống quản lý dữ liệu', 'Đề tài cấp Bộ, 12/2024 – 12/2025. Các thành viên Lab tham gia nghiên cứu.'),
     ('2024–2025', 'dao-tao', 'Đào tạo', 'Hai nghiên cứu sinh bảo vệ thành công luận án tiến sĩ', 'Do TS. Ngô Hoàng Huy hướng dẫn chính, tại Trường Đại học Điện lực, về truy vấn ảnh theo nội dung và xếp hạng đa tạp.'),
     ('2024', 'cong-bo', 'Công bố', 'Nonlinear Fusion of Multiple Efficient Manifold Rankings in Content-Based Medical Image Retrieval', 'International Symposium on Grids & Clouds (ISGC 2024), Đài Bắc. Proceedings of Science 458.'),
     ('2024', 'cong-bo', 'Công bố', 'Combining EMR Rankings for Multi-Image Queries', 'International Computer Symposium (ICS 2024), Đài Loan.'),
@@ -104,7 +104,7 @@ def build_index():
   <p class="lead">Pitech Lab thuộc Innotech Solutions. Chúng tôi phát triển phương pháp mới về tìm kiếm ảnh, hệ gợi ý và hệ đa tác tử, đưa kết quả vào sản phẩm, và dạy lại chính những gì mình làm.</p>
   <div class="actions"><a class="btn btn-primary" href="khoa-hoc.html">Xem các khóa học</a><a class="btn btn-ghost" href="nghien-cuu.html">Hướng nghiên cứu</a></div>
   <ul class="hero-facts">
-    <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>2</strong> đề tài NAFOSTED và Bộ Công an đang tham gia</li>
+    <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>2</strong> đề tài cấp quốc gia và cấp Bộ đang tham gia</li>
   </ul>
 </div>
 <figure class="embed-figure">
@@ -352,7 +352,7 @@ def build_about():
                      [('index.html', 'Trang chủ'), (None, 'Giới thiệu')])
     body += section(f'''<div class="split"><div>{head('Nghiên cứu, sản phẩm và đào tạo đi cùng nhau')}</div><div>
 <p>Kết quả nghiên cứu về tìm kiếm ảnh, hệ gợi ý, hệ đa tác tử và AIoT được đưa vào sản phẩm như WebDoc Genadata và PoseAI. Các sản phẩm đó trở thành nơi học viên thực hành: khóa Kỹ sư AI chạy toàn bộ bài tập trên WebDoc Genadata.</p>
-<p>Lab tham gia các đề tài của Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED) và Bộ Công an, công bố tại các tạp chí, hội nghị trong nước và quốc tế.</p>
+<p>Lab tham gia các đề tài của Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED) và đề tài cấp Bộ, công bố tại các tạp chí, hội nghị trong nước và quốc tế.</p>
 <ul class="stat-line" style="margin-top:28px"><li><strong>3</strong><span>hướng nghiên cứu</span></li><li><strong>3</strong><span>sản phẩm</span></li><li><strong>6</strong><span>khóa học</span></li><li><strong>4</strong><span>thành viên chính</span></li></ul>
 </div></div>''')
     body += section(head('Giá trị Lab theo đuổi') + cards([
