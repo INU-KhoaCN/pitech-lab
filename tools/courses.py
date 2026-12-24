@@ -57,7 +57,7 @@ COURSES = [
     facts=[('Cấu trúc', '4 chương, có bài tập lập trình'), ('Công cụ', 'Python, pandas, scikit-learn'), ('Dữ liệu thực hành', 'Wine, Breast Cancer, MovieLens 100K'), ('Học trước', 'Python cơ bản; nên học Khóa 01')],
     why=[],
     modules=[
-      ('Chương 1. Dữ liệu trong học máy', 'Tài liệu "Tổng quan về Data trong học máy"', [
+      ('Chương 1. Dữ liệu trong học máy', '', [
         'Phân biệt dữ liệu và tri thức; dữ liệu thô và dữ liệu đặc trưng',
         'Theo cấu trúc: có cấu trúc, không cấu trúc, bán cấu trúc (JSON, XML), Big Data, đa phương thức, metadata',
         'Theo giá trị: số, phân loại, thứ tự, chuỗi thời gian, vector, chuỗi tuần tự, không gian, đồ thị; có nhãn và không nhãn',
@@ -65,14 +65,14 @@ COURSES = [
         'Dữ liệu IoT, dữ liệu log, dữ liệu mạng xã hội: đặc điểm, thách thức, kỹ thuật xử lý',
         'Vector embedding cho văn bản, ảnh, âm thanh, chuỗi thời gian, mạng xã hội; đa tạp dữ liệu và PCA, t-SNE, UMAP, Isomap',
       ]),
-      ('Chương 2. Tiền xử lý dữ liệu', 'Tài liệu "Tổng quan về tiền xử lý dữ liệu", "Grouping", "Toán tử Window"', [
+      ('Chương 2. Tiền xử lý dữ liệu', '', [
         'Mục tiêu và nguyên tắc: toàn vẹn, phù hợp, hiệu quả, luôn đánh giá chất lượng sau từng bước',
         'Làm sạch, chuẩn hóa định dạng, xử lý giá trị thiếu và ngoại lệ (IQR, z-score); Min-Max, z-score; cân bằng dữ liệu bằng SMOTE',
         'Grouping và Aggregation: các kiểu nhóm, hàm tổng hợp, nhóm để điều chỉnh phân bố dữ liệu',
         'Toán tử Window: cửa sổ trượt, cửa sổ mở rộng, trung bình động có trọng số, EMA, cửa sổ thích ứng',
         'Tạo đặc trưng bằng cửa sổ và tích chập cho chuỗi thời gian, ảnh, văn bản, âm thanh; so sánh Grouping với Window',
       ]),
-      ('Chương 3. Độ đo khoảng cách và độ đo tương tự', 'Tài liệu "Tổng quan về độ đo khoảng cách và độ đo tương tự", phần 1–3', [
+      ('Chương 3. Độ đo khoảng cách và độ đo tương tự', '', [
         'Tính chất metric; quan hệ giữa khoảng cách và độ tương tự',
         'Với vector: Euclidean, Manhattan, Minkowski, Mahalanobis; Cosine, Pearson',
         'Đo sai số giữa hai vector: RMSE, MAE, MAPE, chỉ số R² (ví dụ trên MovieLens 100K)',
@@ -80,7 +80,7 @@ COURSES = [
         'Khoảng cách giữa các nút trên đồ thị, giữa văn bản, giữa các phân phối xác suất',
         'Độ đo hỗn hợp, kết hợp nhiều độ đo, độ đo trên đa tạp dữ liệu và độ đo học được',
       ]),
-      ('Chương 4. Phân cụm và ứng dụng', 'Bài giảng "Phân cụm dựa trên tâm cụm" và tài liệu "Ứng dụng của phân cụm dữ liệu"', [
+      ('Chương 4. Phân cụm và ứng dụng', '', [
         'Phân cụm có tâm: K-Means, Fuzzy C-Means, mô hình hỗn hợp Gaussian (GMM); phân cụm theo mật độ DBSCAN',
         'Đánh giá phân cụm: Silhouette, Davies-Bouldin, Calinski-Harabasz; chọn số cụm và tham số',
         'Vẽ chân dung khách hàng: phân cụm, diễn giải từng nhóm và đề xuất chiến lược kinh doanh',
