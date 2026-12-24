@@ -89,9 +89,11 @@ async function layTep(ten, sha) {
   return res;
 }
 
-function tenTep(url) {
+// Địa chỉ không có đuôi (vd. khoa-hoc) được hiểu là tệp khoa-hoc.html, giống cách GitHub Pages phục vụ.
+function tenTep(url, ds) {
   let ten = decodeURIComponent(url.pathname.slice(GOC.pathname.length));
   if (ten === '' || ten.endsWith('/')) ten += 'index.html';
+  if (ds && !ds.tep[ten] && ds.tep[`${ten}.html`]) ten += '.html';
   return ten;
 }
 
@@ -99,7 +101,7 @@ async function traLoi(request) {
   const url = new URL(request.url);
   const ds = await layDanhSach();
   if (!ds) return fetch(request); // chưa từng liên hệ được với GitHub: không có gì để so
-  const ten = tenTep(url);
+  const ten = tenTep(url, ds);
   const sha = ds.tep[ten];
   if (sha) {
     const res = await layTep(ten, sha);
@@ -125,7 +127,7 @@ self.addEventListener('message', (event) => {
     if (!ds) return event.ports[0].postMessage(null);
     let biSua = false;
     if (event.data.kiemTraTrang) {
-      const ten = tenTep(new URL(event.data.kiemTraTrang));
+      const ten = tenTep(new URL(event.data.kiemTraTrang), ds);
       biSua = !ds.tep[ten] || !(await taiVaKiemTra(new URL(ten, GOC), ds.tep[ten]));
     }
     event.ports[0].postMessage({ phienBan: ds.phienBan, biSua });

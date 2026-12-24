@@ -1,4 +1,5 @@
 """Khung chung của mọi trang: đầu trang, menu, chân trang và các khối dựng sẵn."""
+import re
 from html import escape as e
 
 LAB_MAIL = 'innotech.ai.solution@gmail.com'
@@ -6,7 +7,7 @@ LAB_PHONE = '0904 140 022'
 LAB_PHONE_TEL = '0904140022'
 LAB_ADDR = '14 Phố Pháo Đài Láng, Hà Nội, phòng 502'
 SITE_URL = 'https://inu-khoacn.github.io/pitech-lab/'
-VERSION = '4'
+VERSION = '5'
 
 COURSES = [
     ('khoa-hoc-toan.html', 'Ngôn ngữ Toán học cho AI'),
@@ -50,9 +51,21 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32
         '<path d="M8 23V9h7.2a4.6 4.6 0 0 1 0 9.2H8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>'
         '<circle cx="23.5" cy="21.5" r="2.6" fill="#f2a93b"/></svg>')
 
-THEME_BOOT = ("<script>(function(){try{var t=localStorage.getItem('pitech-theme');}catch(e){}"
+THEME_BOOT = ("<script>(function(){var p=location.pathname;if(/\\.html$/.test(p)){p=p.replace(/index\\.html$/,'').replace(/\\.html$/,'');history.replaceState(null,'',p+location.search+location.hash);}"
+              "try{var t=localStorage.getItem('pitech-theme');}catch(e){}"
               "if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
               "document.documentElement.dataset.theme=t;})();</script>")
+
+
+def clean(name):
+    """index.html -> '' ; khoa-hoc.html -> khoa-hoc"""
+    return '' if name == 'index.html' else re.sub(r'\.html$', '', name)
+
+
+def clean_links(html):
+    """Bỏ đuôi .html ở mọi link nội bộ; trang chủ thành ./"""
+    html = re.sub(r'(href|url)=(["\']?)index\.html(?=["\'#?;\s>])', r'\1=\2./', html)
+    return re.sub(r'(href|url)=(["\']?)([a-z0-9-]+)\.html(?=["\'#?;\s>])', r'\1=\2\3', html)
 
 
 def nav_html(current):
@@ -110,7 +123,7 @@ def footer():
 
 def page(filename, title, desc, current, body, *, full_title=None, extra_head=''):
     t = full_title or f'{title} | Pitech Lab'
-    return f'''<!DOCTYPE html>
+    return clean_links(f'''<!DOCTYPE html>
 <html lang="vi" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -118,7 +131,7 @@ def page(filename, title, desc, current, body, *, full_title=None, extra_head=''
 <title>{e(t)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#2350e6">
-<link rel="canonical" href="{SITE_URL}{'' if filename == 'index.html' else filename}">
+<link rel="canonical" href="{SITE_URL}{clean(filename)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(t)}">
 <meta property="og:description" content="{e(desc)}">
@@ -142,17 +155,17 @@ def page(filename, title, desc, current, body, *, full_title=None, extra_head=''
 <script src="js/site.js?v={VERSION}" defer></script>
 </body>
 </html>
-'''
+''')
 
 
 def redirect(target, title):
-    return f'''<!DOCTYPE html>
+    return clean_links(f'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | Pitech Lab</title><meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{SITE_URL}{target.split('#')[0]}">
+<title>{e(title)} | Pitech Lab</title><meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{SITE_URL}{clean(target.split('#')[0])}">
 <link rel="stylesheet" href="css/site.css?v={VERSION}"></head>
 <body><main class="wrap section"><p>Trang này đã chuyển. <a href="{target}">Mở {e(title)}</a>.</p></main>
 <script src="cau-hinh.js"></script><script src="js/bao-ve.js"></script></body></html>
-'''
+''')
 
 
 # ---------- Khối dựng sẵn ----------

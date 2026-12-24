@@ -34,6 +34,10 @@ Dùng hosting khác thì chép toàn bộ tệp lên đó và vẫn giữ repo G
 | `contact.html` | Liên hệ |
 | `genadata.html`, `dao-tao.html`, `training-software-development.html`, `blog.html`, `blog-detail.html` | Chuyển hướng từ địa chỉ cũ |
 
+## Địa chỉ không có đuôi .html
+
+Link trong trang dùng địa chỉ gọn, ví dụ `.../pitech-lab/khoa-hoc` thay cho `.../khoa-hoc.html`. GitHub Pages tự tìm tệp `khoa-hoc.html`; `sw.js` cũng hiểu như vậy. Ai mở địa chỉ cũ có `.html` vẫn vào được, và thanh địa chỉ tự đổi về dạng gọn. Vì vậy mở thẳng tệp trên máy (`file://`) sẽ không bấm link được; muốn xem thử trên máy, hãy chạy một máy chủ có hỗ trợ địa chỉ không đuôi.
+
 ## Sửa nội dung
 
 Không sửa tay các tệp `.html`. Sửa trong `tools/` rồi chạy lại:
