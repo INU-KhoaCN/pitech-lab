@@ -6,7 +6,7 @@ LAB_PHONE = '0904 140 022'
 LAB_PHONE_TEL = '0904140022'
 LAB_ADDR = '14 Phố Pháo Đài Láng, Hà Nội, phòng 502'
 SITE_URL = 'https://inu-khoacn.github.io/pitech-lab/'
-VERSION = '2'
+VERSION = '3'
 
 COURSES = [
     ('khoa-hoc-toan.html', 'Ngôn ngữ Toán học cho AI'),
