@@ -164,10 +164,10 @@ def build_research():
                      'Pitech Lab nghiên cứu phương pháp mới, chứng minh cơ sở toán học, đánh giá thực nghiệm và đưa kết quả vào sản phẩm cho y tế, công nghiệp, nông nghiệp, kinh tế, kinh doanh và tài chính.',
                      [('index.html', 'Trang chủ'), (None, 'Nghiên cứu')])
     body += section(''.join(blocks))
-    body += section(head('Cách Lab làm nghiên cứu', 'AI hỗ trợ ở mọi khâu, nhưng tác giả là người kiểm tra lập luận và chịu trách nhiệm về nội dung công bố.') +
+    body += section(head('Cách Lab làm nghiên cứu', 'Mỗi hướng đi từ một kết quả nền tảng vững chắc đến chuỗi công bố tiếp theo. Tác giả kiểm tra lập luận và chịu trách nhiệm về nội dung công bố.') +
                     '<div class="narrow">' + steps([
-                        ('Bài công bố đầu tiên', 'Tác giả làm việc cùng trợ lý AI và tự đi qua từng bước để nắm chắc phương pháp, dữ liệu, chứng minh và thực nghiệm. Kết quả là bài báo nền cùng bộ mã, dữ liệu và bảng so sánh với các phương pháp khác, dùng lại được.'),
-                        ('Các bài tiếp theo', 'Hệ AI Agent khai thác bộ tài sản đó: khảo sát tài liệu, xác minh trích dẫn, lập lưới thực nghiệm, chạy song song, thống kê, phân tích ablation và phản biện nội bộ.'),
+                        ('Xây dựng kết quả nền tảng', 'Bài công bố đầu tiên đặt nền cho cả hướng nghiên cứu: phương pháp đề xuất, đầy đủ dữ liệu, cơ sở toán học và thực nghiệm so sánh với các phương pháp hiện có. Bộ mã, dữ liệu và kết quả thực nghiệm được chuẩn hóa để từ đó phát triển các nghiên cứu tiếp theo.'),
+                        ('Các bài tiếp theo', 'Từ kết quả nền tảng, hệ AI Agent hỗ trợ mở rộng: khảo sát tài liệu, xác minh trích dẫn, lập lưới thực nghiệm, chạy song song, thống kê, phân tích ablation và phản biện nội bộ.'),
                         ('Con người quyết định', 'Tác giả kiểm tra lập luận và chứng minh, chọn kết quả đưa vào bài và chịu trách nhiệm về nội dung. Mục tiêu là tạp chí thuộc danh mục Scopus và Web of Science.'),
                     ]) + '</div>', mist=True)
     body += section(head('Công bố gần đây') + activity_list([a for a in ACTIVITIES if a[1] == 'cong-bo'][:5]) + f'<p style="margin-top:20px"><a class="more-link" href="hoat-dong.html">Xem tất cả{ARROW}</a></p>')
