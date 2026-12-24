@@ -4,4 +4,3 @@ self.CAU_HINH = {
   khoGoc: 'INU-KhoaCN/pitech-lab',
   nhanh: 'main',
 };
-self.DU_LIEU = {};

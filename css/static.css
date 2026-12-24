@@ -1,0 +1,37 @@
+/* Chỉ dùng cho bản tĩnh */
+#static-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 100000;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #fff;
+  font: 500 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+}
+#static-toast.show { opacity: 1; transform: translate(-50%, 0); }
+[data-href] { cursor: pointer; }
+
+/* Trang tĩnh: không có tài khoản */
+.user-info, .mobile-account-btn { display: none !important; }
+.footer-logo:not([src]) { display: none; }
+img.img-missing { visibility: visible; background: linear-gradient(135deg, #dbeafe, #d1fae5); color: transparent; min-height: 160px; object-fit: cover; }
+
+/* Trang Nghiên cứu, Sản phẩm, Đối tác */
+.face-hero--text { grid-template-columns: minmax(0, 1fr) !important; }
+.face-hero--text .face-hero__copy { max-width: 46rem; }
+.lab-card { display: flex; flex-direction: column; gap: .6rem; text-decoration: none; color: inherit; }
+.lab-card .stack-grid { margin-top: auto; padding-top: .5rem; }
+.lab-num { font-size: .85rem; font-weight: 700; color: #1a8cff; }
+.lab-link { margin-top: .4rem; font-weight: 600; color: #1a8cff; }
+.lab-products { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)) !important; }
+.lab-body { display: flex; flex-direction: column; gap: 1rem; max-width: 44rem; }
+.lab-body p { margin: 0; line-height: 1.7; }
+.lab-page section[id] { scroll-margin-top: 90px; }

@@ -1,0 +1,12 @@
+.setting-module[data-v-3875aa4b] { max-width: 600px; }
+.appearance-section[data-v-3875aa4b] { margin-bottom: 8px; }
+.appearance-section h4[data-v-3875aa4b] { margin-bottom: 12px; font-weight: 600; }
+.theme-options[data-v-3875aa4b] { display: flex; gap: 16px; }
+.theme-card[data-v-3875aa4b] { width: 120px; padding: 12px; border: 2px solid rgb(232, 232, 232); border-radius: 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+.theme-card.active[data-v-3875aa4b] { border-color: var(--primary, #2563eb); box-shadow: rgba(26, 140, 255, 0.2) 0px 0px 0px 2px; }
+.theme-preview[data-v-3875aa4b] { width: 100%; height: 60px; border-radius: 6px; margin-bottom: 8px; }
+.light-preview[data-v-3875aa4b] { background: linear-gradient(135deg, rgb(240, 244, 248), rgb(228, 233, 239)); border: 1px solid rgb(221, 221, 221); }
+.dark-preview[data-v-3875aa4b] { background: linear-gradient(135deg, rgb(7, 17, 31), rgb(14, 30, 53)); }
+.color-options[data-v-3875aa4b] { display: flex; gap: 10px; }
+.color-dot[data-v-3875aa4b] { width: 32px; height: 32px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; transition: 0.2s; }
+.color-dot.active[data-v-3875aa4b] { border-color: rgb(51, 51, 51); transform: scale(1.15); }

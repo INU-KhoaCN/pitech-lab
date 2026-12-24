@@ -1,0 +1,32 @@
+:where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"], :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"] { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; font-size: 14px; box-sizing: border-box; }
+:where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"]::before, :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"]::before, :where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"]::after, :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"]::after { box-sizing: border-box; }
+:where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"] [class^="ant-alert"], :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"] [class^="ant-alert"], :where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"] [class*=" ant-alert"], :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"] [class*=" ant-alert"] { box-sizing: border-box; }
+:where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"] [class^="ant-alert"]::before, :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"] [class^="ant-alert"]::before, :where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"] [class*=" ant-alert"]::before, :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"] [class*=" ant-alert"]::before, :where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"] [class^="ant-alert"]::after, :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"] [class^="ant-alert"]::after, :where(.css-dev-only-do-not-override-1p3hq3p)[class^="ant-alert"] [class*=" ant-alert"]::after, :where(.css-dev-only-do-not-override-1p3hq3p)[class*=" ant-alert"] [class*=" ant-alert"]::after { box-sizing: border-box; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert { box-sizing: border-box; margin: 0px; padding: 8px 12px; color: rgba(0, 0, 0, 0.88); font-size: 14px; line-height: 1.57143; list-style: none; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; position: relative; display: flex; align-items: center; overflow-wrap: break-word; border-radius: 8px; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert.ant-alert-rtl { direction: rtl; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert .ant-alert-content { flex: 1 1 0%; min-width: 0px; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert .ant-alert-icon { margin-inline-end: 8px; line-height: 0; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-description { display: none; font-size: 14px; line-height: 1.57143; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-message { color: rgba(0, 0, 0, 0.88); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert.ant-alert-motion-leave { overflow: hidden; opacity: 1; transition: max-height 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86), opacity 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86), padding-top 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86), padding-bottom 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86), margin-bottom 0.3s cubic-bezier(0.78, 0.14, 0.15, 0.86); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert.ant-alert-motion-leave-active { max-height: 0px; padding-top: 0px; padding-bottom: 0px; opacity: 0; margin-bottom: 0px !important; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-with-description { align-items: flex-start; padding-inline: 24px; padding-block: 20px; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-with-description .ant-alert-icon { margin-inline-end: 12px; font-size: 24px; line-height: 0; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-with-description .ant-alert-message { display: block; margin-bottom: 8px; color: rgba(0, 0, 0, 0.88); font-size: 16px; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-with-description .ant-alert-description { display: block; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-banner { margin-bottom: 0px; border-radius: 0px; border: 0px !important; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-success { background-color: rgb(246, 255, 237); border: 1px solid rgb(183, 235, 143); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-success .ant-alert-icon { color: rgb(82, 196, 26); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-info { background-color: rgb(230, 244, 255); border: 1px solid rgb(145, 202, 255); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-info .ant-alert-icon { color: rgb(22, 119, 255); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-warning { background-color: rgb(255, 251, 230); border: 1px solid rgb(255, 229, 143); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-warning .ant-alert-icon { color: rgb(250, 173, 20); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-error { background-color: rgb(255, 242, 240); border: 1px solid rgb(255, 204, 199); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-error .ant-alert-icon { color: rgb(255, 77, 79); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-error .ant-alert-description > pre { margin: 0px; padding: 0px; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-action { margin-inline-start: 8px; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert .ant-alert-close-icon { margin-inline-start: 8px; padding: 0px; overflow: hidden; font-size: 12px; line-height: 12px; background-color: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; outline: none; cursor: pointer; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert .ant-alert-close-icon .anticon-close { color: rgba(0, 0, 0, 0.45); transition: color 0.2s; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert .ant-alert-close-icon .anticon-close:hover { color: rgba(0, 0, 0, 0.88); }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-close-text { color: rgba(0, 0, 0, 0.45); transition: color 0.2s; }
+:where(.css-dev-only-do-not-override-1p3hq3p).ant-alert-close-text:hover { color: rgba(0, 0, 0, 0.88); }
