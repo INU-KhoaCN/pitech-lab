@@ -302,7 +302,7 @@ html[data-theme="dark"] .hero, html[data-theme="dark"] .page-hero { background:
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Team ---------- */
-.leader { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.leader { display: grid; grid-template-columns: var(--anh-nguoi) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
 .leader img { border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 4 / 5; object-fit: cover; object-position: top; width: 100%; background: #fff; }
 .leader h2 { font-size: var(--step-4); }
 .leader .role { color: var(--cobalt); font-weight: 600; margin: 6px 0 16px; }
@@ -328,9 +328,10 @@ dialog.profile::backdrop { background: rgba(10, 16, 28, .55); backdrop-filter: b
 .profile-meta dt { color: var(--muted); }
 .profile-meta dd { margin: 0; }
 
-/* Thành viên: mỗi người một hàng rộng */
+/* Thành viên: mỗi người một hàng rộng; mọi ảnh chân dung cùng một cỡ */
+:root { --anh-nguoi: 260px; }
 .members { display: grid; gap: clamp(20px, 3vw, 32px); }
-.member { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(20px, 4vw, 48px); align-items: start; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 3vw, 32px); }
+.member { display: grid; grid-template-columns: var(--anh-nguoi) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 3vw, 32px); }
 .member-visual img, .member-initials { width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; object-fit: cover; object-position: top; background: #fff; border: 1px solid var(--line); }
 .member-initials { display: grid; place-items: center; font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); font-weight: 700; color: var(--cobalt); background: linear-gradient(140deg, #e8f7f2, #cdeee3 60%, #d5ecf5); letter-spacing: .02em; }
 html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #123a35, #0f2a2f); }
@@ -340,7 +341,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .member .bio { color: var(--ink-2); margin: 0; }
 @media (max-width: 760px) {
   .member { grid-template-columns: 1fr; }
-  .member-visual { max-width: 220px; }
+  .member-visual, .leader img { max-width: var(--anh-nguoi); }
 }
 
 /* ---------- Activities ---------- */
