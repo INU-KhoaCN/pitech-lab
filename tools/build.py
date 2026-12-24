@@ -197,11 +197,11 @@ def build_products():
     out('san-pham.html', page('san-pham.html', 'Sản phẩm', 'Sản phẩm của Pitech Lab: WebDoc Genadata, PoseAI và hệ thống điểm danh bằng nhận diện khuôn mặt.', 'products', body))
 
 
-def nang_luc(items):
-    """items: (tiêu đề, agent làm gì, ví dụ ở các loại tổ chức)"""
-    return '<div class="kb-grid">' + ''.join(
-        f'<article class="kb"><h3>{e(t)}</h3><p class="kb-mo">{d}</p><p class="kb-vd"><span>Ví dụ</span>{v}</p></article>'
-        for t, d, v in items) + '</div>'
+def nang_luc(items, hai_cot=False):
+    """items: (tiêu đề, mô tả, chân thẻ[, nhãn chân thẻ])"""
+    return f'<div class="kb-grid{" kb-2" if hai_cot else ""}">' + ''.join(
+        f'<article class="kb"><h3>{e(it[0])}</h3><p class="kb-mo">{it[1]}</p><p class="kb-vd"><span>{it[3] if len(it) > 3 else "Ví dụ"}</span>{it[2]}</p></article>'
+        for it in items) + '</div>'
 
 
 def cau_chuyen(items):
@@ -217,7 +217,7 @@ def build_webdoc():
     body = page_hero('WebDoc Genadata: nền tảng tài liệu và AI Agent cho tổ chức',
                      'Một kho tài liệu và dữ liệu dùng chung cho mọi phòng ban. AI Agent đọc hồ sơ, hỏi đáp có trích dẫn, phân tích số liệu, bóc tách bản vẽ, biểu mẫu và đề xuất sửa dữ liệu, luôn trong đúng phạm vi quyền của từng người. Mọi thay đổi dữ liệu đều qua người duyệt. Dùng cho cơ quan hành chính, trường học, doanh nghiệp và đơn vị quản lý hạ tầng.',
                      [('index.html', 'Trang chủ'), ('san-pham.html', 'Sản phẩm'), (None, 'WebDoc Genadata')],
-                     '<div class="actions"><a class="btn btn-primary" href="#nang-luc">Xem năng lực AI</a><a class="btn btn-ghost" href="#cau-chuyen">Câu chuyện cấp thoát nước</a></div>')
+                     '<div class="actions"><a class="btn btn-primary" href="#nang-luc">Xem năng lực AI</a><a class="btn btn-ghost" href="#ky-thuat">Kỹ thuật bên trong</a><a class="btn btn-ghost" href="#cau-chuyen">Câu chuyện cấp thoát nước</a></div>')
     body += section(head('Bài toán chung của các tổ chức', 'Tài liệu đã được lưu và tìm được, nhưng cán bộ vẫn phải tự đọc từng tệp, tự đối chiếu số liệu giữa các văn bản và tự tổng hợp báo cáo.') + cards([
         ('Hồ sơ, tài liệu', 'Nhiều, khó đối chiếu', 'Công văn, hợp đồng, biên bản, hồ sơ chuyên môn, bản vẽ, biểu mẫu; nhiều bản scan cũ, mờ, nghiêng; nhiều phiên bản của cùng một văn bản.', None, None),
         ('Số liệu', 'Nằm ở nhiều nơi', 'CSDL nghiệp vụ, phần mềm kế toán, bảng Excel cũ, tài liệu giấy; nhiều chỗ lệch nhau, không rõ bản nào là chính thức.', None, None),
@@ -297,6 +297,38 @@ def build_webdoc():
             ('Bộ nhớ có kiểm soát', '<p>Trợ lý nhớ theo từng người; người dùng xem, sửa, xóa được ký ức. Bị thu hồi quyền ở đơn vị nào thì ký ức về đơn vị đó không còn tác dụng.</p>'),
         ]), mist=True)
 
+    body += section(head('Kỹ thuật AI Agent và RAG bên trong', 'Framework, lời nhắc, cách ghép công cụ có thể thay liên tục khi công nghệ đổi. Thứ giữ lại lâu dài là bộ chấm điểm do con người thiết kế: câu hỏi, đáp án đã xác nhận, ca bẫy, ca an toàn. Mọi kỹ thuật dưới đây được đo trên bộ chấm đó trước khi đưa vào dùng.') +
+        '<h3 class="kb-group">Truy xuất và tri thức</h3>' + nang_luc([
+        ('Tìm kiếm lai và xếp hạng lại', 'Kết hợp tìm theo từ khóa (BM25, bộ tách từ tiếng Việt giữ nguyên mã kỹ thuật) với tìm theo nghĩa (vector, mô hình nhúng đa ngữ); hợp nhất bằng Reciprocal Rank Fusion; mô hình cross-encoder chạy nội bộ xếp hạng lại 50 kết quả đầu lấy 5. Lọc quyền hai lần: trước khi truy xuất và trước khi đưa vào ngữ cảnh. Đo Recall@5, nDCG@10, độ trễ p95.',
+         'PostgreSQL, pgvector, ParadeDB / OpenSearch, bge-reranker-v2-m3', 'Công cụ'),
+        ('Đồ thị tri thức (GraphRAG)', 'Trích thực thể (dự án, gói thầu, tổ chức, người, văn bản, mã hiệu) và quan hệ (giám sát, thi công, ký, nghiệm thu, bàn giao) từ nhiều hồ sơ; hợp nhất tên viết khác nhau của cùng một đơn vị; mỗi cạnh giữ nguồn. Câu hỏi được dịch thành truy vấn đồ thị, kiểm tra chỉ đọc và giới hạn độ sâu; câu trả lời kèm đường đi và nguồn.',
+         'Neo4j, Cypher chỉ đọc, Microsoft GraphRAG / LightRAG', 'Công cụ'),
+        ('RAG tự đánh giá và sửa lỗi', 'Đồ thị trạng thái rõ ràng: truy xuất → chấm từng đoạn → viết lại truy vấn (mở rộng tên đầy đủ, đồng nghĩa nghiệp vụ, tối đa 2 lần) → sinh câu trả lời → kiểm bám nguồn bằng mã → trả lời hoặc từ chối. Nguồn OCR kém không làm căn cứ duy nhất; nguồn tự mâu thuẫn thì cảnh báo. Mục tiêu: không câu nào sai mà vẫn tự tin trên bộ câu bẫy.',
+         'LangGraph, OpenAI Agents SDK guardrail', 'Công cụ'),
+        ('Lắp ráp ngữ cảnh động', 'Middleware chạy trước mỗi lượt gọi mô hình, đếm token bằng tokenizer của mô hình đang dùng, chia ngân sách: lời nhắc và quyền ≤ 10%, công cụ ≤ 15%, tài liệu ≤ 50%, lịch sử ≤ 20%, dự phòng đầu ra ≥ 10%. Không bao giờ bỏ quy tắc an toàn, phạm vi quyền, câu hỏi hiện tại; chỉ nạp công cụ hợp ý định; không cắt giữa bảng; tóm tắt lịch sử cũ; ghi báo cáo ngân sách mỗi lượt.',
+         'Middleware Python trước Agent SDK, tokenizer của mô hình', 'Công cụ'),
+        ], hai_cot=True) +
+        '<h3 class="kb-group">Agent, bộ nhớ và giao thức</h3>' + nang_luc([
+        ('MCP server và client tự viết', 'Hiện thực JSON-RPC 2.0 theo Model Context Protocol (initialize, tools/list, tools/call, resources/list, resources/read) qua stdio và HTTP, mã lỗi chuẩn. Công cụ có inputSchema chặt, tham số theo danh mục, truy vấn tham số hóa; vai trò CSDL chỉ được SELECT trên view; giới hạn số dòng, thời gian; xác thực bằng JWT của WebDoc.',
+         'Python asyncio, psycopg, MCP Inspector', 'Công cụ'),
+        ('Bộ nhớ ba tầng có hạn dùng', 'Working (trong tác vụ, xóa khi xong), episodic (theo phiên, nén tóm tắt), semantic (ký ức dài hạn dạng vector). Mỗi tầng có thời hạn sống, mỗi người có trần ký ức; điểm hữu ích = tần suất dùng × độ mới × phản hồi, thấp thì loại trước hạn. Ký ức mâu thuẫn giữ bản mới; lệnh “quên” xóa ở cả ba tầng; nhắc lại vẫn kiểm quyền hiện tại.',
+         'Redis (TTL), PostgreSQL, pgvector; Mem0 / Letta tự host', 'Công cụ'),
+        ('Nhóm agent có kiểu dữ liệu chặt', 'Researcher tìm bảng, cột, tài liệu → ResearchBrief; Coder viết và chạy mã trong sandbox → CodeArtifact; Reviewer kiểm bằng mã → ReviewVerdict. Mỗi lần bàn giao là một mô hình Pydantic có phiên bản; văn bản tự do bị từ chối; tối đa 3 vòng sửa. Luôn chạy đối chứng với một agent; chỉ giữ nhóm agent khi tốt hơn đủ bù chi phí và độ trễ.',
+         'OpenAI Agents SDK (output_type), LangGraph, Microsoft Agent Framework', 'Công cụ'),
+        ('Đầu ra có cấu trúc và phong bì thông điệp', 'Mỗi loại hồ sơ có schema riêng; lỗi phân tích hoặc lỗi xác thực thì gửi lại kèm thông báo lỗi, tối đa 3 lần. Mọi thông điệp giữa WebDoc, agent, hàng đợi, công cụ dùng một phong bì chung: mã thông điệp, mã tác vụ, mã truy vết, tham chiếu bằng chứng, phạm vi quyền, khóa chống xử lý trùng.',
+         'Pydantic, JSON Schema, Redis Streams / RabbitMQ', 'Công cụ'),
+        ], hai_cot=True) +
+        '<h3 class="kb-group">An toàn, chi phí và chất lượng</h3>' + nang_luc([
+        ('Proxy bảo mật và dữ liệu cá nhân', 'Phát hiện thông tin cá nhân tiếng Việt (họ tên, số điện thoại, số định danh, địa chỉ, tọa độ) bằng quy tắc và nhận dạng thực thể; thay bằng mã dạng &lt;PERSON_uuid&gt; trước khi ra mô hình đám mây hay vào nhật ký; bảng ánh xạ ở kho nội bộ có kiểm toán. Quét nội dung truyền giữa các agent: câu lệnh nằm trong dữ liệu được gắn nhãn dữ liệu, không thực thi.',
+         'Microsoft Presidio, bộ nhận dạng tiếng Việt (regex, underthesea)', 'Công cụ'),
+        ('Bộ nhớ đệm ngữ nghĩa và cổng định tuyến', 'Khóa đệm gồm nhúng câu hỏi, phạm vi quyền và phiên bản dữ liệu nguồn, nên hai người khác quyền không dùng chung kết quả; câu chạm dữ liệu hạn chế không lưu đệm; đồng bộ dữ liệu xong thì hủy đệm. Câu đơn giản đi mô hình nhỏ nội bộ (cỡ 8B), suy luận nhiều bước đi mô hình lớn; ràng buộc dữ liệu luôn thắng chi phí.',
+         'LiteLLM, Redis vector / pgvector, Ollama, vLLM', 'Công cụ'),
+        ('Kiểm thử hành trình agent trong CI', 'Mỗi ca kiểm thử có một đồ thị chuẩn: bước bắt buộc, thứ tự, bước được thay thế, bước cấm, giới hạn vòng. So vết chạy với đồ thị chuẩn; thay đổi lời nhắc, kỹ năng, công cụ mà làm thiếu bước kiểm quyền thì CI báo đỏ và không cho gộp; chỉ đổi văn phong thì vẫn xanh.',
+         'GitHub Actions, pytest, OpenTelemetry, LangSmith / Arize Phoenix', 'Công cụ'),
+        ('Harness tự tối ưu, con người giữ bộ chấm', 'Lời nhắc, kỹ năng, mô tả công cụ, quy tắc định tuyến, ngân sách ngữ cảnh được tách thành tệp cấu hình đọc được. Một vòng lặp AI đề xuất thay đổi; điểm chấm trên tập kiểm tra độc lập mà vòng lặp không đọc được; tập an toàn phải đạt 100%. Mỗi thay đổi có diff, lý do, điểm; tập kiểm tra được làm mới định kỳ để tránh học thuộc đề.',
+         'Vòng lặp Python, mô hình nội bộ, YAML + Markdown; DSPy làm mốc so sánh', 'Công cụ'),
+        ], hai_cot=True), id='ky-thuat')
+
     body += section(head('Một agent trước, nhiều agent khi đo được', 'Không dựng mỗi phòng ban một agent rồi chồng agent tổng lên trên: thông tin rơi rớt khi chuyền tay, luật mâu thuẫn, độ trễ tăng. Mặc định một agent dùng chung, có bộ kỹ năng theo nghiệp vụ và công cụ có giới hạn cứng; chỉ tách agent con khi bộ đánh giá cho thấy tốt hơn.') + cards([
             ('Mặc định', 'Một agent và bộ kỹ năng', 'Một lời nhắc hệ thống chung, kỹ năng nạp khi cần, công cụ nhóm theo ý định người dùng.', None, None),
             ('Khi đo được tốt hơn', 'Agent con như một công cụ', 'Ngữ cảnh phình to, cần chạy song song, phần việc ít phụ thuộc phần còn lại. So sánh trên cùng bộ đánh giá rồi mới giữ.', None, None),
@@ -305,7 +337,7 @@ def build_webdoc():
             ('Giám sát', '<p>Truy vết từng bước (agent, công cụ, sandbox, mô hình); bảng theo dõi độ trễ, chi phí theo ngày, người dùng, dự án; tỷ lệ lỗi; cảnh báo vòng lặp vượt ngưỡng, lỗi liên tiếp, chi phí đột biến.</p>'),
             ('Phát hành an toàn', '<p>Phiên bản lời nhắc hoặc mô hình mới nhận một phần nhỏ lưu lượng trước; vượt ngưỡng thì tự quay về bản cũ, hoặc quay về bằng một nút.</p>'),
             ('Đánh giá liên tục', '<p>Bộ câu hỏi vàng và đáp án cho từng kỹ năng; thay đổi nào làm hỏng hành trình kiểm quyền thì không được đưa vào bản chính.</p>'),
-        ]) + '<h3 style="margin:36px 0 8px">Công nghệ</h3>' + chips(['ReactJS', 'Java Spring Boot', 'Python, FastAPI', 'PostgreSQL, pgvector', 'Elasticsearch', 'Neo4j', 'Kafka, Redis Streams', 'OpenAI Agents SDK', 'Claude Agent SDK', 'Microsoft Agent Framework', 'Microsoft 365 Agents SDK', 'MCP', 'Ollama, vLLM', 'Docker sandbox', 'OpenTelemetry, Arize Phoenix', 'Tesseract, OpenCV']))
+        ]) + '<h3 style="margin:36px 0 8px">Công nghệ</h3>' + chips(['ReactJS', 'Java Spring Boot', 'Python, FastAPI', 'PostgreSQL, pgvector', 'BM25, cross-encoder', 'Elasticsearch', 'Neo4j, GraphRAG', 'Kafka, Redis Streams', 'OpenAI Agents SDK', 'Claude Agent SDK', 'Microsoft Agent Framework', 'Microsoft 365 Agents SDK', 'LangGraph', 'MCP', 'Ollama, vLLM, LiteLLM', 'Docker sandbox', 'Microsoft Presidio', 'OpenTelemetry, Arize Phoenix', 'GitHub Actions', 'Tesseract, OpenCV']), mist=True)
 
     body += section(head('Nền tảng WebDoc có sẵn') + cards([
         ('Quản trị', 'Quản trị hệ thống', 'Người dùng, nhóm, tổ chức, phòng ban, ma trận quyền; nhật ký hoạt động; sao lưu và khôi phục.', None, None),
@@ -314,7 +346,7 @@ def build_webdoc():
         ('Khai thác', 'Khai thác và phân tích', 'Tình trạng dữ liệu, hình thức khai thác, lịch sử khai thác; thống kê và báo cáo theo thời gian; API.', None, None),
         ('Dự án', 'Không gian dự án', 'Thành viên dự án, phạm vi tài liệu Riêng tư, Phòng ban, Công khai.', None, None),
         ('GENAlytic', 'Tạo nội dung từ tài liệu', 'Ghi chú AI, tóm tắt, slide tóm tắt, tự ghi số hiệu và ngày ban hành của văn bản được dùng.', None, None),
-    ]), mist=True)
+    ]))
 
     body += section(head('Minh họa: câu chuyện ở một công ty cấp thoát nước', 'Một tuần mùa mưa ở công ty quản lý thoát nước đô thị: hồ sơ công trình, đoạn cống, hố ga, điểm ngập, trạm bơm, hồ điều hòa. Câu chuyện chạy trên bộ dữ liệu mô phỏng (124 đoạn cống, 131 hố ga, 31 điểm ngập, 19 hồ, 10 hồ sơ scan); số liệu là kết quả kiểm thử, không phải dữ liệu thật của đơn vị nào.') + cau_chuyen([
         ('Sáng thứ Hai', 'Văn thư',
@@ -357,7 +389,7 @@ def build_webdoc():
          '“Báo cáo tuần này về cống phường Đông Sơn.”',
          'Trợ lý nhớ người hỏi phụ trách Đông Sơn, báo cáo theo tuần, đơn vị km; tổng hợp song song CSDL cống, điểm ngập, tiêu thụ nước, tài liệu; một agent khác chấm và yêu cầu viết lại.',
          '12 đoạn Chính thức, 1,205 km; 3 điểm ngập, sâu nhất 70 cm; tiêu thụ 2025: 4 911 241 m³. Mọi số liệu khớp CSDL, có nguồn.'),
-    ]), id='cau-chuyen')
+    ]), mist=True, id='cau-chuyen')
 
     body += section(head('Lộ trình đưa AI Agent vào tổ chức', 'Bắt đầu từ việc rủi ro thấp, mở rộng khi dữ liệu và quy trình đã sẵn sàng. Mỗi giai đoạn đo bằng thời gian xử lý mỗi hồ sơ, tỷ lệ trích xuất đúng, tỷ lệ báo cáo dùng được không cần sửa lớn, số lỗi phân quyền.') + '<div class="narrow">' + steps([
         ('Giai đoạn 1: Hồ sơ và tài liệu', 'Hỏi đáp có trích dẫn; phân loại văn bản, trích metadata; tóm tắt, so sánh phiên bản; nhắc việc, tổng hợp hồ sơ quá hạn; dự thảo báo cáo, văn bản. Chạy được trên kho tài liệu hiện có.'),
