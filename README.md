@@ -31,7 +31,6 @@ Dùng hosting khác thì chép toàn bộ tệp lên đó và vẫn giữ repo G
 | `nghien-cuu.html` | Hoạt động nghiên cứu khoa học |
 | `san-pham.html`, `face-recognition.html` | Sản phẩm phần mềm |
 | `training-software-development.html` | Thực tập CNTT |
-| `courses.html`, `course-detail.html` | Khóa học |
 | `blog.html`, `blog-detail.html` | Các sự kiện, bài viết |
 | `contact.html` | Liên hệ |
 
