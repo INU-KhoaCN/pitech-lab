@@ -66,6 +66,7 @@ ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026, giải Best Paper Award. Phạm Thị Ngọc, Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'Hội nghị ICMEET-2026, giải Best Paper Award. Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
+    ('2026', 'cong-bo', 'Công bố', 'Certified Top-K Search for Weighted Sums of Mahalanobis Distances with One Inner-Product Index', 'Bản thảo (preprint) trên ResearchGate, 12/2026. Tìm đúng K ảnh gần nhất cho điểm hợp nhất nhiều đặc trưng (tổng có trọng số của các khoảng cách Mahalanobis) chỉ bằng một chỉ mục tích trong, có chứng minh kết quả trùng với quét toàn bộ; thử nghiệm trên dữ liệu mô phỏng và bộ ảnh da liễu. Ngô Nguyên Khôi, Ngô Hoàng Huy, Phạm Thị Ngọc, Nguyễn Thanh Ý.', 'https://www.researchgate.net/publication/419336930_Certified_Top-K_Search_for_Weighted_Sums_of_Mahalanobis_Distances_with_One_Inner-Product_Index', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026. Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
     ('2025', 'cong-bo', 'Công bố', 'Investigating Security Challenges and Implementing Secure Features in Mobile App Development with React Native and Kotlin', 'IEEE EEE-AM 2025 (Scopus). Phạm Thị Ngọc và cộng sự.'),
@@ -101,7 +102,7 @@ FIELDS = [('cbir', 'CBIR'), ('grs', 'GRS'), ('llm', 'LLM'), ('ha', 'HA'), ('khac
 FIELD_NAME = {'cbir': 'Truy vấn ảnh theo nội dung (CBIR)', 'grs': 'Hệ gợi ý nhóm (GRS)', 'llm': 'Mô hình ngôn ngữ lớn (LLM)',
               'ha': 'Đại số gia tử (HA)', 'khac': 'Lĩnh vực khác'}
 FIELD_OF = [
-    ('Towards Open-Set Dermatology', 'cbir'), ('U-Norm', 'cbir'), ('Learning Linear Fusion Weights', 'cbir'),
+    ('Towards Open-Set Dermatology', 'cbir'), ('U-Norm', 'cbir'), ('Learning Linear Fusion Weights', 'cbir'), ('Certified Top-K', 'cbir'),
     ('A Novel Fusion Ranking Multi-Query', 'cbir'), ('Nonlinear Fusion of Multiple', 'cbir'), ('Combining EMR', 'cbir'),
     ('Efficient Content-based Image Retrieval', 'cbir'), ('Enhancing the Performance of Manifold Ranking', 'cbir'),
     ('A Modified Efficient Manifold Ranking', 'cbir'), ('A Novel Non-Gaussian Feature', 'cbir'),
@@ -214,13 +215,17 @@ def build_research():
                      'Pitech Lab nghiên cứu phương pháp mới, chứng minh cơ sở toán học, đánh giá thực nghiệm và đưa kết quả vào sản phẩm cho y tế, công nghiệp, nông nghiệp, kinh tế, kinh doanh và tài chính.',
                      [('index.html', 'Trang chủ'), (None, 'Nghiên cứu')])
     body += section(''.join(blocks))
+    body += section(head('Minh họa: truy vấn ảnh y tế', 'Kết quả tìm ảnh của phương pháp học độ đo trên nhiều đặc trưng đông cứng mà Lab đang hoàn thiện, so với cách ghép nối đặc trưng thông thường. Mỗi khung có ảnh truy vấn bên trái, hàng trên là 5 ảnh phương pháp đề xuất trả về, hàng dưới là 5 ảnh của cách ghép nối; dấu ✓ là ảnh đúng nhãn.') + '''<div class="figs figs--rong">
+<figure><img src="assets/img/cbir-y-te-scin.webp" width="1800" height="620" loading="lazy" alt="Ảnh da liễu truy vấn bệnh lang ben và hai hàng kết quả: phương pháp đề xuất trả về 5 ảnh lang ben, cách ghép nối trả về 5 ảnh bệnh khác."><figcaption>Ảnh da liễu chụp bằng điện thoại (bộ dữ liệu SCIN): ảnh truy vấn là lang ben. Phương pháp đề xuất trả về 5 ảnh cùng bệnh dù vùng da, màu da và điều kiện chụp khác nhau; cách ghép nối trả về các bệnh viêm da khác.</figcaption></figure>
+<figure><img src="assets/img/cbir-y-te-rocov2.webp" width="1800" height="620" loading="lazy" alt="Ảnh X-quang cột sống thắt lưng nhìn nghiêng và hai hàng kết quả: phương pháp đề xuất trả về ảnh cột sống nhìn nghiêng, cách ghép nối trả về ảnh X-quang ổ bụng."><figcaption>Ảnh X-quang (bộ dữ liệu ROCOv2): ảnh truy vấn là cột sống thắt lưng nhìn nghiêng. Phương pháp đề xuất trả về ảnh cột sống cùng hướng chụp; cách ghép nối trả về ảnh X-quang ổ bụng, chỉ giống về loại ảnh.</figcaption></figure>
+</div><p class="note-sm">Đây là các ví dụ được chọn để minh họa, không đại diện cho kết quả trung bình và không phải bằng chứng về độ chính xác chẩn đoán lâm sàng.</p>''', mist=True)
     body += section(head('Cách Lab làm nghiên cứu', 'Mỗi hướng đi từ một kết quả nền tảng vững chắc đến chuỗi công bố tiếp theo. Tác giả kiểm tra lập luận và chịu trách nhiệm về nội dung công bố.') +
                     '<div class="narrow">' + steps([
                         ('Xây dựng kết quả nền tảng', 'Bài công bố đầu tiên đặt nền cho cả hướng nghiên cứu: phương pháp đề xuất, đầy đủ dữ liệu, cơ sở toán học và thực nghiệm so sánh với các phương pháp hiện có. Bộ mã, dữ liệu và kết quả thực nghiệm được chuẩn hóa để từ đó phát triển các nghiên cứu tiếp theo.'),
                         ('Mở rộng và liên lĩnh vực', 'Xây dựng các kết quả mở rộng và liên lĩnh vực trên kết quả nền tảng: khảo sát tài liệu, lập lưới thực nghiệm, chạy song song, thống kê, phân tích loại bỏ (ablation) và phản biện nội bộ.'),
                         ('Kiểm tra và công bố', 'Tác giả kiểm tra lập luận và chứng minh, chọn kết quả đưa vào bài và chịu trách nhiệm về nội dung. Mục tiêu là tạp chí thuộc danh mục Scopus và Web of Science.'),
-                    ]) + '</div>', mist=True)
-    body += section(head('Công bố gần đây') + activity_list([a for a in ACTIVITIES if a[1] == 'cong-bo'][:5]) + f'<p style="margin-top:20px"><a class="more-link" href="hoat-dong.html">Xem tất cả{ARROW}</a></p>')
+                    ]) + '</div>')
+    body += section(head('Công bố gần đây') + activity_list([a for a in ACTIVITIES if a[1] == 'cong-bo'][:5]) + f'<p style="margin-top:20px"><a class="more-link" href="hoat-dong.html">Xem tất cả{ARROW}</a></p>', mist=True)
     body += cta('Bạn có bài toán cần nghiên cứu?', 'Pitech Lab cùng doanh nghiệp, trường đại học và viện nghiên cứu xây dựng đề tài và thử nghiệm giải pháp.')
     out('nghien-cuu.html', page('nghien-cuu.html', 'Nghiên cứu', 'Ba hướng nghiên cứu của Pitech Lab: Trí tuệ nhân tạo và Khoa học dữ liệu; An toàn thông tin và tính toán tin cậy; AIoT và hệ thống thông minh.', 'research', body))
 
