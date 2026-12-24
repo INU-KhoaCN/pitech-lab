@@ -79,7 +79,7 @@ PEOPLE = [
   dict(
     key='khoi', name='Ngô Nguyên Khôi', role='Kỹ sư nghiên cứu AI',
     photo=None, initials='NK',
-    unit='Pitech Lab, Innotech AI Solutions · Quản lý dự án và kỹ sư AI, IcanFarm',
+    unit='Pitech Lab, Innotech AI Solutions · Quản lý dự án và kỹ sư AI',
     degree='Kỹ sư Systems Engineering (loại Xuất sắc, GPA 3.75), Conestoga College, Canada',
     bio='Kỹ sư cơ điện tử và tự động hóa, hai năm gần đây chuyên sâu AI và thị giác máy tính. Kết hợp nền tảng phần cứng (robot, PLC/HMI, đồ gá, CNC, đo lường quang học 3D và SPC) với truy vấn ảnh, xếp hạng và hợp nhất kết quả. Thành viên nghiên cứu các đề tài cấp quốc gia (NAFOSTED) và cấp Bộ.',
     tags=['CBIR & Manifold Ranking', 'Rank Fusion', 'Group Recommender Systems', 'Computer Vision', 'Sensor Data & IoT', 'Mechatronics & Automation', 'Precision Metrology'],
@@ -88,7 +88,7 @@ PEOPLE = [
     sections=[
       ('Kinh nghiệm', 'list', [
         '01/2024 – nay · Kỹ sư nghiên cứu AI, Pitech Lab (Innotech AI Solutions): CBIR, xếp hạng đa tạp EMR, hợp nhất xếp hạng cho truy vấn ảnh y tế và chẩn đoán bệnh da; thuật toán gợi ý nhóm Choquet–Borda',
-        '12/2024 – nay · Quản lý dự án và kỹ sư AI, IcanFarm: ứng dụng chăm sóc cây trồng có chẩn đoán bệnh lá bằng AI và trợ lý hỏi đáp “Sprout”',
+        '12/2024 – nay · Quản lý dự án và kỹ sư AI: ứng dụng chăm sóc cây trồng có chẩn đoán bệnh lá bằng AI và trợ lý hỏi đáp “Sprout”',
         'Từ 09/2022 · Phát triển hệ thống điểm danh nhận diện khuôn mặt (MTCNN/FaceNet, FAISS) và API OCR tài liệu Việt – Anh (PaddleOCR, YOLOv5, DETR)',
         '2021 – 2022 · Kỹ sư ứng dụng đo lường quang học 3D, Xpert3D Metrology (Canada)',
         '2019, 2023 – 2024 · Vận hành máy CNC 4/5 trục, đo kiểm CMM và SPC (Canada)',
