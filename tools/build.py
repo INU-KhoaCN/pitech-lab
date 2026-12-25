@@ -242,7 +242,7 @@ def build_index():
     <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>1</strong> đề tài NAFOSTED đang thực hiện</li>
   </ul>
 </div>
-<figure class="hero-art"><span class="nm-so" aria-hidden="true">2027</span><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Hình khối 3D nút ba lá bằng thủy tinh xanh ngọc, có rãnh chạy dọc thân" fetchpriority="high"></figure>
+<figure class="hero-art"><span class="nm-so" aria-hidden="true">2027</span><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Nút ba lá bằng thủy tinh xanh ngọc; trên thân là ảnh y tế được truy vấn, sơ đồ hệ gợi ý nhóm, luật ngôn ngữ của đại số gia tử, khóa an toàn thông tin và cảm biến IoT trên đồng ruộng" fetchpriority="high"></figure>
 </div></section>'''
     hero = nam_moi_bar() + hero + nam_moi_section()
 
