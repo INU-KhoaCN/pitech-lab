@@ -485,3 +485,10 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .timeline .type--field { background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink-2); margin-left: 6px; }
 .timeline li[hidden] { display: none; }
 .field-note { color: var(--muted); font-size: var(--step--1); margin: 0 0 20px; }
+
+/* Minh họa sơ đồ trên các trang */
+.minh-hoa { margin: clamp(28px, 4vw, 44px) 0 0; }
+.minh-hoa--dau { margin: 0 0 clamp(28px, 4vw, 40px); }
+.minh-hoa img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.dir-img { display: block; width: 100%; max-width: 260px; aspect-ratio: 1; object-fit: cover; border-radius: 18px; margin-bottom: 18px; background: var(--mist); }
+@media (max-width: 860px) { .dir-img { max-width: 180px; } }

@@ -204,11 +204,23 @@ def build_index():
 
 
 # ---------------------------------------------------------------- Nghiên cứu
+def minh_hoa(ten, alt, w=1800, h=900, cls=''):
+    return f'<figure class="minh-hoa {cls}"><img src="assets/img/mh-{ten}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>'
+
+
+BIA_KHOA = {'01': ('khoa-01-toan', 'Minh họa Toán cho AI: phân phối xác suất, đường đi theo gradient trên đường đồng mức, hai vector và một đồ thị.'),
+            '02': ('khoa-02-du-lieu', 'Minh họa Phân tích dữ liệu: bảng dữ liệu thô, biểu đồ sau chuẩn hóa và ba cụm điểm.'),
+            '03': ('khoa-03-hoc-may', 'Minh họa Học máy: đường hồi quy, mạng nơ-ron và Transformer dự đoán từ tiếp theo.'),
+            '04': ('khoa-04-thuc-chien', 'Minh họa AI thực chiến: một yêu cầu tạo ra văn bản, trang trình bày, hình ảnh, âm thanh; không cần biết lập trình.'),
+            '05': ('khoa-05-ky-su-ai', 'Minh họa Kỹ sư AI: người dùng hỏi AI Agent, agent gọi công cụ trên WebDoc Genadata, AgentOps theo dõi độ chính xác, chi phí, độ trễ.'),
+            '06': ('khoa-06-agentic', 'Minh họa Agentic AI: vòng ReAct suy nghĩ, hành động, quan sát; MCP server; tác tử điều phối và các tác tử con.')}
+
+
 def build_research():
     blocks = []
     for d in DIRECTIONS:
         topics = ''.join(f'<li><h3>{e(t)}</h3><p>{e(b)}</p></li>' for t, b in d['topics'])
-        blocks.append(f'<article class="direction" id="{d["id"]}"><div><span class="dir-label">{d["label"]}</span><h2>{e(d["name"])}</h2>'
+        blocks.append(f'<article class="direction" id="{d["id"]}"><div><img class="dir-img" src="assets/img/{d["id"]}.webp" width="640" height="640" loading="lazy" alt=""><span class="dir-label">{d["label"]}</span><h2>{e(d["name"])}</h2>'
                       f'<p>{e(d["intro"])}</p><p class="muted">{e(d["focus"])}</p>{chips(d["tags"])}</div>'
                       f'<ul class="topic-list">{topics}</ul></article>')
     body = page_hero('Hoạt động nghiên cứu khoa học',
@@ -666,8 +678,7 @@ def build_courses():
                      'Sáu khóa học được xây từ đề cương đại học và từ chính các dự án của Lab. Năm khóa nối thành một lộ trình từ toán và dữ liệu đến tác nhân AI; một khóa dành riêng cho người đi làm không cần lập trình.',
                      [('index.html', 'Trang chủ'), (None, 'Khóa học')],
                      '<div class="actions"><a class="btn btn-primary" href="contact.html?khoa=Tư vấn lộ trình">Tư vấn lộ trình</a></div>')
-    body += section(head('Lộ trình gợi ý cho người muốn làm AI', 'Học theo thứ tự dưới đây. Người đã có nền tảng có thể bắt đầu từ khóa phù hợp sau buổi trao đổi với Lab.') + track_html() +
-                    '<p class="muted small" style="margin-top:22px">Khóa 04 (AI thực chiến cho người đi làm) học độc lập, không cần các khóa khác.</p>')
+    body += section(head('Lộ trình gợi ý cho người muốn làm AI', 'Học theo thứ tự dưới đây. Người đã có nền tảng có thể bắt đầu từ khóa phù hợp sau buổi trao đổi với Lab.') + minh_hoa('khoa-hoc-lo-trinh', 'Lộ trình: Nền tảng với Khóa 01 Toán cho AI và Khóa 02 Phân tích dữ liệu, rồi Mô hình với Khóa 03, Tác nhân với Khóa 06, Dự án với Khóa 05. Khóa 04 AI thực chiến cho người đi làm học độc lập, không cần các khóa khác, không cần biết lập trình.', cls='minh-hoa--dau'))
     body += section(head('Sáu khóa học') + course_cards(), mist=True)
     body += section(head('Tóm tắt nội dung') + f'<ul class="rows">{rows_}</ul>')
     body += cta('Muốn đăng ký hoặc mở lớp cho đơn vị?', 'Lab tổ chức lớp mở và lớp riêng theo yêu cầu của trường, doanh nghiệp.', href='contact.html?khoa=Mở lớp cho đơn vị', label='Gửi yêu cầu')
@@ -678,6 +689,8 @@ def build_courses():
         body = page_hero(c['title'], e(c['lead']), [('index.html', 'Trang chủ'), ('khoa-hoc.html', 'Khóa học'), (None, f'Khóa {c["num"]}')],
                          f'<div class="actions"><a class="btn btn-primary" href="{q}">Đăng ký khóa học</a><a class="btn btn-ghost" href="#noi-dung">Xem nội dung</a></div>')
         body += section(facts([('Dành cho', c['audience'])] + c['facts']), tight=True)
+        if c['num'] in BIA_KHOA:
+            body += section(minh_hoa(BIA_KHOA[c['num']][0], BIA_KHOA[c['num']][1], 1800, 630, 'minh-hoa--dau'), tight=True)
         if c.get('why') and c['slug'] == 'khoa-hoc-toan.html':
             body += section(head('Toán dùng ở đâu trong AI', 'Mỗi phần toán trong khóa được gắn với chỗ nó xuất hiện trong mô hình thật.') +
                             rows([(t, f'<p>{e(b)}</p>') for t, b in c['why']]), mist=True)
@@ -710,7 +723,7 @@ def build_about():
 <p>Kết quả nghiên cứu về tìm kiếm ảnh, hệ gợi ý, hệ đa tác tử và AIoT được đưa vào sản phẩm như WebDoc Genadata và PoseAI. Các sản phẩm đó trở thành nơi học viên thực hành: khóa Kỹ sư AI chạy toàn bộ bài tập trên WebDoc Genadata.</p>
 <p>Lab tham gia các đề tài của Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED) và đề tài cấp Bộ, công bố tại các tạp chí, hội nghị trong nước và quốc tế.</p>
 <ul class="stat-line" style="margin-top:28px"><li><strong>3</strong><span>hướng nghiên cứu</span></li><li><strong>3</strong><span>sản phẩm</span></li><li><strong>6</strong><span>khóa học</span></li><li><strong>5</strong><span>thành viên chính</span></li></ul>
-</div></div>''')
+</div></div>''' + minh_hoa('gioi-thieu-ba-viec', 'Sơ đồ ba việc của Lab nối thành vòng: Nghiên cứu đưa phương pháp đã kiểm chứng vào Sản phẩm, Sản phẩm thành bài tập cho Đào tạo, kỹ sư và sinh viên quay lại tham gia đề tài tiếp theo.'))
     body += section(head('Giá trị Lab theo đuổi') + cards([
         ('', 'Sáng tạo', 'Đề xuất phương pháp mới có cơ sở toán học, không dừng ở việc dùng lại công cụ có sẵn.', None, None),
         ('', 'Tốc độ', 'Làm bản thử nghiệm sớm, đo bằng số liệu, cải tiến theo vòng ngắn.', None, None),
@@ -774,7 +787,7 @@ def build_team():
 def build_partners():
     body = page_hero('Đối tác', 'Pitech Lab hợp tác với doanh nghiệp, nền tảng đào tạo và tổ chức nghiên cứu để đưa công nghệ vào bài toán thật.',
                      [('index.html', 'Trang chủ'), (None, 'Đối tác')])
-    body += section(cards([
+    body += section(minh_hoa('doi-tac-he-sinh-thai', 'Sơ đồ Pitech Lab ở giữa, nối với Innotech Solutions, Genadata, Nghề lập trình và EverLearn; bên dưới là ba hình thức hợp tác.', cls='minh-hoa--dau') + cards([
         ('Đơn vị chủ quản', 'Innotech Solutions', 'Pitech Lab là đơn vị nghiên cứu và phát triển thuộc Innotech Solutions.', None, None),
         ('Đối tác sản phẩm', 'Genadata', 'Nền tảng tài liệu AI, cùng Lab phát triển WebDoc Genadata. <a href="https://genadata.com" target="_blank" rel="noopener">genadata.com</a>', None, None),
         ('Đối tác đào tạo', 'Nghề lập trình', 'Đồng hành trong đào tạo lập trình. <a href="https://nghelaptrinh.com/" target="_blank" rel="noopener">nghelaptrinh.com</a>', None, None),
@@ -826,7 +839,7 @@ def field(name, label, kind='text', required=True, opts=None, full=False, ph='')
 def build_internship():
     body = page_hero('Thực tập tại Pitech Lab', 'Sinh viên tham gia dự án thật về web, AI và dữ liệu theo lộ trình 8–12 tuần, có mentor kỹ thuật theo dõi hằng tuần.',
                      [('index.html', 'Trang chủ'), (None, 'Thực tập')], '<div class="actions"><a class="btn btn-primary" href="#dang-ky">Đăng ký thực tập</a></div>')
-    body += section(head('Vị trí thực tập') + cards([
+    body += section(head('Vị trí thực tập') + minh_hoa('thuc-tap-nhom-du-an', 'Sơ đồ sáu vị trí thực tập AI và Dữ liệu, Backend, Frontend, Full-stack, Kiểm thử, Thiết kế UI/UX cùng làm một dự án thật; mentor kỹ thuật đặt nhiệm vụ và review hằng tuần trong 8–12 tuần.', cls='minh-hoa--dau') + cards([
         ('', 'AI và Dữ liệu', 'Xử lý dữ liệu, thử nghiệm mô hình, đánh giá kết quả; tham gia các thí nghiệm về tìm kiếm ảnh, hệ gợi ý, agent.', None, ['Python', 'PyTorch', 'Đánh giá mô hình']),
         ('', 'Backend', 'Thiết kế API, cơ sở dữ liệu và luồng nghiệp vụ cho WebDoc Genadata và PoseAI.', None, ['Java Spring Boot', 'Node.js', 'SQL']),
         ('', 'Frontend', 'Xây giao diện, tối ưu trải nghiệm và làm việc với API thật.', None, ['React', 'Vue', 'HTML/CSS']),
