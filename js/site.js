@@ -36,6 +36,63 @@
 
   $$('.nam-ht').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
+  /* ---------- Lượt xem trang và từng mục (dịch vụ đếm công khai, không gửi dữ liệu cá nhân) ---------- */
+  (() => {
+    const API = 'https://countapi.mileshilliard.com/api/v1/';
+    const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const NS = dev ? 'pitechlab_dev_' : 'pitechlab_';
+    const sach = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48);
+    const trang = sach(location.pathname.split('/').pop().replace(/\.html$/, '')) || 'index';
+    const fmt = new Intl.NumberFormat('vi-VN');
+    const MAT = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+    const dem = async (khoa) => {
+      const k = NS + khoa;
+      let daDem = false;
+      try { daDem = sessionStorage.getItem('lx:' + k) === '1'; } catch { /* bỏ qua */ }
+      const r = await fetch(API + (daDem ? 'get/' : 'hit/') + k, { cache: 'no-store' });
+      if (!r.ok) throw new Error(String(r.status));
+      const j = await r.json();
+      try { sessionStorage.setItem('lx:' + k, '1'); } catch { /* bỏ qua */ }
+      const n = parseInt(j.value, 10);
+      if (!Number.isFinite(n)) throw new Error('nan');
+      return n;
+    };
+    const huy = (el) => el.remove();
+    const gan = (el, n, nhan) => {
+      el.innerHTML = MAT + '<b>' + fmt.format(n) + '</b><span>' + nhan + '</span>';
+      el.setAttribute('aria-label', fmt.format(n) + ' ' + nhan);
+      el.classList.add('co');
+    };
+    const tao = (lop) => { const s = document.createElement('span'); s.className = 'luot-xem ' + lop; s.setAttribute('role', 'note'); return s; };
+
+    // Lượt xem cả trang
+    const oTrang = tao('luot-xem--trang');
+    const crumbs = $('.page-hero .crumbs');
+    if (crumbs) crumbs.append(oTrang);
+    else if ($('.hero-facts')) { const li = document.createElement('li'); li.className = 'lx-li'; li.append(oTrang); $('.hero-facts').append(li); }
+    else $('main')?.prepend(oTrang);
+    dem('trang_' + trang).then((n) => gan(oTrang, n, 'lượt xem trang')).catch(() => { huy(oTrang); oTrang.closest('.lx-li')?.remove(); });
+
+    // Lượt xem từng mục: đếm khi mục hiện ra trên màn hình lần đầu
+    const tieuDe = $$('main .section-head h2, main .direction h2, main .nm-head h2, main .leader h2');
+    if (!tieuDe.length || !('IntersectionObserver' in window)) return;
+    const daDung = new Set();
+    const io = new IntersectionObserver((ds) => ds.forEach((d) => {
+      if (!d.isIntersecting) return;
+      io.unobserve(d.target);
+      const h = d.target;
+      const goc = h.closest('[id]');
+      let khoa = sach((goc && goc.tagName !== 'MAIN' ? goc.id + '_' : '') + h.textContent);
+      while (daDung.has(khoa)) khoa += '_2';
+      daDung.add(khoa);
+      const o = tao('luot-xem--muc');
+      h.after(o);
+      dem('muc_' + trang + '__' + khoa).then((n) => gan(o, n, 'lượt xem')).catch(() => huy(o));
+    }), { threshold: 0.6 });
+    tieuDe.forEach((h) => io.observe(h));
+  })();
+
   /* ---------- Menu ---------- */
   const menuBtn = $('.menu-btn');
   menuBtn?.addEventListener('click', () => {

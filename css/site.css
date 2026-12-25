@@ -551,3 +551,20 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .nm-sec a:focus-visible, .nm-bar a:focus-visible, .nm-bar button:focus-visible { outline: 2px solid #f6c46a; outline-offset: 3px; }
 @media (max-width: 860px) { .nm-head, .nm-duoi { grid-template-columns: 1fr; } }
 .nm-sec { scroll-margin-top: 72px; }
+
+/* ---------- Lượt xem ---------- */
+.luot-xem { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; line-height: 1; color: var(--muted); white-space: nowrap;
+  padding: 5px 10px 5px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper, #fff); opacity: 0; transition: opacity .5s ease; }
+.luot-xem.co { opacity: 1; }
+.luot-xem svg { color: var(--cobalt); flex: none; }
+.luot-xem b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.luot-xem span { color: var(--muted); }
+.luot-xem--muc { margin: 10px 0 2px; width: max-content; max-width: 100%; justify-self: start; align-self: flex-start; }
+.section-head .luot-xem--muc + p { margin-top: 12px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+.crumbs .luot-xem span { margin: 0; }
+.crumbs .luot-xem--trang { margin-left: auto; }
+.hero-facts .lx-li { list-style: none; }
+.nm-head .luot-xem, .nm-sec .luot-xem { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); color: #bfe0d7; }
+.nm-sec .luot-xem b { color: #fff; } .nm-sec .luot-xem svg { color: #f6c46a; }
+@media (prefers-reduced-motion: reduce) { .luot-xem { transition: none; } }
