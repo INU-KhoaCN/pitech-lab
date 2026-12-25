@@ -17,6 +17,23 @@
     window.dispatchEvent(new Event('themechange'));
   }));
 
+  /* ---------- Năm mới: hiện các phần có data-tu / data-den trong khoảng ngày ---------- */
+  const nay = new Date();
+  $$('[data-tu][data-den]').forEach((el) => {
+    const tu = new Date(el.dataset.tu + 'T00:00:00');
+    const den = new Date(el.dataset.den + 'T00:00:00');
+    if (!(nay >= tu && nay < den)) return;
+    let dong = false;
+    try { dong = el.classList.contains('nm-bar') && sessionStorage.getItem('nm-dong') === '1'; } catch { /* bỏ qua */ }
+    if (dong) return;
+    el.hidden = false;
+    root.classList.add('nam-moi');
+  });
+  $$('.nm-dong').forEach((b) => b.addEventListener('click', () => {
+    b.closest('.nm-bar').hidden = true;
+    try { sessionStorage.setItem('nm-dong', '1'); } catch { /* bỏ qua */ }
+  }));
+
   /* ---------- Menu ---------- */
   const menuBtn = $('.menu-btn');
   menuBtn?.addEventListener('click', () => {

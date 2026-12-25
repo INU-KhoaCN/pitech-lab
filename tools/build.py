@@ -148,6 +148,38 @@ def track_html():
     return '<ol class="track">' + ''.join(f'<li><b>{e(b)} · Khóa {e(n)}</b><span>{e(s)}</span></li>' for n, b, s in TRACK) + '</ol>'
 
 
+# ---------------------------------------------------------------- Năm mới 2027 (tự hiện theo ngày, xem js/site.js)
+NAM_MOI_TU, NAM_MOI_DEN = '2026-12-24', '2027-01-16'
+
+
+def nam_moi_bar():
+    return (f'<div class="nm-bar" data-tu="{NAM_MOI_TU}" data-den="{NAM_MOI_DEN}" hidden><div class="wrap nm-bar-in">'
+            '<p><strong>Chúc mừng năm mới 2027</strong><span> · Pitech Lab cảm ơn mọi người đã đồng hành trong năm 2026.</span></p>'
+            '<a href="#nam-2026">Xem Pitech Lab năm 2026</a>'
+            f'<button class="icon-btn nm-dong" type="button" aria-label="Đóng lời chúc">{ICON["close"]}</button></div></div>')
+
+
+def nam_moi_section():
+    pubs = [a for a in ACTIVITIES if a[1] == 'cong-bo' and a[0].startswith('2026')]
+    best = sum(1 for a in pubs if 'Best Paper' in a[4])
+    so = [(str(len(pubs)), 'công bố trong năm 2026', 'hoat-dong.html'),
+          (str(best), 'bài đạt Best Paper Award (SCI-2026, ICMEET-2026)', 'hoat-dong.html'),
+          ('18', 'năng lực AI Agent trên WebDoc Genadata, thêm lớp Big Data', 'webdoc.html#nang-luc'),
+          ('6', 'khóa học, từ Toán cho AI đến Agentic AI', 'khoa-hoc.html')]
+    o = ''.join(f'<li><a href="{h}"><strong>{n}</strong><span>{e(t)}</span></a></li>' for n, t, h in so)
+    noi_bat = [('Ảnh da liễu open-set trên đặc trưng DINOv2 đông cứng', 'Hội nghị CSA 2026', 'hoat-dong.html'),
+               ('Tìm đúng K ảnh gần nhất bằng một chỉ mục (AMQB)', 'Preprint, tháng 12/2026', 'nghien-cuu.html'),
+               ('Học trọng số hợp nhất đặc trưng CNN và Transformer', 'Preprint, tháng 10/2026', 'hoat-dong.html')]
+    nb = ''.join(f'<li><a href="{h}">{e(t)}</a><span>{e(m)}</span></li>' for t, m, h in noi_bat)
+    return (f'<section class="section nm-sec" id="nam-2026" data-tu="{NAM_MOI_TU}" data-den="{NAM_MOI_DEN}" hidden><div class="wrap">'
+            '<div class="nm-head"><h2>Pitech Lab năm 2026</h2><p class="lead-sm">Một năm nghiên cứu, làm sản phẩm và đào tạo. Cảm ơn đối tác, đồng nghiệp, học viên và sinh viên đã cùng Lab đi qua năm 2026.</p></div>'
+            f'<ul class="nm-so-lieu">{o}</ul>'
+            f'<div class="nm-duoi"><div><h3>Kết quả nổi bật</h3><ul class="nm-noi-bat">{nb}</ul></div>'
+            '<blockquote class="nm-loi-chuc"><p>Năm 2027, Pitech Lab tiếp tục nghiên cứu phương pháp mới có nền tảng toán học, đưa kết quả vào sản phẩm và các khóa học. '
+            'Chúc mọi người năm mới an khang, nhiều sức khỏe và thành công.</p><footer>Pitech Lab</footer></blockquote></div>'
+            '</div></section>')
+
+
 # ---------------------------------------------------------------- Trang chủ
 def build_index():
     hero = f'''<section class="hero"><div class="wrap hero-grid">
@@ -159,8 +191,9 @@ def build_index():
     <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>2</strong> đề tài cấp quốc gia và cấp Bộ đang tham gia</li>
   </ul>
 </div>
-<figure class="hero-art"><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Hình khối 3D nút ba lá bằng thủy tinh xanh ngọc, có rãnh chạy dọc thân" fetchpriority="high"></figure>
+<figure class="hero-art"><span class="nm-so" aria-hidden="true">2027</span><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Hình khối 3D nút ba lá bằng thủy tinh xanh ngọc, có rãnh chạy dọc thân" fetchpriority="high"></figure>
 </div></section>'''
+    hero = nam_moi_bar() + hero + nam_moi_section()
 
     dirs = ''.join(f'<a class="dir-card" href="nghien-cuu.html#{d["id"]}"><div class="dir-media t{i}"><span class="n">0{i}</span>'
                    f'<img src="assets/img/huong-{i}.webp" width="640" height="640" loading="lazy" alt=""></div>'
