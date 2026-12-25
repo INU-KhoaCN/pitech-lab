@@ -34,6 +34,8 @@
     try { sessionStorage.setItem('nm-dong', '1'); } catch { /* bỏ qua */ }
   }));
 
+  $$('.nam-ht').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
   /* ---------- Menu ---------- */
   const menuBtn = $('.menu-btn');
   menuBtn?.addEventListener('click', () => {

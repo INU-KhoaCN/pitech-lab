@@ -114,10 +114,11 @@ def footer():
     <li><a href="face-recognition.html">Điểm danh bằng khuôn mặt</a></li></ul>
     <h2 style="margin-top:20px">Đối tác</h2><ul>
     <li><a href="https://genadata.com" target="_blank" rel="noopener">Genadata</a></li>
-    <li><a href="https://nghelaptrinh.com/" target="_blank" rel="noopener">Nghề lập trình</a></li></ul></div>
+    <li><a href="https://nghelaptrinh.com/" target="_blank" rel="noopener">Nghề lập trình</a></li>
+    <li><a href="doi-tac.html">EverLearn</a></li></ul></div>
   <div><h2>Khóa học</h2><ul>{course_links}</ul></div>
 </div>
-<div class="foot-bottom"><span>© 2026 Pitech Lab, Innotech Solutions</span><span>Trang tự khôi phục nội dung gốc nếu bị thay đổi</span></div>
+<div class="foot-bottom"><span>© <span class="nam-ht">2026</span> Pitech Lab, Innotech Solutions</span><span>Nghiên cứu · Sản phẩm · Đào tạo</span></div>
 </div></footer>'''
 
 
