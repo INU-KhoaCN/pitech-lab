@@ -123,7 +123,8 @@ def field_of(title):
 
 
 TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('phan-bien', 'Đang phản biện'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
-VIDEO_CONG_BO = {'Learning Linear Fusion Weights': ('assets/video/gal-omr.mp4', 'assets/img/gal-omr-poster.webp', 'Video giới thiệu GAL–OMR: giai đoạn huấn luyện ngoại tuyến, lớp GAL, hợp nhất OMR và truy vấn ảnh y tế trực tuyến.')}
+VIDEO_CONG_BO = {'Certified Top-K Search': ('assets/video/amqb.mp4', 'assets/img/amqb-poster.webp', 'Video giới thiệu AMQB: trả về đúng Top-K như quét toàn bộ, chạy trên chỉ mục vector có sẵn (FAISS, Milvus), chỉ kiểm tra lại một phần nhỏ kho ảnh.'),
+                 'Learning Linear Fusion Weights': ('assets/video/gal-omr.mp4', 'assets/img/gal-omr-poster.webp', 'Video giới thiệu GAL–OMR: giai đoạn huấn luyện ngoại tuyến, lớp GAL, hợp nhất OMR và truy vấn ảnh y tế trực tuyến.')}
 TRANG_THAI_TEN = dict(TRANG_THAI)
 # Ghi đè khi không suy ra được từ mô tả
 TRANG_THAI_RIENG = {'Towards Open-Set Dermatology': 'chap-nhan', 'Jaccard-Integrated Collaborative': 'bao-cao'}
