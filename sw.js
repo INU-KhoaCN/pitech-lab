@@ -123,6 +123,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (!khoGoc || request.method !== 'GET' || url.origin !== GOC.origin || !url.pathname.startsWith(GOC.pathname)) return;
+  // Video, âm thanh và yêu cầu theo đoạn (Range) đi thẳng tới máy chủ để trình duyệt tua được
+  if (request.headers.has('range') || request.destination === 'video' || request.destination === 'audio' || /\.(mp4|webm|mp3)$/i.test(url.pathname)) return;
   event.respondWith(traLoi(request));
 });
 

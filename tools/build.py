@@ -67,6 +67,7 @@ ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026, giải Best Paper Award. Phạm Thị Ngọc, Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'Hội nghị ICMEET-2026, giải Best Paper Award. Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
+    ('2026', 'cong-bo', 'Công bố', 'Post-hoc Geometric Adaptation of Frozen Multi-View Representations for Content-Based Image Retrieval (GAL–OMR)', 'Đang phản biện tại tạp chí Discover Artificial Intelligence (Springer), 12/2026. Điều chỉnh biểu diễn của nhiều bộ trích đặc trưng đã huấn luyện sẵn mà không huấn luyện lại: lớp GAL học phép biến đổi hình học trong từng đặc trưng từ bộ ba tương đồng, lớp OMR học trọng số hợp nhất có bảo đảm hội tụ; điểm hợp nhất có dạng Mahalanobis theo khối nên vẫn tìm được bằng một chỉ mục vector. Thử nghiệm trên ba bộ ảnh y tế DermNet, ROCOv2, SCIN. Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân, Nguyễn Văn Quyến, Trần Trung.'),
     ('2026', 'cong-bo', 'Công bố', 'Certified Top-K Search for Weighted Sums of Mahalanobis Distances with One Inner-Product Index', 'Bản thảo (preprint) trên ResearchGate, 12/2026. Tìm đúng K ảnh gần nhất cho điểm hợp nhất nhiều đặc trưng (tổng có trọng số của các khoảng cách Mahalanobis) chỉ bằng một chỉ mục tích trong, có chứng minh kết quả trùng với quét toàn bộ; thử nghiệm trên dữ liệu mô phỏng và bộ ảnh da liễu. Ngô Nguyên Khôi, Ngô Hoàng Huy, Phạm Thị Ngọc, Nguyễn Thanh Ý.', 'https://www.researchgate.net/publication/419336930_Certified_Top-K_Search_for_Weighted_Sums_of_Mahalanobis_Distances_with_One_Inner-Product_Index', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026. Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
@@ -103,7 +104,7 @@ FIELDS = [('cbir', 'CBIR'), ('grs', 'GRS'), ('llm', 'LLM'), ('ha', 'HA'), ('khac
 FIELD_NAME = {'cbir': 'Truy vấn ảnh theo nội dung (CBIR)', 'grs': 'Hệ gợi ý nhóm (GRS)', 'llm': 'Mô hình ngôn ngữ lớn (LLM)',
               'ha': 'Đại số gia tử (HA)', 'khac': 'Lĩnh vực khác'}
 FIELD_OF = [
-    ('Towards Open-Set Dermatology', 'cbir'), ('U-Norm', 'cbir'), ('Learning Linear Fusion Weights', 'cbir'), ('Certified Top-K', 'cbir'),
+    ('Towards Open-Set Dermatology', 'cbir'), ('U-Norm', 'cbir'), ('Learning Linear Fusion Weights', 'cbir'), ('Certified Top-K', 'cbir'), ('Post-hoc Geometric Adaptation', 'cbir'),
     ('A Novel Fusion Ranking Multi-Query', 'cbir'), ('Nonlinear Fusion of Multiple', 'cbir'), ('Combining EMR', 'cbir'),
     ('Efficient Content-based Image Retrieval', 'cbir'), ('Enhancing the Performance of Manifold Ranking', 'cbir'),
     ('A Modified Efficient Manifold Ranking', 'cbir'), ('A Novel Non-Gaussian Feature', 'cbir'),
@@ -122,7 +123,8 @@ def field_of(title):
     return 'khac'
 
 
-TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
+TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('phan-bien', 'Đang phản biện'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
+VIDEO_CONG_BO = {'Post-hoc Geometric Adaptation': ('assets/video/gal-omr.mp4', 'assets/img/gal-omr-poster.webp', 'Video giới thiệu GAL–OMR: giai đoạn huấn luyện ngoại tuyến, lớp GAL, hợp nhất OMR và truy vấn ảnh y tế trực tuyến.')}
 TRANG_THAI_TEN = dict(TRANG_THAI)
 # Ghi đè khi không suy ra được từ mô tả
 TRANG_THAI_RIENG = {'Towards Open-Set Dermatology': 'chap-nhan', 'Jaccard-Integrated Collaborative': 'bao-cao'}
@@ -135,6 +137,8 @@ def trang_thai(it):
     for k, v in TRANG_THAI_RIENG.items():
         if title.startswith(k):
             return v
+    if 'Đang phản biện' in body:
+        return 'phan-bien'
     if re.search(r'Bản thảo|preprint|arXiv', body):
         return 'ban-thao'
     if 'Đã báo cáo' in body or 'Best Paper' in body:
@@ -167,7 +171,10 @@ def activity_list(items, list_id=None, show_type=True):
         if fld and show_type:
             t += ''.join(f'<span class="type type--field">{dict(FIELDS)[f]}</span>' for f in fld.split())
         link = (f' <a href="{it[5]}" target="_blank" rel="noopener">{e(it[6] if len(it) > 6 else "Xem")}</a>') if len(it) > 5 else ''
-        lis.append(f'<li data-type="{typ}" data-field="{fld}" data-status="{tt}" data-year="{nhom_nam(year)}" data-index="{chi_muc(it)}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p></div></li>')
+        vid = next((v for k, v in VIDEO_CONG_BO.items() if title.startswith(k)), None)
+        vhtml = (f'<figure class="cb-video"><video controls preload="none" playsinline poster="{vid[1]}" width="1280" height="720"><source src="{vid[0]}" type="video/mp4"></video>'
+                 f'<figcaption>{e(vid[2])}</figcaption></figure>') if vid else ''
+        lis.append(f'<li data-type="{typ}" data-field="{fld}" data-status="{tt}" data-year="{nhom_nam(year)}" data-index="{chi_muc(it)}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p>{vhtml}</div></li>')
     i = f' id="{list_id}"' if list_id else ''
     return f'<ol class="timeline"{i}>' + ''.join(lis) + '</ol>'
 

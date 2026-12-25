@@ -577,3 +577,10 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .timeline .type--sach { color: var(--ink-2); background: var(--mist); }
 [data-theme="dark"] .timeline .type--bao-cao { color: #9fdcf0; background: rgba(159,220,240,.12); }
 [data-theme="dark"] .timeline .type--chap-nhan { color: #f6c46a; background: rgba(246,196,106,.12); }
+
+/* Video mô tả công bố */
+.timeline .cb-video { margin: 14px 0 4px; max-width: 720px; }
+.timeline .cb-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b2a2c; }
+.timeline .cb-video figcaption { margin-top: 8px; font-size: .88rem; color: var(--muted); }
+.timeline .type--phan-bien { color: #3f5f78; background: #e6eef5; }
+[data-theme="dark"] .timeline .type--phan-bien { color: #b5cde0; background: rgba(181,205,224,.12); }
