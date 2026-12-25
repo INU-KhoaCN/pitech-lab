@@ -2,6 +2,7 @@
 Chạy:  python3 tools/build.py   (từ thư mục gốc của repo)
 Sửa nội dung trong tools/*.py rồi chạy lại; không sửa tay các tệp .html được sinh ra."""
 import os
+import re
 import sys
 from html import escape as e
 
@@ -121,16 +122,52 @@ def field_of(title):
     return 'khac'
 
 
+TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
+TRANG_THAI_TEN = dict(TRANG_THAI)
+# Ghi đè khi không suy ra được từ mô tả
+TRANG_THAI_RIENG = {'Towards Open-Set Dermatology': 'chap-nhan', 'Jaccard-Integrated Collaborative': 'bao-cao'}
+
+
+def trang_thai(it):
+    year, typ, label, title, body = it[:5]
+    if typ != 'cong-bo':
+        return ''
+    for k, v in TRANG_THAI_RIENG.items():
+        if title.startswith(k):
+            return v
+    if re.search(r'Bản thảo|preprint|arXiv', body):
+        return 'ban-thao'
+    if 'Đã báo cáo' in body or 'Best Paper' in body:
+        return 'bao-cao'
+    if 'Nhà xuất bản' in body or 'ISBN' in body:
+        return 'sach'
+    return 'xuat-ban'
+
+
+def nhom_nam(year):
+    y = int(year[:4])
+    return str(y) if y >= 2024 else ('2019-2023' if y >= 2019 else 'truoc-2019')
+
+
+NHOM_NAM = [('2026', '2026'), ('2025', '2025'), ('2024', '2024'), ('2019-2023', '2019–2023'), ('truoc-2019', 'Trước 2019')]
+
+
+def chi_muc(it):
+    return 'scie-scopus' if it[1] == 'cong-bo' and re.search(r'SCIE|Scopus', it[4]) else ''
+
+
 def activity_list(items, list_id=None, show_type=True):
     lis = []
     for it in items:
         year, typ, label, title, body = it[:5]
-        t = f'<span class="type">{label}</span>' if show_type else ''
+        tt = trang_thai(it)
+        nhan = TRANG_THAI_TEN[tt] if tt else label
+        t = f'<span class="type type--{tt or typ}">{nhan}</span>' if show_type else ''
         fld = field_of(title) if typ == 'cong-bo' else ''
         if fld and show_type:
             t += ''.join(f'<span class="type type--field">{dict(FIELDS)[f]}</span>' for f in fld.split())
         link = (f' <a href="{it[5]}" target="_blank" rel="noopener">{e(it[6] if len(it) > 6 else "Xem")}</a>') if len(it) > 5 else ''
-        lis.append(f'<li data-type="{typ}" data-field="{fld}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p></div></li>')
+        lis.append(f'<li data-type="{typ}" data-field="{fld}" data-status="{tt}" data-year="{nhom_nam(year)}" data-index="{chi_muc(it)}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p></div></li>')
     i = f' id="{list_id}"' if list_id else ''
     return f'<ol class="timeline"{i}>' + ''.join(lis) + '</ol>'
 
@@ -188,7 +225,7 @@ def build_index():
   <p class="lead">Pitech Lab thuộc Innotech Solutions. Chúng tôi phát triển phương pháp mới về tìm kiếm ảnh, hệ gợi ý và hệ đa tác tử, đưa kết quả vào sản phẩm, và dạy lại chính những gì mình làm.</p>
   <div class="actions"><a class="btn btn-primary" href="khoa-hoc.html">Xem các khóa học{ARROW}</a><a class="btn btn-ghost" href="nghien-cuu.html">Hướng nghiên cứu</a></div>
   <ul class="hero-facts">
-    <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>2</strong> đề tài cấp quốc gia và cấp Bộ đang tham gia</li>
+    <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>1</strong> đề tài NAFOSTED đang thực hiện</li>
   </ul>
 </div>
 <figure class="hero-art"><span class="nm-so" aria-hidden="true">2027</span><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Hình khối 3D nút ba lá bằng thủy tinh xanh ngọc, có rãnh chạy dọc thân" fetchpriority="high"></figure>
@@ -214,7 +251,7 @@ def build_index():
   </div>
 </div>''', mist=True)
 
-    courses = section(head('Khóa học', 'Sáu khóa đi từ nền tảng toán và dữ liệu đến tác nhân AI, cộng một khóa cho người đi làm không cần lập trình.') +
+    courses = section(head('Khóa học', 'Sáu khóa học chia hai lộ trình: lộ trình Kỹ sư AI gồm năm khóa, đi từ nền tảng toán và dữ liệu đến tác nhân AI; lộ trình AI cho người đi làm gồm một khóa, không cần lập trình.') +
                       track_html() + '<div style="height:32px"></div>' + course_cards() +
                       f'<p style="margin-top:24px"><a class="more-link" href="khoa-hoc.html">Lộ trình học{ARROW}</a></p>')
 
@@ -708,7 +745,7 @@ def build_courses():
     rows_ = ''.join(f'<li><div><span class="kicker">Khóa {c["num"]}</span><h3><a href="{c["slug"]}">{e(c["short"])}</a></h3></div>'
                     f'<div><p>{e(c["card"])}</p><p class="meta muted small" style="margin-top:6px">Dành cho: {e(c["audience"])}</p></div></li>' for c in COURSES)
     body = page_hero('Khóa học tại Pitech Lab',
-                     'Sáu khóa học được xây từ đề cương đại học và từ chính các dự án của Lab. Năm khóa nối thành một lộ trình từ toán và dữ liệu đến tác nhân AI; một khóa dành riêng cho người đi làm không cần lập trình.',
+                     'Sáu khóa học được xây từ đề cương đại học và từ chính các dự án của Lab, chia hai lộ trình: Kỹ sư AI gồm năm khóa, từ toán và dữ liệu đến tác nhân AI; AI cho người đi làm gồm một khóa, không cần lập trình.',
                      [('index.html', 'Trang chủ'), (None, 'Khóa học')],
                      '<div class="actions"><a class="btn btn-primary" href="contact.html?khoa=Tư vấn lộ trình">Tư vấn lộ trình</a></div>')
     body += section(head('Lộ trình gợi ý cho người muốn làm AI', 'Học theo thứ tự dưới đây. Người đã có nền tảng có thể bắt đầu từ khóa phù hợp sau buổi trao đổi với Lab.') + minh_hoa('khoa-hoc-lo-trinh', 'Lộ trình: Nền tảng với Khóa 01 Toán cho AI và Khóa 02 Phân tích dữ liệu, rồi Mô hình với Khóa 03, Tác nhân với Khóa 06, Dự án với Khóa 05. Khóa 04 AI thực chiến cho người đi làm học độc lập, không cần các khóa khác, không cần biết lập trình.', cls='minh-hoa--dau'))
@@ -820,7 +857,7 @@ def build_team():
     body += section(head('Thành viên') + f'<div class="members">{people}</div>', mist=True)
     body += ''.join(profile_dialog(i, p) for i, p in enumerate(PEOPLE))
     body += cta('Muốn tham gia Lab?', 'Sinh viên có thể bắt đầu bằng chương trình thực tập; nhà nghiên cứu có thể đề xuất hợp tác.', href='thuc-tap.html', label='Chương trình thực tập')
-    out('team.html', page('team.html', 'Đội ngũ', 'Đội ngũ Pitech Lab: TS. Ngô Hoàng Huy, TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trịnh Nguyên.', 'about', body))
+    out('team.html', page('team.html', 'Đội ngũ', 'Đội ngũ Pitech Lab: TS. Ngô Hoàng Huy, TS. Trần Trung, Ngô Nguyên Khôi, ThS. Phạm Thị Ngọc, TS. Nguyễn Trịnh Nguyên.', 'team', body))
 
 
 def build_partners():
@@ -844,7 +881,7 @@ def build_partners():
 # ---------------------------------------------------------------- Hoạt động, thực tập, liên hệ
 def build_activity():
     body = page_hero('Công bố và đề tài', 'Các công bố, đề tài và kết quả đào tạo sau đại học của thành viên Lab.',
-                     [('index.html', 'Trang chủ'), (None, 'Hoạt động')])
+                     [('index.html', 'Trang chủ'), (None, 'Công bố')])
     pubs = [a for a in ACTIVITIES if a[1] == 'cong-bo']
     dem = {k: sum(1 for a in pubs if k in field_of(a[3]).split()) for k, _ in FIELDS}
     loai = ('<div class="filter" data-for="act-list" data-key="type" role="group" aria-label="Lọc theo loại"><span class="filter-label">Loại</span>'
@@ -855,8 +892,20 @@ def build_activity():
     linh_vuc = ('<div class="filter" data-for="act-list" data-key="field" role="group" aria-label="Lọc công bố theo lĩnh vực"><span class="filter-label">Lĩnh vực</span>'
                 '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
                 + ''.join(f'<button type="button" data-val="{k}" aria-pressed="false" title="{e(FIELD_NAME[k])}">{e(n)} <span class="count">{dem[k]}</span></button>' for k, n in FIELDS) + '</div>')
+    dem_tt = {k: sum(1 for a in pubs if trang_thai(a) == k) for k, _ in TRANG_THAI}
+    tthai = ('<div class="filter" data-for="act-list" data-key="status" role="group" aria-label="Lọc công bố theo trạng thái"><span class="filter-label">Trạng thái</span>'
+             '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
+             + ''.join(f'<button type="button" data-val="{k}" aria-pressed="false">{e(n)} <span class="count">{dem_tt[k]}</span></button>' for k, n in TRANG_THAI if dem_tt[k]) + '</div>')
+    dem_nam = {k: sum(1 for a in ACTIVITIES if nhom_nam(a[0]) == k) for k, _ in NHOM_NAM}
+    nam = ('<div class="filter" data-for="act-list" data-key="year" role="group" aria-label="Lọc theo năm"><span class="filter-label">Năm</span>'
+           '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
+           + ''.join(f'<button type="button" data-val="{k}" aria-pressed="false">{e(n)} <span class="count">{dem_nam[k]}</span></button>' for k, n in NHOM_NAM) + '</div>')
+    so_cm = sum(1 for a in pubs if chi_muc(a))
+    cmuc = ('<div class="filter" data-for="act-list" data-key="index" role="group" aria-label="Lọc theo chỉ mục"><span class="filter-label">Chỉ mục</span>'
+            '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
+            f'<button type="button" data-val="scie-scopus" aria-pressed="false">SCIE, Scopus <span class="count">{so_cm}</span></button></div>')
     chu_thich = '<p class="field-note">' + ' · '.join(f'<strong>{n}</strong>: {e(FIELD_NAME[k])}' for k, n in FIELDS[:4]) + '</p>'
-    body += section(loai + linh_vuc + chu_thich + activity_list(ACTIVITIES, 'act-list'))
+    body += section(loai + linh_vuc + tthai + nam + cmuc + chu_thich + activity_list(ACTIVITIES, 'act-list'))
     body += cta('Muốn cùng thực hiện một đề tài?', 'Lab sẵn sàng hợp tác với trường, viện và doanh nghiệp.')
     out('hoat-dong.html', page('hoat-dong.html', 'Công bố và đề tài', 'Công bố khoa học, đề tài nghiên cứu và kết quả đào tạo của các thành viên Pitech Lab.', 'activity', body))
 
@@ -902,7 +951,7 @@ def build_internship():
 <p class="form-hint">Trang không lưu dữ liệu. Nút trên mở ứng dụng email của bạn với nội dung điền sẵn, gửi tới {LAB_MAIL}.</p>
 <p class="form-status" role="status"></p></form>'''
     body += section('<div class="narrow">' + head('Đăng ký thực tập') + form + '</div>', mist=True, id='dang-ky')
-    out('thuc-tap.html', page('thuc-tap.html', 'Thực tập', 'Chương trình thực tập 8–12 tuần tại Pitech Lab: AI và dữ liệu, backend, frontend, full-stack, kiểm thử, UI/UX.', 'activity', body))
+    out('thuc-tap.html', page('thuc-tap.html', 'Thực tập', 'Chương trình thực tập 8–12 tuần tại Pitech Lab: AI và dữ liệu, backend, frontend, full-stack, kiểm thử, UI/UX.', 'about', body))
 
 
 def build_contact():

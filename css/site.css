@@ -484,7 +484,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .grid > * { min-width: 0; }
 
 /* Bộ lọc hai hàng và nhãn lĩnh vực */
-.filter-label { font-size: var(--step--1); font-weight: 600; color: var(--muted); align-self: center; min-width: 64px; }
+.filter-label { font-size: var(--step--1); font-weight: 600; color: var(--muted); align-self: center; min-width: 64px;  min-width: 6.5em; }
 .filter + .filter { margin-top: -8px; }
 .filter .count { font-size: .78em; opacity: .7; margin-left: 2px; }
 .timeline .type--field { background: var(--paper); border: 1px solid var(--line-strong); color: var(--ink-2); margin-left: 6px; }
@@ -568,3 +568,12 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .nm-head .luot-xem, .nm-sec .luot-xem { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); color: #bfe0d7; }
 .nm-sec .luot-xem b { color: #fff; } .nm-sec .luot-xem svg { color: #f6c46a; }
 @media (prefers-reduced-motion: reduce) { .luot-xem { transition: none; } }
+
+/* Trạng thái công bố */
+.timeline .type--xuat-ban { color: var(--jade); background: var(--jade-soft); }
+.timeline .type--bao-cao { color: #0b5f7a; background: #e2f2f8; }
+.timeline .type--chap-nhan { color: #8a5a06; background: #fff4e0; }
+.timeline .type--ban-thao { color: var(--ink-2); background: transparent; border: 1px dashed var(--line-strong); }
+.timeline .type--sach { color: var(--ink-2); background: var(--mist); }
+[data-theme="dark"] .timeline .type--bao-cao { color: #9fdcf0; background: rgba(159,220,240,.12); }
+[data-theme="dark"] .timeline .type--chap-nhan { color: #f6c46a; background: rgba(246,196,106,.12); }

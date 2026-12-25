@@ -79,7 +79,7 @@ PEOPLE = [
   dict(
     key='khoi', name='Ngô Nguyên Khôi', role='Kỹ sư nghiên cứu AI',
     photo=None, initials='NK',
-    unit='Pitech Lab, Innotech AI Solutions · Quản lý dự án và kỹ sư AI',
+    unit='Pitech Lab, Innotech Solutions · Quản lý dự án và kỹ sư AI',
     degree='Kỹ sư Systems Engineering (loại Xuất sắc, GPA 3.75), Conestoga College, Canada',
     bio='Kỹ sư cơ điện tử và tự động hóa, hai năm gần đây chuyên sâu AI và thị giác máy tính. Kết hợp nền tảng phần cứng (robot, PLC/HMI, đồ gá, CNC, đo lường quang học 3D và SPC) với truy vấn ảnh, xếp hạng và hợp nhất kết quả. Thành viên nghiên cứu các đề tài cấp quốc gia (NAFOSTED) và cấp Bộ.',
     tags=['CBIR & Manifold Ranking', 'Rank Fusion', 'Group Recommender Systems', 'Computer Vision', 'Sensor Data & IoT', 'Mechatronics & Automation', 'Precision Metrology'],
@@ -87,7 +87,7 @@ PEOPLE = [
     links=[('LinkedIn', 'https://www.linkedin.com/in/nguyen-khoi-ngo'), ('GitHub', 'https://github.com/KhoiNgo0703')],
     sections=[
       ('Kinh nghiệm', 'list', [
-        '01/2024 – nay · Kỹ sư nghiên cứu AI, Pitech Lab (Innotech AI Solutions): CBIR, xếp hạng đa tạp EMR, hợp nhất xếp hạng cho truy vấn ảnh y tế và chẩn đoán bệnh da; thuật toán gợi ý nhóm Choquet–Borda',
+        '01/2024 – nay · Kỹ sư nghiên cứu AI, Pitech Lab (Innotech Solutions): CBIR, xếp hạng đa tạp EMR, hợp nhất xếp hạng cho truy vấn ảnh y tế và chẩn đoán bệnh da; thuật toán gợi ý nhóm Choquet–Borda',
         '12/2024 – nay · Quản lý dự án và kỹ sư AI: ứng dụng chăm sóc cây trồng có chẩn đoán bệnh lá bằng AI và trợ lý hỏi đáp “Sprout”',
         'Từ 09/2022 · Phát triển hệ thống điểm danh nhận diện khuôn mặt (MTCNN/FaceNet, FAISS) và API OCR tài liệu Việt – Anh (PaddleOCR, YOLOv5, DETR)',
         '2021 – 2022 · Kỹ sư ứng dụng đo lường quang học 3D, Xpert3D Metrology (Canada)',
@@ -114,7 +114,7 @@ PEOPLE = [
   dict(
     key='ngoc', name='ThS. Phạm Thị Ngọc', role='Nghiên cứu viên · Kỹ sư phần mềm',
     photo=None, initials='PN',
-    unit='Trưởng Bộ môn Khoa học dữ liệu, Khoa Công nghệ, Trường Đại học Intracom · Kỹ sư phần mềm, Innotech Solution',
+    unit='Trưởng Bộ môn Khoa học dữ liệu, Khoa Công nghệ, Trường Đại học Intracom · Kỹ sư phần mềm, Innotech Solutions',
     degree='Thạc sĩ CNTT (2026), nghiên cứu sinh CNTT, Trường Đại học Điện lực',
     bio='Hơn năm năm làm kỹ sư phần mềm về phát triển web, AI, NLP, OCR và hệ thống thông tin. Nghiên cứu hệ gợi ý nhóm với tích phân mờ Choquet, truy vấn ảnh theo nội dung, ứng dụng LLM và AI agent, kỹ nghệ phần mềm an toàn. Thành viên nghiên cứu các đề tài cấp quốc gia (NAFOSTED) và cấp Bộ.',
     tags=['Group Recommender Systems', 'Choquet Fuzzy Integral', 'CBIR', 'NLP & OCR tiếng Việt', 'LLM, RAG & AI Agents', 'DevSecOps'],
@@ -122,7 +122,7 @@ PEOPLE = [
     sections=[
       ('Kinh nghiệm', 'list', [
         '10/2025 – nay · Trưởng Bộ môn Khoa học dữ liệu và giảng viên, Khoa Công nghệ, Trường Đại học Intracom',
-        '2025 – nay · Kỹ sư phần mềm, Innotech Solution: hệ thống quản lý tài liệu trên web với trích xuất OCR, quản lý siêu dữ liệu và tìm kiếm',
+        '2025 – nay · Kỹ sư phần mềm, Innotech Solutions: hệ thống quản lý tài liệu trên web với trích xuất OCR, quản lý siêu dữ liệu và tìm kiếm',
         '2022 – 2025 · Kỹ sư phần mềm, IMT Solutions: mô hình phân loại rác cho R-One Recycling ATM, nền tảng chấm code tự động, các cổng thông tin web',
         '2020 – 2022 · Kỹ sư phần mềm, Cyber Eye Technology: so khớp tên dự án tiếng Việt bằng BERT, tìm kiếm ngữ nghĩa văn bản hành chính',
       ]),

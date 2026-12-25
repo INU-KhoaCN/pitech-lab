@@ -160,9 +160,7 @@
   const apDung = (list) => {
     const st = boLoc[list.id] || {};
     $$('li', list).forEach((li) => {
-      const okType = !st.type || st.type === 'all' || li.dataset.type === st.type;
-      const okField = !st.field || st.field === 'all' || (li.dataset.field || '').split(' ').includes(st.field);
-      li.hidden = !(okType && okField);
+      li.hidden = !Object.entries(st).every(([k, v]) => v === 'all' || (li.dataset[k] || '').split(' ').includes(v));
     });
   };
   $$('.filter').forEach((bar) => {

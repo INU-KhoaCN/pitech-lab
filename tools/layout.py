@@ -28,14 +28,12 @@ NAV = [
         ('face-recognition.html', 'Điểm danh bằng khuôn mặt', 'Nhận diện và báo cáo'),
     ]),
     ('courses', 'Khóa học', None, [('khoa-hoc.html', 'Tất cả khóa học', '')] + [(h, t, '') for h, t in COURSES]),
-    ('activity', 'Hoạt động', None, [
-        ('hoat-dong.html', 'Công bố và đề tài', ''),
-        ('thuc-tap.html', 'Thực tập tại Lab', ''),
-    ]),
+    ('activity', 'Công bố', 'hoat-dong.html', None),
+    ('team', 'Đội ngũ', 'team.html', None),
     ('about', 'Về Lab', None, [
         ('about.html', 'Giới thiệu', ''),
-        ('team.html', 'Đội ngũ', ''),
         ('doi-tac.html', 'Đối tác', ''),
+        ('thuc-tap.html', 'Thực tập tại Lab', ''),
     ]),
 ]
 
