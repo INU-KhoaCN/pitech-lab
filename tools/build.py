@@ -768,7 +768,7 @@ def build_team():
     body += section(f'''<div class="leader"><img src="{L['photo']}" width="900" height="1200" alt="Chân dung TS. Ngô Hoàng Huy">
 <div><span class="kicker">Trưởng Lab</span><h2 style="margin-top:6px">{e(L['name'])}</h2><p class="role">{e(L['unit'])}</p>
 <p>{e(L['bio'])}</p>
-<ul class="stat-line" style="margin:24px 0"><li><strong>10</strong><span>đề tài cấp Nhà nước, Bộ, Thành phố</span></li><li><strong>27</strong><span>công bố, 10 bài SCIE/Scopus</span></li><li><strong>2</strong><span>tiến sĩ đã hướng dẫn</span></li></ul>
+<ul class="stat-line" style="margin:24px 0"><li><strong>10</strong><span>đề tài cấp Nhà nước, Bộ, Thành phố</span></li><li><strong>27</strong><span>công bố, 10 bài SCIE/Scopus</span></li><li><strong>4</strong><span>nghiên cứu sinh hướng dẫn chính, 2 đã bảo vệ</span></li></ul>
 <button class="btn btn-primary" type="button" data-dialog="hoso-0">Xem lý lịch khoa học</button></div></div>
 <div class="giai-thuong"><h3>Giải Ba Nhân tài Đất Việt 2019</h3><p class="muted">TS. Ngô Hoàng Huy là thành viên nhóm tác giả đoạt giải với giải pháp số hóa tài liệu bằng nhận dạng chữ viết tay và chữ in tiếng Việt, tiếng Anh. Giải thưởng do báo Dân trí và VNPT tổ chức. Trong ảnh, TS. Ngô Hoàng Huy là thành viên của Pitech Lab; những người khác là đồng tác giả và các nhóm đoạt giải.</p>
 <div class="figs figs--anh">
