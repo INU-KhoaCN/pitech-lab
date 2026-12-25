@@ -580,7 +580,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 
 /* Video mô tả công bố */
 .timeline .cb-video { margin: 14px 0 4px; max-width: 720px; }
-.timeline .cb-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b2a2c; }
+.timeline .cb-video video, .timeline .cb-video iframe { border: 0; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b2a2c; }
 .timeline .cb-video figcaption { margin-top: 8px; font-size: .88rem; color: var(--muted); }
 .timeline .type--phan-bien { color: #3f5f78; background: #e6eef5; }
 [data-theme="dark"] .timeline .type--phan-bien { color: #b5cde0; background: rgba(181,205,224,.12); }
