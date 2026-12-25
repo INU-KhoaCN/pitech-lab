@@ -772,8 +772,8 @@ def build_team():
 <button class="btn btn-primary" type="button" data-dialog="hoso-0">Xem lý lịch khoa học</button></div></div>
 <div class="giai-thuong"><h3>Giải Ba Nhân tài Đất Việt 2019</h3><p class="muted">TS. Ngô Hoàng Huy là thành viên nhóm tác giả đoạt giải với giải pháp số hóa tài liệu bằng nhận dạng chữ viết tay và chữ in tiếng Việt, tiếng Anh. Giải thưởng do báo Dân trí và VNPT tổ chức. Trong ảnh, TS. Ngô Hoàng Huy là thành viên của Pitech Lab; những người khác là đồng tác giả và các nhóm đoạt giải.</p>
 <div class="figs figs--anh">
-<figure><img src="assets/img/team-huy-ntdv-2019-1.webp" width="1280" height="960" loading="lazy" alt="TS. Ngô Hoàng Huy và đồng tác giả cầm cúp và kỷ niệm chương trên sân khấu Nhân tài Đất Việt 2019"><figcaption>TS. Ngô Hoàng Huy và đồng tác giả nhận cúp, kỷ niệm chương tại lễ trao giải.</figcaption></figure>
-<figure><img src="assets/img/team-huy-ntdv-2019-2.webp" width="1080" height="810" loading="lazy" alt="Các nhóm đoạt giải chụp ảnh chung trước chữ Nhân tài Đất Việt 2019"><figcaption>TS. Ngô Hoàng Huy cùng các nhóm đoạt giải chụp ảnh chung.</figcaption></figure>
+<figure><img src="assets/img/team-huy-ntdv-2019-1.webp" width="1280" height="960" loading="lazy" alt="TS. Ngô Hoàng Huy (bên phải) và đồng tác giả cầm cúp và kỷ niệm chương trên sân khấu Nhân tài Đất Việt 2019"><figcaption>TS. Ngô Hoàng Huy (bên phải) và đồng tác giả nhận cúp, kỷ niệm chương tại lễ trao giải.</figcaption></figure>
+<figure><img src="assets/img/team-huy-ntdv-2019-2.webp" width="1080" height="810" loading="lazy" alt="TS. Ngô Hoàng Huy (thứ hai từ trái) và các nhóm đoạt giải chụp ảnh chung trước chữ Nhân tài Đất Việt 2019"><figcaption>TS. Ngô Hoàng Huy (thứ hai từ trái) cùng các nhóm đoạt giải chụp ảnh chung.</figcaption></figure>
 </div></div>''')
     people = ''
     for i, p in enumerate(PEOPLE[1:], start=1):
