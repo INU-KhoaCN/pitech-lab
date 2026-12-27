@@ -410,13 +410,46 @@ COURSES += [
     note=GHI_CHU_MOI,
   ),
 ]
+COURSES.append(dict(
+    slug='khoa-hoc-do-do.html', num='12',
+    short='Độ đo tương tự và độ đo khoảng cách',
+    title='Độ đo tương tự và độ đo khoảng cách',
+    lead='Gần như mọi bài toán tìm kiếm, phân cụm, gợi ý và phân lớp đều dựa trên một độ đo "giống nhau" hay "cách xa nhau". Khóa học hệ thống hóa các độ đo: tiên đề của metric, họ Minkowski, cosine, tương quan, Mahalanobis; độ đo trên tập hợp, chuỗi, phân phối và đồ thị; độ đo trên tập mờ và tập mờ trực cảm; học độ đo từ dữ liệu. Mỗi độ đo đi kèm điều kiện dùng đúng và ảnh hưởng của chuẩn hóa dữ liệu.',
+    card='Tiên đề metric, Minkowski, cosine, Mahalanobis; Jaccard, edit distance, KL, Wasserstein; độ đo trên tập mờ; học độ đo.',
+    audience='Học viên cao học, nghiên cứu sinh, giảng viên và kỹ sư nghiên cứu cần chọn và chứng minh tính chất của độ đo',
+    facts=[('Cấu trúc', '3 học phần'), ('Hình thức', 'Lý thuyết, chứng minh, thực hành Python'),
+           ('Đánh giá', 'Bài tập lớn so sánh các độ đo trên một bài toán truy vấn hoặc phân cụm'), ('Học trước', 'Khóa 01')],
+    why=[('Nền tảng', 'Tiên đề metric, giả metric, độ tương tự và cách chuyển đổi giữa hai loại; tính chất cần chứng minh khi đề xuất độ đo mới.'),
+         ('Họ độ đo', 'Vector, tập hợp, chuỗi, phân phối xác suất, đồ thị, tập mờ và tập mờ trực cảm.'),
+         ('Chọn và học độ đo', 'Ảnh hưởng của chuẩn hóa, tỉ lệ, chiều cao; học độ đo Mahalanobis, NCA, học theo bộ ba.')],
+    modules=[
+      ('Học phần 1. Độ đo trên không gian vector', '', [
+        'Tiên đề metric, giả metric, siêu metric; độ tương tự và quan hệ với khoảng cách',
+        'Họ Minkowski (L1, L2, L∞), cosine, tương quan Pearson, Mahalanobis',
+        'Chuẩn hóa, tỉ lệ và hiện tượng tập trung khoảng cách khi số chiều lớn',
+      ]),
+      ('Học phần 2. Độ đo trên tập hợp, chuỗi, phân phối và đồ thị', '', [
+        'Jaccard, Dice, Tversky; khoảng cách Hamming, Levenshtein (edit distance)',
+        'Độ đo giữa phân phối: KL, Jensen–Shannon, Hellinger, Wasserstein',
+        'Khoảng cách trắc địa và khoảng cách trên đồ thị; liên hệ với xếp hạng đa tạp',
+      ]),
+      ('Học phần 3. Độ đo trên tập mờ và học độ đo', '', [
+        'Độ đo khoảng cách, tương tự và entropy trên tập mờ, tập mờ trực cảm, neutrosophic',
+        'Học độ đo từ dữ liệu: Mahalanobis, NCA, học theo bộ ba; kết hợp nhiều độ đo',
+        'Ứng dụng và đánh giá: truy vấn ảnh, hệ gợi ý, phân cụm; kiểm định sự khác biệt giữa các độ đo',
+      ]),
+    ],
+    outcome='Chọn được độ đo phù hợp với dữ liệu và bài toán, chứng minh được các tính chất cần có khi đề xuất độ đo mới, và đánh giá được ảnh hưởng của độ đo tới kết quả.',
+    note=GHI_CHU_MOI,
+))
+GROUP_OF['12'] = 'hoc-thuat'
 for _c in COURSES:
     _c['group'] = GROUP_OF[_c['num']]
 _thu_tu = {g: i for i, (g, _, _) in enumerate(GROUPS)}
-THU_TU_KHOA = ['01', '10', '11', '03', '07', '08', '09', '02', '05', '06', '04']
+THU_TU_KHOA = ['01', '10', '11', '12', '03', '07', '08', '09', '02', '05', '06', '04']
 # Nhóm học thuật chia hai phần: công cụ nền tảng và định hướng chủ đề
 SUBGROUPS = [('cong-cu', 'Công cụ nền tảng'), ('chu-de', 'Định hướng chủ đề nghiên cứu')]
-SUB_OF = {'01': 'cong-cu', '10': 'cong-cu', '11': 'cong-cu', '03': 'cong-cu', '07': 'chu-de', '08': 'chu-de', '09': 'chu-de'}
+SUB_OF = {'01': 'cong-cu', '10': 'cong-cu', '11': 'cong-cu', '12': 'cong-cu', '03': 'cong-cu', '07': 'chu-de', '08': 'chu-de', '09': 'chu-de'}
 COURSES.sort(key=lambda c: (_thu_tu[c['group']], THU_TU_KHOA.index(c['num'])))
 for _c in COURSES:
     if _c['num'] == '01':

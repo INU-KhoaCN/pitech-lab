@@ -319,7 +319,8 @@ BIA_KHOA = {'01': ('khoa-01-toan', 'Minh họa Ngôn ngữ Toán học cho nghi�
             '08': ('khoa-08-goi-y-nhom', 'Minh họa hệ gợi ý nhóm: đánh giá của ba thành viên được tổng hợp bằng tích phân Choquet và Borda thành danh sách gợi ý chung.'),
             '09': ('khoa-09-quyet-dinh', 'Minh họa hệ hỗ trợ quyết định: ma trận đa tiêu chí của ba phương án, bước suy luận có giải thích và phương án được chọn.'),
             '10': ('khoa-10-logic-mo', 'Minh họa logic mờ và các mở rộng: độ thuộc của tập mờ; độ thuộc, độ do dự, độ không thuộc của tập mờ trực cảm; ba thành phần T, I, F của neutrosophic; bốn thành phần của tập mờ bức tranh.'),
-            '11': ('khoa-11-dai-so-gia-tu', 'Minh họa đại số gia tử: thang hạng từ có thứ tự được định lượng trên đoạn [0, 1], một luật ngôn ngữ và đường nội suy qua các điểm luật.')}
+            '11': ('khoa-11-dai-so-gia-tu', 'Minh họa đại số gia tử: thang hạng từ có thứ tự được định lượng trên đoạn [0, 1], một luật ngôn ngữ và đường nội suy qua các điểm luật.'),
+            '12': ('khoa-12-do-do', 'Minh họa độ đo: quả cầu đơn vị của L1, L2, L∞; góc cosine giữa hai vector; các đường mức Mahalanobis; hai tập giao nhau cho Jaccard.')}
 
 
 def build_research():
