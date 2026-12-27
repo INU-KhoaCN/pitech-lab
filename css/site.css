@@ -763,3 +763,4 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .nm-bar-in p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
 .nm-loi-chuc p { font-size: 1.6rem; line-height: 1.45; }
 .nm-loi-chuc footer { font-size: 1.5rem; text-align: right; }
+.nm-bar-in p span { font-family: "Dancing Script", "Be Vietnam Pro", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.1; color: #eaf7f3; letter-spacing: 0; }
