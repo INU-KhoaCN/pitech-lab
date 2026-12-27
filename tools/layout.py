@@ -43,14 +43,14 @@ def _khoa_menu():
 NAV = [
     ('home', 'Trang chủ', 'index.html', None),
     ('research', 'Nghiên cứu', 'nghien-cuu.html', None),
-    ('products', 'Sản phẩm', None, [
-        ('san-pham.html', 'Tất cả sản phẩm', ''),
+    ('activity', 'Công bố học thuật', 'hoat-dong.html', None),
+    ('products', 'Sản phẩm và giải pháp', None, [
+        ('san-pham.html', 'Tất cả sản phẩm và giải pháp', ''),
         ('webdoc.html', 'WebDoc Genadata', 'Quản lý và khai thác tài liệu có AI Agent'),
         ('poseai.html', 'PoseAI', 'Phân tích tư thế vận động'),
         ('face-recognition.html', 'Điểm danh bằng khuôn mặt', 'Nhận diện và báo cáo'),
     ]),
-    ('courses', 'Khóa học', None, _khoa_menu()),
-    ('activity', 'Công bố', 'hoat-dong.html', None),
+    ('courses', 'Đào tạo chuyên sâu', None, _khoa_menu()),
     ('team', 'Đội ngũ', 'team.html', None),
     ('about', 'Về Lab', None, [
         ('about.html', 'Giới thiệu', ''),

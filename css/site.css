@@ -441,7 +441,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .foot-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: #9fcfc2; font-size: .85rem; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1120px) {
+@media (max-width: 1360px) {
   .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
   .menu-btn { display: inline-grid; }
   .nav { position: fixed; inset: 68px 0 0 0; background: var(--paper); display: none; overflow-y: auto; padding: 12px var(--gutter) 40px; margin: 0; align-items: stretch; }
@@ -621,7 +621,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .site-footer .foot-group { margin: 14px 0 6px; font-size: .78rem; font-weight: 700; color: #f6c46a; }
 .site-footer .foot-group:first-child { margin-top: 0; }
 
-@media (max-width: 1120px) {
+@media (max-width: 1360px) {
   .submenu--nhom { width: auto; transform: none; left: auto; }
   .nav-item.open > .submenu--nhom { display: block; }
   .submenu-col { padding: 4px 0; }
@@ -630,7 +630,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 @media (max-width: 640px) { .nhom-khoa-so { display: none; } }
 .submenu--nhom a { white-space: normal; }
 .nav-item.open > .submenu--nhom { grid-template-columns: 1.35fr 1fr 1fr; }
-@media (max-width: 1120px) { .submenu a { white-space: normal; } }
+@media (max-width: 1360px) { .submenu a { white-space: normal; } }
 
 /* Tiêu đề nhóm khóa học: cùng một định dạng cho cả ba nhóm */
 .submenu-group { font-size: .86rem; font-weight: 700; color: var(--ink); margin: 6px 12px 8px; gap: 10px; line-height: 1.3; }
@@ -662,3 +662,10 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 [data-theme="dark"] .phan-khoa-ten { color: #f6c46a; }
 .submenu--nhom .submenu-sub { margin: 10px 0 4px; padding: 10px 12px 0; }
 .submenu--nhom ul > .submenu-sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Thanh menu: mục dài hơn nên cho phần đầu trang rộng hơn nội dung */
+.site-header .wrap { max-width: 1400px; }
+@media (min-width: 1361px) {
+  .nav a, .nav button.nav-link { padding: 8px 9px; }
+  .site-header .wrap.bar { gap: 14px; }
+}
+.nav button.nav-link svg { flex-shrink: 0; width: 14px; height: 14px; }
