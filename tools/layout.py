@@ -9,7 +9,7 @@ LAB_ADDR = '14 Phố Pháo Đài Láng, Hà Nội, phòng 502'
 SITE_URL = 'https://inu-khoacn.github.io/pitech-lab/'
 VERSION = '9'
 
-from courses import COURSES as _KHOA, GROUPS as NHOM_KHOA
+from courses import COURSES as _KHOA, GROUPS as NHOM_KHOA, SUBGROUPS as PHAN_KHOA
 COURSES = [(c['slug'], c['short']) for c in _KHOA]
 # Biểu tượng gây chú ý cho nhóm học thuật
 ICON_HOC_THUAT = ('<span class="ic-hoc-thuat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 8-4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
@@ -30,7 +30,13 @@ def _khoa_menu():
     m = [('khoa-hoc.html', 'Tất cả khóa học', '')]
     for g, ten, _ in NHOM_KHOA:
         m.append((None, ten, g))
-        m += [(c['slug'], c['short'], '') for c in _KHOA if c['group'] == g]
+        ds = [c for c in _KHOA if c['group'] == g]
+        if any(c.get('sub') for c in ds):
+            for sg, sten in PHAN_KHOA:
+                m.append(('#sub', sten, sg))
+                m += [(c['slug'], c['short'], '') for c in ds if c.get('sub') == sg]
+        else:
+            m += [(c['slug'], c['short'], '') for c in ds]
     return m
 
 
@@ -90,7 +96,8 @@ def nav_html(current):
             aria = ' aria-current="page"' if key == current else ''
             items.append(f'<li class="nav-item{cur}"><a href="{href}"{aria}>{label}</a></li>')
             continue
-        lk = lambda h, t, s: f'<li><a href="{h}">{e(t)}{f"<small>{e(s)}</small>" if s else ""}</a></li>'
+        lk = lambda h, t, s: (f'<li class="submenu-sub submenu-sub--{s}">{e(t)}</li>' if h == '#sub' else
+                              f'<li><a href="{h}">{e(t)}{f"<small>{e(s)}</small>" if s else ""}</a></li>')
         if any(h is None for h, _, _ in sub):
             # menu chia nhóm: mỗi nhóm một cột
             dau, nhom = [], []
@@ -98,7 +105,7 @@ def nav_html(current):
                 if h is None:
                     nhom.append([t, s, []])
                 elif nhom:
-                    nhom[-1][2].append((h, t, ''))
+                    nhom[-1][2].append((h, t, s if h == '#sub' else ''))
                 else:
                     dau.append((h, t, s))
             cot = ''.join(f'<li class="submenu-col submenu-col--{g}"><p class="submenu-group">' + ICON_NHOM.get(g, '') +

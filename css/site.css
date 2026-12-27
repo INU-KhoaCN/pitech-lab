@@ -651,3 +651,14 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .nhom-khoa-dau .ic-nhom svg { width: 25px; height: 25px; }
 .nhom-khoa--ky-su .course-card { border-top: 3px solid var(--cobalt); }
 .nhom-khoa--di-lam .course-card { border-top: 3px solid #3f5f78; }
+
+/* Phân nhóm trong nhóm học thuật */
+.submenu-sub { margin: 10px 12px 2px; padding-top: 8px; border-top: 1px dashed rgba(242,169,59,.45); font-size: .74rem; font-weight: 700; color: #a86a10; opacity: .9; }
+.submenu-col ul > .submenu-sub:first-child { border-top: 0; padding-top: 0; margin-top: 2px; }
+[data-theme="dark"] .submenu-sub { color: #f6c46a; }
+.phan-khoa + .phan-khoa { margin-top: 28px; }
+.phan-khoa-ten { display: flex; align-items: center; gap: 10px; font-size: var(--step-1); margin: 0 0 14px; color: #a86a10; }
+.phan-khoa-ten::after { content: ""; flex: 1; height: 1px; background: rgba(242,169,59,.45); }
+[data-theme="dark"] .phan-khoa-ten { color: #f6c46a; }
+.submenu--nhom .submenu-sub { margin: 10px 0 4px; padding: 10px 12px 0; }
+.submenu--nhom ul > .submenu-sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }

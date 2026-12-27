@@ -237,7 +237,7 @@ TRACK = [
 
 # ---------------------------------------------------------------- Nhóm khóa học
 GROUPS = [
-    ('hoc-thuat', 'Khóa học cho học thuật', 'Cho học viên cao học, nghiên cứu sinh, giảng viên và kỹ sư nghiên cứu: nền tảng toán, mô hình và các chủ đề nghiên cứu chính của Lab.'),
+    ('hoc-thuat', 'Khóa học cho học thuật', 'Cho học viên cao học, nghiên cứu sinh, giảng viên và kỹ sư nghiên cứu: các công cụ nền tảng (toán, logic mờ, đại số gia tử, học máy) và các định hướng chủ đề nghiên cứu chính của Lab.'),
     ('ky-su', 'Kỹ sư AI, Khoa học dữ liệu và Lập trình', 'Cho sinh viên và kỹ sư muốn làm sản phẩm: phân tích dữ liệu, lập trình tác nhân AI và vận hành hệ thống thật.'),
     ('di-lam', 'AI cho người đi làm', 'Cho người đi làm không chuyên CNTT, không cần biết lập trình.'),
 ]
@@ -414,6 +414,9 @@ for _c in COURSES:
     _c['group'] = GROUP_OF[_c['num']]
 _thu_tu = {g: i for i, (g, _, _) in enumerate(GROUPS)}
 THU_TU_KHOA = ['01', '10', '11', '03', '07', '08', '09', '02', '05', '06', '04']
+# Nhóm học thuật chia hai phần: công cụ nền tảng và định hướng chủ đề
+SUBGROUPS = [('cong-cu', 'Công cụ nền tảng'), ('chu-de', 'Định hướng chủ đề nghiên cứu')]
+SUB_OF = {'01': 'cong-cu', '10': 'cong-cu', '11': 'cong-cu', '03': 'cong-cu', '07': 'chu-de', '08': 'chu-de', '09': 'chu-de'}
 COURSES.sort(key=lambda c: (_thu_tu[c['group']], THU_TU_KHOA.index(c['num'])))
 for _c in COURSES:
     if _c['num'] == '01':
@@ -422,6 +425,7 @@ for _c in COURSES:
     if _c['num'] == '03':
         _c['short'] = 'Học máy, Học sâu và LLMs'
         _c['title'] = 'Học máy, Học sâu và các mô hình ngôn ngữ lớn (LLMs): kiến thức và kỹ năng nền tảng'
+    _c['sub'] = SUB_OF.get(_c['num'], '')
     if _c['num'] == '08':
         _c['short'] = 'Hệ gợi ý và gợi ý nhóm'
         _c['title'] = 'Hệ gợi ý và gợi ý nhóm: lọc cộng tác, độ đo tương đồng và tổng hợp ý kiến bằng tích phân mờ'

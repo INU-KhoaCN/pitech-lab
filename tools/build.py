@@ -9,7 +9,7 @@ from html import escape as e
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import (page, redirect, page_hero, section, head, chips, rows, steps, cards, cta, facts,
                     LAB_MAIL, LAB_PHONE, LAB_PHONE_TEL, LAB_ADDR, ICON)
-from courses import COURSES, TRACK, GROUPS
+from courses import COURSES, TRACK, GROUPS, SUBGROUPS
 from layout import ICON_NHOM
 from team_data import PEOPLE
 
@@ -202,8 +202,13 @@ def nhom_khoa_html(the='h2'):
     for g, ten, mo_ta in GROUPS:
         ds = [c for c in COURSES if c['group'] == g]
         ic = ICON_NHOM.get(g, '')
+        if any(c.get('sub') for c in ds):
+            than = ''.join(f'<div class="phan-khoa"><h4 class="phan-khoa-ten">{e(sten)}</h4>' + course_cards(ds=[c for c in ds if c.get('sub') == sg]) + '</div>'
+                           for sg, sten in SUBGROUPS)
+        else:
+            than = course_cards(ds=ds)
         out_ += (f'<div class="nhom-khoa nhom-khoa--{g}" id="nhom-{g}"><div class="nhom-khoa-dau">{ic}<div><{the}>{e(ten)}</{the}><p class="muted">{e(mo_ta)}</p></div>'
-                 f'<span class="nhom-khoa-so">{len(ds)} khóa</span></div>' + course_cards(ds=ds) + '</div>')
+                 f'<span class="nhom-khoa-so">{len(ds)} khóa</span></div>' + than + '</div>')
     return out_
 
 
