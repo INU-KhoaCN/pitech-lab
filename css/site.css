@@ -734,3 +734,16 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
   .bang-khoa td:nth-child(n+3) { grid-column: 2; font-size: .88rem; }
   .bang-khoa td:nth-child(5)::before { content: "Học trước: "; }
 }
+/* Cách C: tách mục menu bằng khoảng trống rộng và chữ đậm hơn (chỉ trên máy tính) */
+@media (min-width: 1024px) {
+  .nav > ul { gap: 22px; }
+  .nav a:not(.btn), .nav button.nav-link { font-weight: 600; padding-left: 4px; padding-right: 4px; }
+  .nav .is-current > a, .nav .is-current > button { box-shadow: inset 0 -3px 0 var(--cobalt); }
+}
+@media (min-width: 1024px) and (max-width: 1499px) { .nav > ul { margin-left: -4px; } }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav > ul { gap: 10px; }
+  .nav a:not(.btn), .nav button.nav-link { padding-left: 3px; padding-right: 3px; }
+}
+@media (min-width: 1500px) { .nav > ul { gap: 12px; } }
+@media (min-width: 1700px) { .nav > ul { gap: 22px; } .site-header .wrap { max-width: 1620px; } }
