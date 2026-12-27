@@ -70,12 +70,12 @@
     const oTrang = tao('luot-xem--trang');
     const crumbs = $('.page-hero .crumbs');
     if (crumbs) crumbs.append(oTrang);
-    else if ($('.hero-facts')) { const li = document.createElement('li'); li.className = 'lx-li'; li.append(oTrang); $('.hero-facts').append(li); }
+    else if ($('main .hero')) { const g = document.createElement('div'); g.className = 'wrap lx-goc'; g.append(oTrang); $('main .hero').prepend(g); }
     else $('main')?.prepend(oTrang);
-    dem('trang_' + trang).then((n) => gan(oTrang, n, 'lượt xem trang')).catch(() => { huy(oTrang); oTrang.closest('.lx-li')?.remove(); });
+    dem('trang_' + trang).then((n) => gan(oTrang, n, 'lượt xem trang')).catch(() => { oTrang.closest('.lx-goc')?.remove(); huy(oTrang); });
 
     // Lượt xem từng mục: đếm khi mục hiện ra trên màn hình lần đầu
-    const tieuDe = $$('main .section-head h2, main .direction h2, main .nm-head h2, main .leader h2');
+    const tieuDe = $$('main .section-head h2, main .direction h2, main .nm-head h2');
     if (!tieuDe.length || !('IntersectionObserver' in window)) return;
     const daDung = new Set();
     const io = new IntersectionObserver((ds) => ds.forEach((d) => {
@@ -87,7 +87,8 @@
       while (daDung.has(khoa)) khoa += '_2';
       daDung.add(khoa);
       const o = tao('luot-xem--muc');
-      h.after(o);
+      // Đặt cuối khối tiêu đề (sau đoạn mô tả), không chen giữa tiêu đề và mô tả
+      h.parentElement.append(o);
       dem('muc_' + trang + '__' + khoa).then((n) => gan(o, n, 'lượt xem')).catch(() => huy(o));
     }), { threshold: 0.6 });
     tieuDe.forEach((h) => io.observe(h));

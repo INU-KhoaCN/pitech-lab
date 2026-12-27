@@ -441,7 +441,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .foot-bottom { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; color: #9fcfc2; font-size: .85rem; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1360px) {
+@media (max-width: 1023px) {
   .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
   .menu-btn { display: inline-grid; }
   .nav { position: fixed; inset: 68px 0 0 0; background: var(--paper); display: none; overflow-y: auto; padding: 12px var(--gutter) 40px; margin: 0; align-items: stretch; }
@@ -559,8 +559,10 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .luot-xem svg { color: var(--cobalt); flex: none; }
 .luot-xem b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 .luot-xem span { color: var(--muted); }
-.luot-xem--muc { margin: 10px 0 2px; width: max-content; max-width: 100%; justify-self: start; align-self: flex-start; }
-.section-head .luot-xem--muc + p { margin-top: 12px; }
+.luot-xem--muc { margin: 14px 0 0; width: max-content; max-width: 100%; justify-self: start; align-self: flex-start; }
+.nm-head .luot-xem--muc { grid-column: 1 / -1; margin-top: 0; }
+.lx-goc { position: absolute; top: 18px; left: 0; right: 0; display: flex; justify-content: flex-end; pointer-events: none; z-index: 2; }
+.lx-goc .luot-xem { pointer-events: auto; }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
 .crumbs .luot-xem span { margin: 0; }
 .crumbs .luot-xem--trang { margin-left: auto; }
@@ -621,7 +623,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .site-footer .foot-group { margin: 14px 0 6px; font-size: .78rem; font-weight: 700; color: #f6c46a; }
 .site-footer .foot-group:first-child { margin-top: 0; }
 
-@media (max-width: 1360px) {
+@media (max-width: 1023px) {
   .submenu--nhom { width: auto; transform: none; left: auto; }
   .nav-item.open > .submenu--nhom { display: block; }
   .submenu-col { padding: 4px 0; }
@@ -630,7 +632,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 @media (max-width: 640px) { .nhom-khoa-so { display: none; } }
 .submenu--nhom a { white-space: normal; }
 .nav-item.open > .submenu--nhom { grid-template-columns: 1.35fr 1fr 1fr; }
-@media (max-width: 1360px) { .submenu a { white-space: normal; } }
+@media (max-width: 1023px) { .submenu a { white-space: normal; } }
 
 /* Tiêu đề nhóm khóa học: cùng một định dạng cho cả ba nhóm */
 .submenu-group { font-size: .86rem; font-weight: 700; color: var(--ink); margin: 6px 12px 8px; gap: 10px; line-height: 1.3; }
@@ -662,24 +664,39 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 [data-theme="dark"] .phan-khoa-ten { color: #f6c46a; }
 .submenu--nhom .submenu-sub { margin: 10px 0 4px; padding: 10px 12px 0; }
 .submenu--nhom ul > .submenu-sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-/* Thanh menu: mục dài hơn nên cho phần đầu trang rộng hơn nội dung */
-.site-header .wrap { max-width: 1400px; }
-@media (min-width: 1361px) {
-  .nav a, .nav button.nav-link { padding: 8px 9px; }
-  .site-header .wrap.bar { gap: 14px; }
-}
-.nav button.nav-link svg { flex-shrink: 0; width: 14px; height: 14px; }
-
 /* ---------- Cỡ chữ trên máy tính ----------
    Toàn bộ cỡ chữ dùng rem, nên tăng cỡ gốc là mọi chữ lớn theo tỉ lệ.
-   Thanh menu giữ cỡ px để vẫn nằm gọn một hàng. */
+   Thanh menu dùng cỡ px riêng (xem phần Đầu trang bên dưới). */
 @media (min-width: 1024px) { html { font-size: 112.5%; } }           /* 18px */
 @media (min-width: 1600px) { html { font-size: 118.75%; } :root { --wrap: 1320px; } }  /* 19px */
-@media (min-width: 1361px) {
-  .nav a, .nav button.nav-link { font-size: 15.2px; }
-  .brand { font-size: 19px; }
-  .brand small { font-size: 12px; }
-  .site-header .btn-sm { font-size: 15px; }
+
+/* ---------- Đầu trang và menu trên máy tính ----------
+   Từ 1500px: một hàng. 1024–1499px: hai hàng (logo và Liên hệ ở trên, menu ở dưới).
+   Dưới 1024px: nút menu. Chữ menu 17px (16px khi màn hình 1024–1199px). */
+.site-header .wrap { max-width: 1480px; }
+.nav button.nav-link svg { flex-shrink: 0; width: 14px; height: 14px; }
+@media (min-width: 1024px) {
+  .brand { font-size: 20px; }
+  .brand small { font-size: 12.5px; margin-top: -2px; }
+  .brand svg { width: 34px; height: 34px; }
+  .nav a, .nav button.nav-link { font-size: 17px; padding: 8px 10px; }
+  .nav a.btn-primary { font-size: 16px; padding: 10px 22px; }
+  .site-header .wrap.bar { gap: 14px; }
 }
-@media (min-width: 1600px) { .nav a, .nav button.nav-link { font-size: 16px; padding: 8px 9px; } }
-@media (min-width: 1600px) { .site-header .wrap { max-width: 1480px; } }
+@media (min-width: 1024px) and (max-width: 1499px) {
+  html { scroll-padding-top: 132px; }
+  .nm-sec { scroll-margin-top: 132px; }
+  .bar { height: auto; flex-wrap: wrap; row-gap: 0; position: relative; }
+  .brand { height: 64px; }
+  .header-actions { margin-left: auto; }
+  .nav { order: 3; flex: 0 0 100%; margin: 0; border-top: 1px solid var(--line); }
+  .nav > ul { width: 100%; height: 52px; margin-left: -10px; }
+  .nav > ul > li:last-child { position: absolute; top: 12px; right: calc(var(--gutter) + 54px); }
+  .nav a.btn-primary { margin-left: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav a, .nav button.nav-link { font-size: 16px; padding: 8px 7px; }
+  .nav > ul { margin-left: -7px; }
+}
+.nm-sec .luot-xem span, .nm-head .luot-xem span { color: #a9d3c8; }
+@media (max-width: 640px) { .lx-goc { top: 12px; } .hero-grid { padding-top: 60px; } }
