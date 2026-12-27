@@ -175,6 +175,24 @@
       apDung(list);
     });
   });
+  // Áp bộ lọc từ địa chỉ, ví dụ hoat-dong?type=cong-bo&year=2026 hoặc ?award=best-paper
+  const thamSo = new URLSearchParams(location.search);
+  let coLoc = false;
+  $$('.filter').forEach((bar) => {
+    const v = thamSo.get(bar.dataset.key || 'type');
+    const b = v && $(`button[data-val="${CSS.escape(v)}"]`, bar);
+    if (b) { b.click(); coLoc = true; }
+  });
+  const dichDen = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    if (el.hidden) $$('.filter').forEach((bar) => $('button[data-val="all"]', bar)?.click());
+    if (el.matches('.timeline > li')) { $$('.timeline > li.dang-chon').forEach((x) => x.classList.remove('dang-chon')); el.classList.add('dang-chon'); }
+    requestAnimationFrame(() => el.scrollIntoView({ block: el.matches('li') ? 'center' : 'start' }));
+  };
+  if (coLoc || location.hash) dichDen();
+  addEventListener('hashchange', dichDen);
 
   /* ---------- Không gian nhúng: truy vấn và các láng giềng gần nhất ---------- */
   const canvas = $('#embed-canvas');

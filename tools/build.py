@@ -3,6 +3,7 @@ Chạy:  python3 tools/build.py   (từ thư mục gốc của repo)
 Sửa nội dung trong tools/*.py rồi chạy lại; không sửa tay các tệp .html được sinh ra."""
 import os
 import re
+import unicodedata
 import sys
 from html import escape as e
 
@@ -162,6 +163,12 @@ def chi_muc(it):
     return 'scie-scopus' if it[1] == 'cong-bo' and re.search(r'SCIE|Scopus', it[4]) else ''
 
 
+def ma_cb(title):
+    """Mã neo ổn định cho một mục công bố (dùng cho liên kết #cb-...)."""
+    t = unicodedata.normalize('NFD', title).encode('ascii', 'ignore').decode().lower()
+    return 'cb-' + '-'.join(re.findall(r'[a-z0-9]+', t)[:6])
+
+
 def activity_list(items, list_id=None, show_type=True):
     lis = []
     for it in items:
@@ -182,7 +189,9 @@ def activity_list(items, list_id=None, show_type=True):
                      f'<figcaption>{e(vid[2])}</figcaption></figure>')
         else:
             vhtml = ''
-        lis.append(f'<li data-type="{typ}" data-field="{fld}" data-status="{tt}" data-year="{nhom_nam(year)}" data-index="{chi_muc(it)}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p>{vhtml}</div></li>')
+        neo = f' id="{ma_cb(title)}"' if list_id and typ == 'cong-bo' else ''
+        giai = 'best-paper' if 'Best Paper' in body else ''
+        lis.append(f'<li{neo} data-type="{typ}" data-field="{fld}" data-status="{tt}" data-year="{nhom_nam(year)}" data-index="{chi_muc(it)}" data-award="{giai}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p>{vhtml}</div></li>')
     i = f' id="{list_id}"' if list_id else ''
     return f'<ol class="timeline"{i}>' + ''.join(lis) + '</ol>'
 
@@ -230,14 +239,15 @@ def nam_moi_bar():
 def nam_moi_section():
     pubs = [a for a in ACTIVITIES if a[1] == 'cong-bo' and a[0].startswith('2026')]
     best = sum(1 for a in pubs if 'Best Paper' in a[4])
-    so = [(str(len(pubs)), 'công bố trong năm 2026', 'hoat-dong.html'),
-          (str(best), 'bài đạt Best Paper Award (SCI-2026, ICMEET-2026)', 'hoat-dong.html'),
+    so = [(str(len(pubs)), 'công bố trong năm 2026', 'hoat-dong.html?type=cong-bo&year=2026#act-list'),
+          (str(best), 'bài đạt Best Paper Award (SCI-2026, ICMEET-2026)', 'hoat-dong.html?award=best-paper#act-list'),
           ('18', 'năng lực AI Agent trên WebDoc Genadata, thêm lớp Big Data', 'webdoc.html#nang-luc'),
           (str(len(COURSES)), 'khóa học, từ Toán học thuật, logic mờ, đại số gia tử đến Agentic AI', 'khoa-hoc.html')]
     o = ''.join(f'<li><a href="{h}"><strong>{n}</strong><span>{e(t)}</span></a></li>' for n, t, h in so)
-    noi_bat = [('Ảnh da liễu open-set trên đặc trưng DINOv2 đông cứng', 'Hội nghị CSA 2026', 'hoat-dong.html'),
-               ('Tìm đúng K ảnh gần nhất bằng một chỉ mục (AMQB)', 'Preprint, tháng 12/2026', 'nghien-cuu.html'),
-               ('Học trọng số hợp nhất đặc trưng CNN và Transformer', 'Preprint, tháng 10/2026', 'hoat-dong.html')]
+    neo = lambda dau: 'hoat-dong.html#' + ma_cb(next(a[3] for a in ACTIVITIES if a[3].startswith(dau)))
+    noi_bat = [('Ảnh da liễu open-set trên đặc trưng DINOv2 đông cứng', 'Hội nghị CSA 2026', neo('Towards Open-Set Dermatology')),
+               ('Tìm đúng K ảnh gần nhất bằng một chỉ mục (AMQB)', 'Preprint, tháng 12/2026', neo('Certified Top-K Search')),
+               ('Học trọng số hợp nhất đặc trưng CNN và Transformer', 'Preprint, tháng 10/2026', neo('Learning Linear Fusion Weights'))]
     nb = ''.join(f'<li><a href="{h}">{e(t)}</a><span>{e(m)}</span></li>' for t, m, h in noi_bat)
     return (f'<section class="section nm-sec" id="nam-2026" data-tu="{NAM_MOI_TU}" data-den="{NAM_MOI_DEN}" hidden><div class="wrap">'
             '<div class="nm-head"><h2>Pitech Lab năm 2026</h2><p class="lead-sm">Một năm nghiên cứu, làm sản phẩm và đào tạo. Cảm ơn đối tác, đồng nghiệp, học viên và sinh viên đã cùng Lab đi qua năm 2026.</p></div>'
@@ -783,15 +793,21 @@ def build_face():
 
 # ---------------------------------------------------------------- Khóa học
 def build_courses():
-    rows_ = ''.join(f'<li><div><span class="kicker">Khóa {c["num"]}</span><h3><a href="{c["slug"]}">{e(c["short"])}</a></h3></div>'
-                    f'<div><p>{e(c["card"])}</p><p class="meta muted small" style="margin-top:6px">Dành cho: {e(c["audience"])}</p></div></li>' for c in COURSES)
+    ten_nhom = {g: t for g, t, _ in GROUPS}
+    def _thoi(c):
+        f = dict(c['facts'])
+        return f.get('Cấu trúc') or f.get('Thời lượng') or ''
+    rows_ = ''.join(f'<tr><td class="bk-so">{c["num"]}</td><td><a href="{c["slug"]}">{e(c["short"])}</a></td>'
+                    f'<td>{e(ten_nhom[c["group"]])}</td><td>{e(_thoi(c))}</td><td>{e(dict(c["facts"]).get("Học trước", "Không"))}</td></tr>' for c in COURSES)
     body = page_hero('Khóa học tại Pitech Lab',
                      f'{len(COURSES)} khóa học được xây từ đề cương đại học, từ các hướng nghiên cứu và các dự án của Lab, chia ba nhóm: học thuật; kỹ sư AI, khoa học dữ liệu và lập trình; AI cho người đi làm.',
                      [('index.html', 'Trang chủ'), (None, 'Khóa học')],
                      '<div class="actions"><a class="btn btn-primary" href="contact.html?khoa=Tư vấn lộ trình">Tư vấn lộ trình</a></div>')
     body += section(head('Lộ trình gợi ý cho người muốn làm AI', 'Học theo thứ tự dưới đây. Người đã có nền tảng có thể bắt đầu từ khóa phù hợp sau buổi trao đổi với Lab.') + minh_hoa('khoa-hoc-lo-trinh', 'Lộ trình: Nền tảng với Khóa 01 Ngôn ngữ Toán học và Khóa 02 Phân tích dữ liệu, rồi Mô hình với Khóa 03, Tác nhân với Khóa 06, Dự án với Khóa 05. Khóa 04 AI thực chiến cho người đi làm học độc lập, không cần các khóa khác, không cần biết lập trình.', cls='minh-hoa--dau'))
     body += section(head('Các nhóm khóa học') + nhom_khoa_html(), mist=True)
-    body += section(head('Tóm tắt nội dung') + f'<ul class="rows">{rows_}</ul>')
+    body += section(head('Bảng tóm tắt các khóa học', 'Tra nhanh nhóm, cấu trúc và khóa cần học trước; bấm tên khóa để xem đề cương.')
+                    + '<div class="bang-khoa-wrap"><table class="bang-khoa"><thead><tr><th>Khóa</th><th>Tên khóa học</th><th>Nhóm</th><th>Cấu trúc, thời lượng</th><th>Học trước</th></tr></thead>'
+                    f'<tbody>{rows_}</tbody></table></div>')
     body += cta('Muốn đăng ký hoặc mở lớp cho đơn vị?', 'Lab tổ chức lớp mở và lớp riêng theo yêu cầu của trường, doanh nghiệp.', href='contact.html?khoa=Mở lớp cho đơn vị', label='Gửi yêu cầu')
     out('khoa-hoc.html', page('khoa-hoc.html', 'Khóa học', f'{len(COURSES)} khóa học của Pitech Lab: khóa học cho học thuật (Toán học, Logic mờ, Đại số gia tử, Học máy, Truy vấn vector, Hệ gợi ý, Hỗ trợ quyết định), cho kỹ sư AI và người đi làm.', 'courses', body))
 
@@ -945,8 +961,12 @@ def build_activity():
     cmuc = ('<div class="filter" data-for="act-list" data-key="index" role="group" aria-label="Lọc theo chỉ mục"><span class="filter-label">Chỉ mục</span>'
             '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
             f'<button type="button" data-val="scie-scopus" aria-pressed="false">SCIE, Scopus <span class="count">{so_cm}</span></button></div>')
+    so_bp = sum(1 for a in pubs if 'Best Paper' in a[4])
+    giai = ('<div class="filter" data-for="act-list" data-key="award" role="group" aria-label="Lọc theo giải thưởng"><span class="filter-label">Giải thưởng</span>'
+            '<button type="button" data-val="all" aria-pressed="true">Tất cả</button>'
+            f'<button type="button" data-val="best-paper" aria-pressed="false">Best Paper Award <span class="count">{so_bp}</span></button></div>')
     chu_thich = '<p class="field-note">' + ' · '.join(f'<strong>{n}</strong>: {e(FIELD_NAME[k])}' for k, n in FIELDS[:4]) + '</p>'
-    body += section(loai + linh_vuc + tthai + nam + cmuc + chu_thich + activity_list(ACTIVITIES, 'act-list'))
+    body += section(loai + linh_vuc + tthai + nam + cmuc + giai + chu_thich + activity_list(ACTIVITIES, 'act-list'))
     body += cta('Muốn cùng thực hiện một đề tài?', 'Lab sẵn sàng hợp tác với trường, viện và doanh nghiệp.')
     out('hoat-dong.html', page('hoat-dong.html', 'Công bố và đề tài', 'Công bố khoa học, đề tài nghiên cứu và kết quả đào tạo của các thành viên Pitech Lab.', 'activity', body))
 

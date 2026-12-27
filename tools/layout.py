@@ -136,7 +136,7 @@ def footer():
 <div class="foot-grid">
   <div>
     <a class="brand" href="index.html">{LOGO}<span>Pitech Lab<small>thuộc Innotech Solutions</small></span></a>
-    <p style="margin-top:16px;max-width:36ch">Nghiên cứu trí tuệ nhân tạo, phát triển sản phẩm và đào tạo kỹ sư AI trên bài toán thật.</p>
+    <p style="margin-top:16px;max-width:36ch">Nghiên cứu trí tuệ nhân tạo, phát triển sản phẩm, đào tạo người làm nghiên cứu và kỹ sư AI trên bài toán thật.</p>
     <ul>
       <li><a href="tel:{LAB_PHONE_TEL}">{LAB_PHONE}</a></li>
       <li><a href="mailto:{LAB_MAIL}">{LAB_MAIL}</a></li>
@@ -145,16 +145,16 @@ def footer():
   </div>
   <div><h2>Lab</h2><ul>
     <li><a href="about.html">Giới thiệu</a></li><li><a href="nghien-cuu.html">Nghiên cứu</a></li>
-    <li><a href="team.html">Đội ngũ</a></li><li><a href="hoat-dong.html">Công bố và đề tài</a></li>
+    <li><a href="team.html">Đội ngũ</a></li><li><a href="hoat-dong.html">Công bố học thuật</a></li>
     <li><a href="thuc-tap.html">Thực tập</a></li><li><a href="doi-tac.html">Đối tác</a></li></ul></div>
-  <div><h2>Sản phẩm</h2><ul>
+  <div><h2>Sản phẩm và giải pháp</h2><ul>
     <li><a href="webdoc.html">WebDoc Genadata</a></li><li><a href="poseai.html">PoseAI</a></li>
     <li><a href="face-recognition.html">Điểm danh bằng khuôn mặt</a></li></ul>
-    <h2 style="margin-top:20px">Đối tác</h2><ul>
+    <h2 class="foot-h2-sau">Đối tác</h2><ul>
     <li><a href="https://genadata.com" target="_blank" rel="noopener">Genadata</a></li>
     <li><a href="https://nghelaptrinh.com/" target="_blank" rel="noopener">Nghề lập trình</a></li>
     <li><a href="doi-tac.html">EverLearn</a></li></ul></div>
-  <div><h2>Khóa học</h2><ul>{course_links}</ul></div>
+  <div><h2>Đào tạo chuyên sâu</h2><ul>{course_links}</ul></div>
 </div>
 <div class="foot-bottom"><span>© <span class="nam-ht">2026</span> Pitech Lab, Innotech Solutions</span><span>Nghiên cứu · Sản phẩm · Đào tạo</span></div>
 </div></footer>'''
