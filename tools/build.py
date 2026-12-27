@@ -228,7 +228,7 @@ def nam_moi_section():
     so = [(str(len(pubs)), 'công bố trong năm 2026', 'hoat-dong.html'),
           (str(best), 'bài đạt Best Paper Award (SCI-2026, ICMEET-2026)', 'hoat-dong.html'),
           ('18', 'năng lực AI Agent trên WebDoc Genadata, thêm lớp Big Data', 'webdoc.html#nang-luc'),
-          (str(len(COURSES)), 'khóa học, từ Toán cho AI, Tính toán mềm đến Agentic AI', 'khoa-hoc.html')]
+          (str(len(COURSES)), 'khóa học, từ Toán học thuật, logic mờ, đại số gia tử đến Agentic AI', 'khoa-hoc.html')]
     o = ''.join(f'<li><a href="{h}"><strong>{n}</strong><span>{e(t)}</span></a></li>' for n, t, h in so)
     noi_bat = [('Ảnh da liễu open-set trên đặc trưng DINOv2 đông cứng', 'Hội nghị CSA 2026', 'hoat-dong.html'),
                ('Tìm đúng K ảnh gần nhất bằng một chỉ mục (AMQB)', 'Preprint, tháng 12/2026', 'nghien-cuu.html'),
@@ -295,7 +295,7 @@ def build_index():
     body = hero + research + products + courses + team + recent + cta(
         'Có bài toán cần nghiên cứu hoặc cần đội làm sản phẩm AI?',
         'Gửi mô tả ngắn, Lab sẽ phản hồi để trao đổi phạm vi và cách thử nghiệm đầu tiên.')
-    out('index.html', page('index.html', 'Pitech Lab', 'Pitech Lab (Innotech Solutions): nghiên cứu trí tuệ nhân tạo, sản phẩm WebDoc Genadata và PoseAI, khóa học Toán cho AI, phân tích dữ liệu, học máy, LLM và Agentic AI.',
+    out('index.html', page('index.html', 'Pitech Lab', 'Pitech Lab (Innotech Solutions): nghiên cứu trí tuệ nhân tạo, sản phẩm WebDoc Genadata và PoseAI, khóa học Toán học thuật, logic mờ, đại số gia tử, học máy, LLMs, hệ gợi ý và Agentic AI.',
                            'home', body, full_title='Pitech Lab | Nghiên cứu AI, sản phẩm và đào tạo kỹ sư AI'))
 
 
@@ -304,7 +304,7 @@ def minh_hoa(ten, alt, w=1800, h=900, cls=''):
     return f'<figure class="minh-hoa {cls}"><img src="assets/img/mh-{ten}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"></figure>'
 
 
-BIA_KHOA = {'01': ('khoa-01-toan', 'Minh họa Toán cho AI: phân phối xác suất, đường đi theo gradient trên đường đồng mức, hai vector và một đồ thị.'),
+BIA_KHOA = {'01': ('khoa-01-toan', 'Minh họa Ngôn ngữ Toán học cho nghiên cứu học thuật: phân phối xác suất, đường đi theo gradient trên đường đồng mức, hai vector và một đồ thị.'),
             '02': ('khoa-02-du-lieu', 'Minh họa Phân tích dữ liệu: bảng dữ liệu thô, biểu đồ sau chuẩn hóa và ba cụm điểm.'),
             '03': ('khoa-03-hoc-may', 'Minh họa Học máy: đường hồi quy, mạng nơ-ron và Transformer dự đoán từ tiếp theo.'),
             '04': ('khoa-04-thuc-chien', 'Minh họa AI thực chiến: một yêu cầu tạo ra văn bản, trang trình bày, hình ảnh, âm thanh; không cần biết lập trình.'),
@@ -313,7 +313,8 @@ BIA_KHOA = {'01': ('khoa-01-toan', 'Minh họa Toán cho AI: phân phối xác s
             '07': ('khoa-07-truy-van-vector', 'Minh họa truy vấn trên không gian vector: ảnh truy vấn được chiếu vào không gian đặc trưng, các điểm gần nhất được xếp thành danh sách Top-K.'),
             '08': ('khoa-08-goi-y-nhom', 'Minh họa hệ gợi ý nhóm: đánh giá của ba thành viên được tổng hợp bằng tích phân Choquet và Borda thành danh sách gợi ý chung.'),
             '09': ('khoa-09-quyet-dinh', 'Minh họa hệ hỗ trợ quyết định: ma trận đa tiêu chí của ba phương án, bước suy luận có giải thích và phương án được chọn.'),
-            '10': ('khoa-10-tinh-toan-mem', 'Minh họa tính toán mềm: hàm thuộc Thấp, Trung bình, Cao của logic mờ và thang ngôn ngữ có thứ tự của đại số gia tử.'),}
+            '10': ('khoa-10-logic-mo', 'Minh họa logic mờ và các mở rộng: độ thuộc của tập mờ; độ thuộc, độ do dự, độ không thuộc của tập mờ trực cảm; ba thành phần T, I, F của neutrosophic; bốn thành phần của tập mờ bức tranh.'),
+            '11': ('khoa-11-dai-so-gia-tu', 'Minh họa đại số gia tử: thang hạng từ có thứ tự được định lượng trên đoạn [0, 1], một luật ngôn ngữ và đường nội suy qua các điểm luật.')}
 
 
 def build_research():
@@ -778,11 +779,11 @@ def build_courses():
                      f'{len(COURSES)} khóa học được xây từ đề cương đại học, từ các hướng nghiên cứu và các dự án của Lab, chia ba nhóm: học thuật; kỹ sư AI, khoa học dữ liệu và lập trình; AI cho người đi làm.',
                      [('index.html', 'Trang chủ'), (None, 'Khóa học')],
                      '<div class="actions"><a class="btn btn-primary" href="contact.html?khoa=Tư vấn lộ trình">Tư vấn lộ trình</a></div>')
-    body += section(head('Lộ trình gợi ý cho người muốn làm AI', 'Học theo thứ tự dưới đây. Người đã có nền tảng có thể bắt đầu từ khóa phù hợp sau buổi trao đổi với Lab.') + minh_hoa('khoa-hoc-lo-trinh', 'Lộ trình: Nền tảng với Khóa 01 Toán cho AI và Khóa 02 Phân tích dữ liệu, rồi Mô hình với Khóa 03, Tác nhân với Khóa 06, Dự án với Khóa 05. Khóa 04 AI thực chiến cho người đi làm học độc lập, không cần các khóa khác, không cần biết lập trình.', cls='minh-hoa--dau'))
+    body += section(head('Lộ trình gợi ý cho người muốn làm AI', 'Học theo thứ tự dưới đây. Người đã có nền tảng có thể bắt đầu từ khóa phù hợp sau buổi trao đổi với Lab.') + minh_hoa('khoa-hoc-lo-trinh', 'Lộ trình: Nền tảng với Khóa 01 Ngôn ngữ Toán học và Khóa 02 Phân tích dữ liệu, rồi Mô hình với Khóa 03, Tác nhân với Khóa 06, Dự án với Khóa 05. Khóa 04 AI thực chiến cho người đi làm học độc lập, không cần các khóa khác, không cần biết lập trình.', cls='minh-hoa--dau'))
     body += section(head('Các nhóm khóa học') + nhom_khoa_html(), mist=True)
     body += section(head('Tóm tắt nội dung') + f'<ul class="rows">{rows_}</ul>')
     body += cta('Muốn đăng ký hoặc mở lớp cho đơn vị?', 'Lab tổ chức lớp mở và lớp riêng theo yêu cầu của trường, doanh nghiệp.', href='contact.html?khoa=Mở lớp cho đơn vị', label='Gửi yêu cầu')
-    out('khoa-hoc.html', page('khoa-hoc.html', 'Khóa học', f'{len(COURSES)} khóa học của Pitech Lab: khóa học cho học thuật (Toán cho AI, Học máy, Truy vấn vector, Hệ gợi ý nhóm, Hỗ trợ quyết định, Tính toán mềm), cho kỹ sư AI và người đi làm.', 'courses', body))
+    out('khoa-hoc.html', page('khoa-hoc.html', 'Khóa học', f'{len(COURSES)} khóa học của Pitech Lab: khóa học cho học thuật (Toán học, Logic mờ, Đại số gia tử, Học máy, Truy vấn vector, Hệ gợi ý, Hỗ trợ quyết định), cho kỹ sư AI và người đi làm.', 'courses', body))
 
     for i, c in enumerate(COURSES):
         q = f'contact.html?khoa={c["short"]}'
@@ -1014,6 +1015,7 @@ def build_404():
 def build_redirects():
     out('genadata.html', redirect('webdoc.html', 'WebDoc Genadata'))
     out('dao-tao.html', redirect('khoa-hoc.html', 'Khóa học'))
+    out('khoa-hoc-tinh-toan-mem.html', redirect('khoa-hoc-logic-mo.html', 'Logic mờ và các mở rộng'))
     out('training-software-development.html', redirect('thuc-tap.html', 'Thực tập'))
     out('blog.html', redirect('hoat-dong.html', 'Công bố và đề tài'))
     out('blog-detail.html', redirect('hoat-dong.html', 'Công bố và đề tài'))

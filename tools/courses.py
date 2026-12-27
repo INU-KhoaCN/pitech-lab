@@ -241,7 +241,7 @@ GROUPS = [
     ('ky-su', 'Kỹ sư AI, Khoa học dữ liệu và Lập trình', 'Cho sinh viên và kỹ sư muốn làm sản phẩm: phân tích dữ liệu, lập trình tác nhân AI và vận hành hệ thống thật.'),
     ('di-lam', 'AI cho người đi làm', 'Cho người đi làm không chuyên CNTT, không cần biết lập trình.'),
 ]
-GROUP_OF = {'01': 'hoc-thuat', '03': 'hoc-thuat', '07': 'hoc-thuat', '08': 'hoc-thuat', '09': 'hoc-thuat', '10': 'hoc-thuat',
+GROUP_OF = {'01': 'hoc-thuat', '03': 'hoc-thuat', '07': 'hoc-thuat', '08': 'hoc-thuat', '09': 'hoc-thuat', '10': 'hoc-thuat', '11': 'hoc-thuat',
             '02': 'ky-su', '05': 'ky-su', '06': 'ky-su', '04': 'di-lam'}
 GHI_CHU_MOI = 'Đề cương đang hoàn thiện. Lịch mở lớp và thời lượng sẽ thông báo khi đủ học viên; gửi đăng ký quan tâm để Lab liên hệ.'
 
@@ -345,39 +345,83 @@ COURSES += [
     note=GHI_CHU_MOI,
   ),
   dict(
-    slug='khoa-hoc-tinh-toan-mem.html', num='10',
-    short='Tính toán mềm: Logic mờ và Đại số gia tử',
-    title='Tính toán mềm: Logic mờ, Đại số gia tử và suy luận ngôn ngữ',
-    lead='Khóa học đi từ tập mờ, logic mờ và các hệ suy luận Mamdani, Sugeno, ANFIS đến đại số gia tử: cấu trúc thứ tự của biến ngôn ngữ, độ đo tính mờ, ánh xạ định lượng ngữ nghĩa và suy luận nội suy. Ứng dụng gồm tăng cường độ tương phản ảnh, phân loại rủi ro và điều khiển thích nghi.',
-    card='Tập mờ, logic mờ, Mamdani, Sugeno, Type-2, ANFIS; đại số gia tử, độ đo tính mờ, định lượng ngữ nghĩa, suy luận nội suy.',
-    audience='Học viên cao học, nghiên cứu sinh và giảng viên quan tâm tính toán mềm và mô hình hóa tri thức ngôn ngữ',
+    slug='khoa-hoc-logic-mo.html', num='10',
+    short='Logic mờ và các mở rộng: số mờ trực cảm, neutrosophic, picture fuzzy',
+    title='Logic mờ và các mở rộng: tập mờ, số mờ trực cảm, tập neutrosophic và tập mờ bức tranh',
+    lead='Khóa học đi từ tập mờ, logic mờ và các hệ suy luận Mamdani, Sugeno, loại hai, ANFIS đến các mở rộng mô tả thêm độ không thuộc và độ do dự: tập mờ và số mờ trực cảm (intuitionistic fuzzy), tập neutrosophic (đúng, không xác định, sai) và tập mờ bức tranh (picture fuzzy). Học viên học phép toán, độ đo khoảng cách và tương tự, toán tử tổng hợp, rồi áp dụng vào ra quyết định nhóm, phân cụm và phát hiện cộng đồng.',
+    card='Tập mờ, Mamdani, Sugeno, loại hai, ANFIS; số mờ trực cảm, neutrosophic, picture fuzzy; độ đo và toán tử tổng hợp.',
+    audience='Học viên cao học, nghiên cứu sinh và giảng viên quan tâm tính toán mềm và mô hình hóa thông tin không chắc chắn',
     facts=[('Cấu trúc', '3 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
-           ('Đánh giá', 'Bài tập lớn so sánh hệ mờ và hệ đại số gia tử trên cùng một bài toán'), ('Học trước', 'Khóa 01')],
+           ('Đánh giá', 'Bài tập lớn cài đặt và so sánh các mở rộng trên một bài toán ra quyết định'), ('Học trước', 'Khóa 01')],
     why=[('Logic mờ', 'Tập mờ, phép toán, quan hệ mờ; hệ suy luận Mamdani, Sugeno, loại hai và ANFIS.'),
-         ('Đại số gia tử', 'Biến ngôn ngữ có thứ tự, gia tử, độ đo tính mờ, ánh xạ định lượng ngữ nghĩa.'),
-         ('Ứng dụng', 'Suy luận nội suy, tăng cường độ tương phản ảnh, phân loại rủi ro, điều khiển thích nghi.')],
+         ('Các mở rộng của tập mờ', 'Độ không thuộc và độ do dự; ba thành phần của neutrosophic; bốn thành phần của tập mờ bức tranh.'),
+         ('Tính toán và ứng dụng', 'Khoảng cách, tương tự, entropy, toán tử tổng hợp; ra quyết định, phân cụm, phát hiện cộng đồng.')],
     modules=[
       ('Học phần 1. Tập mờ và logic mờ', '', [
         'Tập mờ, hàm thuộc; t-chuẩn và t-đối chuẩn',
         'Quan hệ mờ và luật mờ; hệ suy luận Mamdani và Sugeno',
         'Logic mờ loại hai; mạng nơ-ron mờ ANFIS',
       ]),
-      ('Học phần 2. Đại số gia tử', '', [
-        'Biến ngôn ngữ và cấu trúc thứ tự; phần tử sinh, gia tử dương và gia tử âm',
-        'Độ đo tính mờ của hạng từ và của gia tử',
-        'Ánh xạ định lượng ngữ nghĩa và tính chất bảo toàn thứ tự',
+      ('Học phần 2. Tập mờ trực cảm và số mờ trực cảm', '', [
+        'Hàm thuộc, hàm không thuộc và độ do dự',
+        'Số mờ trực cảm tam giác, hình thang và Gauss; phép toán, hàm điểm, so sánh',
+        'Độ đo khoảng cách, độ tương tự và entropy trên tập mờ trực cảm',
       ]),
-      ('Học phần 3. Suy luận và ứng dụng', '', [
-        'Suy luận nội suy dựa trên đại số gia tử; gộp tiền đề nhiều biến',
-        'So sánh với các hệ mờ chuẩn trên cùng dữ liệu và cùng cách đánh giá',
+      ('Học phần 3. Tập neutrosophic và tập mờ bức tranh', '', [
+        'Tập neutrosophic: ba thành phần đúng, không xác định, sai',
+        'Tập mờ bức tranh: tán thành, trung lập, phản đối và từ chối',
+        'Toán tử tổng hợp: trung bình có trọng số, Einstein, Hamacher',
+        'Ứng dụng: ra quyết định đa tiêu chí và ra quyết định nhóm, phân cụm, phát hiện cộng đồng',
+      ]),
+    ],
+    outcome='Chọn được loại tập mờ phù hợp với dạng thông tin không chắc chắn của bài toán; cài đặt phép toán, độ đo, toán tử tổng hợp và so sánh được kết quả giữa các mở rộng.',
+    note=GHI_CHU_MOI,
+  ),
+  dict(
+    slug='khoa-hoc-dai-so-gia-tu.html', num='11',
+    short='Đại số gia tử: ngữ nghĩa, luật và tính toán',
+    title='Đại số gia tử (Hedge Algebra): ngữ nghĩa định lượng, hệ luật ngôn ngữ và tính toán',
+    lead='Khóa học trình bày đại số gia tử như một cách tiếp cận đại số cho biến ngôn ngữ: cấu trúc thứ tự của các hạng từ, độ đo tính mờ và ánh xạ định lượng ngữ nghĩa; xây dựng hệ luật ngôn ngữ và suy luận nội suy; tính toán trên dữ liệu thật và so sánh với các hệ mờ chuẩn. Ứng dụng gồm tăng cường độ tương phản ảnh, phân loại rủi ro tài chính và điều khiển thích nghi.',
+    card='Biến ngôn ngữ, gia tử, độ đo tính mờ, định lượng ngữ nghĩa; hệ luật ngôn ngữ, suy luận nội suy; tính toán và ứng dụng.',
+    audience='Học viên cao học, nghiên cứu sinh và giảng viên quan tâm mô hình hóa tri thức ngôn ngữ và tính toán mềm',
+    facts=[('Cấu trúc', '3 học phần: ngữ nghĩa, luật, tính toán'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
+           ('Đánh giá', 'Bài tập lớn so sánh hệ đại số gia tử với hệ mờ chuẩn trên cùng một bài toán'), ('Học trước', 'Khóa 01; nên học Khóa 10')],
+    why=[('Ngữ nghĩa', 'Thứ tự của các hạng từ, tính kế thừa ngữ nghĩa, độ đo tính mờ, giá trị định lượng ngữ nghĩa.'),
+         ('Luật', 'Hệ luật ngôn ngữ nhiều tiền đề, gộp tiền đề, suy luận nội suy, tính đơn điệu của hệ luật.'),
+         ('Tính toán', 'Tối ưu tham số từ dữ liệu, cài đặt, so sánh với các hệ mờ chuẩn trên cùng dữ liệu.')],
+    modules=[
+      ('Học phần 1. Ngữ nghĩa', '', [
+        'Biến ngôn ngữ và cấu trúc thứ tự; phần tử sinh, gia tử dương và gia tử âm',
+        'Tính kế thừa ngữ nghĩa; độ đo tính mờ của hạng từ và của gia tử',
+        'Ánh xạ định lượng ngữ nghĩa và khoảng tính mờ',
+      ]),
+      ('Học phần 2. Luật', '', [
+        'Hệ luật ngôn ngữ dạng Nếu – Thì nhiều tiền đề; gộp tiền đề bằng giá trị ngữ nghĩa',
+        'Đường cong và siêu mặt ngữ nghĩa; suy luận nội suy',
+        'Bảng dấu và tính đơn điệu của hệ luật',
+      ]),
+      ('Học phần 3. Tính toán', '', [
+        'Tối ưu tham số đại số gia tử từ dữ liệu; cài đặt Python',
+        'So sánh với Mamdani, logic mờ loại hai và ANFIS trên cùng dữ liệu, cùng cách đánh giá',
         'Ứng dụng: tăng cường độ tương phản ảnh, phân loại rủi ro tài chính, chính sách an toàn thông tin thích nghi',
       ]),
     ],
-    outcome='Xây dựng và so sánh được hệ suy luận mờ và hệ suy luận dựa trên đại số gia tử; viết được phần phương pháp của một bài báo về tính toán mềm.',
+    outcome='Xây dựng được hệ luật ngôn ngữ dựa trên đại số gia tử, tính toán và kiểm chứng trên dữ liệu thật; viết được phần phương pháp của một bài báo về đại số gia tử.',
     note=GHI_CHU_MOI,
   ),
 ]
 for _c in COURSES:
     _c['group'] = GROUP_OF[_c['num']]
 _thu_tu = {g: i for i, (g, _, _) in enumerate(GROUPS)}
-COURSES.sort(key=lambda c: (_thu_tu[c['group']], c['num']))
+THU_TU_KHOA = ['01', '10', '11', '03', '07', '08', '09', '02', '05', '06', '04']
+COURSES.sort(key=lambda c: (_thu_tu[c['group']], THU_TU_KHOA.index(c['num'])))
+for _c in COURSES:
+    if _c['num'] == '01':
+        _c['short'] = 'Ngôn ngữ Toán học cho nghiên cứu học thuật'
+        _c['title'] = 'Ngôn ngữ Toán học cho nghiên cứu học thuật: từ Giải tích, Đại số tuyến tính đến Toán tài chính'
+    if _c['num'] == '03':
+        _c['short'] = 'Học máy, Học sâu và LLMs'
+        _c['title'] = 'Học máy, Học sâu và các mô hình ngôn ngữ lớn (LLMs): kiến thức và kỹ năng nền tảng'
+    if _c['num'] == '08':
+        _c['short'] = 'Hệ gợi ý và gợi ý nhóm'
+        _c['title'] = 'Hệ gợi ý và gợi ý nhóm: lọc cộng tác, độ đo tương đồng và tổng hợp ý kiến bằng tích phân mờ'
