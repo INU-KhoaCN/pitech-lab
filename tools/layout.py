@@ -17,6 +17,15 @@ ICON_HOC_THUAT = ('<span class="ic-hoc-thuat" aria-hidden="true"><svg viewBox="0
                   '<path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg></span>')
 
 
+ICON_NHOM = {
+    'hoc-thuat': ICON_HOC_THUAT,
+    'ky-su': ('<span class="ic-nhom ic-ky-su" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+              '<path d="M7.5 10l2.5 2-2.5 2M12.5 14.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'),
+    'di-lam': ('<span class="ic-nhom ic-di-lam" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+               '<path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 12.5h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>'),
+}
+
+
 def _khoa_menu():
     m = [('khoa-hoc.html', 'Tất cả khóa học', '')]
     for g, ten, _ in NHOM_KHOA:
@@ -92,7 +101,7 @@ def nav_html(current):
                     nhom[-1][2].append((h, t, ''))
                 else:
                     dau.append((h, t, s))
-            cot = ''.join(f'<li class="submenu-col submenu-col--{g}"><p class="submenu-group">' + (ICON_HOC_THUAT if g == 'hoc-thuat' else '') +
+            cot = ''.join(f'<li class="submenu-col submenu-col--{g}"><p class="submenu-group">' + ICON_NHOM.get(g, '') +
                           f'<span>{e(t)}</span></p><ul>' + ''.join(lk(*x) for x in ds) + '</ul></li>' for t, g, ds in nhom)
             items.append(f'<li class="nav-item{cur}"><button class="nav-link" type="button" aria-expanded="false">{label}{ICON["chev"]}</button>'
                          f'<ul class="submenu submenu--nhom">' + ''.join(lk(*x) for x in dau).replace('<li>', '<li class="submenu-all">', 1) + cot + '</ul></li>')

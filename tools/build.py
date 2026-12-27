@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from layout import (page, redirect, page_hero, section, head, chips, rows, steps, cards, cta, facts,
                     LAB_MAIL, LAB_PHONE, LAB_PHONE_TEL, LAB_ADDR, ICON)
 from courses import COURSES, TRACK, GROUPS
-from layout import ICON_HOC_THUAT
+from layout import ICON_NHOM
 from team_data import PEOPLE
 
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -201,7 +201,7 @@ def nhom_khoa_html(the='h2'):
     out_ = ''
     for g, ten, mo_ta in GROUPS:
         ds = [c for c in COURSES if c['group'] == g]
-        ic = ICON_HOC_THUAT if g == 'hoc-thuat' else ''
+        ic = ICON_NHOM.get(g, '')
         out_ += (f'<div class="nhom-khoa nhom-khoa--{g}" id="nhom-{g}"><div class="nhom-khoa-dau">{ic}<div><{the}>{e(ten)}</{the}><p class="muted">{e(mo_ta)}</p></div>'
                  f'<span class="nhom-khoa-so">{len(ds)} khóa</span></div>' + course_cards(ds=ds) + '</div>')
     return out_
