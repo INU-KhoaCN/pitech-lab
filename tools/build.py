@@ -253,7 +253,7 @@ def build_index():
     hero = f'''<section class="hero"><div class="wrap hero-grid">
 <div>
   <h1>Nghiên cứu AI, làm sản phẩm và đào tạo kỹ sư từ bài toán thật<span class="dot-accent">.</span></h1>
-  <p class="lead">Pitech Lab thuộc Innotech Solutions. Chúng tôi phát triển phương pháp mới về tìm kiếm ảnh, hệ gợi ý và hệ đa tác tử, đưa kết quả vào sản phẩm, và dạy lại chính những gì mình làm.</p>
+  <p class="lead">Pitech Lab thuộc Innotech Solutions. Chúng tôi nghiên cứu phương pháp mới về truy vấn ảnh, hệ gợi ý, hỗ trợ ra quyết định bằng logic mờ và đại số gia tử, hệ đa tác tử; công bố kết quả tại các tạp chí, hội nghị quốc tế; đưa vào sản phẩm như Document AI quản lý và khai thác tài liệu; và đào tạo chuyên sâu từ toán học thuật đến Agentic AI.</p>
   <div class="actions"><a class="btn btn-primary" href="khoa-hoc.html">Xem các khóa học{ARROW}</a><a class="btn btn-ghost" href="nghien-cuu.html">Hướng nghiên cứu</a></div>
   <ul class="hero-facts">
     <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>{len(COURSES)}</strong> khóa học</li><li><strong>1</strong> đề tài NAFOSTED đang thực hiện</li>
