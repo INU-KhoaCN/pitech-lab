@@ -1,4 +1,4 @@
-"""Nội dung 6 khóa học. Nguồn: đề cương các học phần (Khoa Công nghệ, Trường Đại học Intracom)
+"""Nội dung các khóa học. Nguồn: đề cương các học phần (Khoa Công nghệ, Trường Đại học Intracom)
 và bộ tài liệu Tiền xử lý dữ liệu do TS. Ngô Hoàng Huy biên soạn cho Pitech Lab."""
 
 COURSES = [
@@ -234,3 +234,150 @@ TRACK = [
   ('06', 'Tác nhân', 'Agentic AI, đa tác tử'),
   ('05', 'Dự án', 'Kỹ sư AI trên hệ thống thật'),
 ]
+
+# ---------------------------------------------------------------- Nhóm khóa học
+GROUPS = [
+    ('hoc-thuat', 'Khóa học cho học thuật', 'Cho học viên cao học, nghiên cứu sinh, giảng viên và kỹ sư nghiên cứu: nền tảng toán, mô hình và các chủ đề nghiên cứu chính của Lab.'),
+    ('ky-su', 'Kỹ sư AI, Khoa học dữ liệu và Lập trình', 'Cho sinh viên và kỹ sư muốn làm sản phẩm: phân tích dữ liệu, lập trình tác nhân AI và vận hành hệ thống thật.'),
+    ('di-lam', 'AI cho người đi làm', 'Cho người đi làm không chuyên CNTT, không cần biết lập trình.'),
+]
+GROUP_OF = {'01': 'hoc-thuat', '03': 'hoc-thuat', '07': 'hoc-thuat', '08': 'hoc-thuat', '09': 'hoc-thuat', '10': 'hoc-thuat',
+            '02': 'ky-su', '05': 'ky-su', '06': 'ky-su', '04': 'di-lam'}
+GHI_CHU_MOI = 'Đề cương đang hoàn thiện. Lịch mở lớp và thời lượng sẽ thông báo khi đủ học viên; gửi đăng ký quan tâm để Lab liên hệ.'
+
+COURSES += [
+  dict(
+    slug='khoa-hoc-truy-van-vector.html', num='07',
+    short='Nhận dạng và truy vấn đối tượng trên không gian vector',
+    title='Nhận dạng và truy vấn đối tượng trên không gian vector: ảnh, văn bản và đa phương thức',
+    lead='Khóa học đi từ cách biểu diễn ảnh, văn bản và dữ liệu đa phương thức bằng vector đặc trưng, đến độ đo, chỉ mục tìm kiếm, xếp hạng đa tạp và hợp nhất nhiều đặc trưng. Học viên đọc các bài báo của Lab về truy vấn ảnh y tế và tái lập kết quả trên dữ liệu mở.',
+    card='Đặc trưng ảnh, văn bản và đa phương thức; độ đo, chỉ mục vector, xếp hạng đa tạp, hợp nhất đặc trưng, đánh giá mAP.',
+    audience='Học viên cao học, nghiên cứu sinh, giảng viên và kỹ sư nghiên cứu về thị giác máy tính và truy vấn thông tin',
+    facts=[('Cấu trúc', '3 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
+           ('Đánh giá', 'Tái lập một bài báo và báo cáo seminar'), ('Học trước', 'Khóa 01 và Khóa 03')],
+    why=[('Biểu diễn', 'Trích đặc trưng từ mô hình huấn luyện sẵn cho ảnh, văn bản và đa phương thức; chuẩn hóa và giảm chiều.'),
+         ('Tìm kiếm', 'Độ đo Euclid, cosine, Mahalanobis; chỉ mục FAISS, HNSW; tìm Top-K chính xác và xấp xỉ.'),
+         ('Xếp hạng và đánh giá', 'Xếp hạng đa tạp, phản hồi liên quan, hợp nhất nhiều đặc trưng; mAP, Precision@K, Recall@K.')],
+    modules=[
+      ('Học phần 1. Biểu diễn đối tượng bằng vector', '', [
+        'Đặc trưng mức thấp của ảnh: màu, kết cấu, hình dạng; chuẩn hóa đặc trưng',
+        'Đặc trưng học sâu: CNN (ResNet, EfficientNet), Vision Transformer, DINOv2',
+        'Embedding văn bản và mô hình ảnh – văn bản (CLIP) cho truy vấn đa phương thức',
+        'Giảm chiều và làm trắng: PCA, whitening; ảnh hưởng tới chất lượng truy vấn',
+      ]),
+      ('Học phần 2. Độ đo và tìm kiếm', '', [
+        'Độ đo khoảng cách và độ tương đồng; học độ đo: Mahalanobis, NCA, học theo bộ ba',
+        'Tìm kiếm chính xác và xấp xỉ: k-d tree, IVF, lượng tử hóa tích (PQ), HNSW, thư viện FAISS',
+        'Tìm Top-K khi điểm là tổng có trọng số của nhiều khoảng cách; bảo đảm kết quả trùng với quét toàn bộ',
+      ]),
+      ('Học phần 3. Xếp hạng, hợp nhất và ứng dụng', '', [
+        'Xếp hạng đa tạp (Manifold Ranking, EMR) và xếp hạng lại; phản hồi liên quan',
+        'Hợp nhất nhiều đặc trưng và nhiều truy vấn; học trọng số hợp nhất',
+        'Đánh giá: mAP, Precision@K, Recall@K; nhận dạng tập mở',
+        'Ứng dụng: truy vấn ảnh y tế (da liễu, X-quang), tìm kiếm văn bản và RAG',
+      ]),
+    ],
+    outcome='Xây dựng và đánh giá được một hệ truy vấn đối tượng trên không gian vector; đọc, phản biện và tái lập được các bài báo về truy vấn ảnh theo nội dung.',
+    note=GHI_CHU_MOI,
+  ),
+  dict(
+    slug='khoa-hoc-he-goi-y-nhom.html', num='08',
+    short='Hệ gợi ý nhóm',
+    title='Hệ gợi ý nhóm: lọc cộng tác, độ đo tương đồng và tổng hợp ý kiến bằng tích phân mờ',
+    lead='Từ hệ gợi ý cho từng người đến gợi ý cho cả một nhóm: lọc cộng tác, độ đo tương đồng trên dữ liệu thưa, các chiến lược tổng hợp ý kiến như trung bình, ít khổ nhất, Borda, và tích phân mờ Choquet để mô hình hóa tương tác giữa các thành viên.',
+    card='Lọc cộng tác, độ đo tương đồng trên dữ liệu thưa, chiến lược tổng hợp nhóm, Borda, tích phân Choquet, đánh giá đồng thuận.',
+    audience='Học viên cao học, nghiên cứu sinh và giảng viên quan tâm hệ gợi ý và ra quyết định nhóm',
+    facts=[('Cấu trúc', '3 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
+           ('Đánh giá', 'Đồ án gợi ý nhóm trên dữ liệu mở và báo cáo'), ('Học trước', 'Khóa 01')],
+    why=[('Mô hình hóa sở thích', 'Ma trận đánh giá, lọc cộng tác theo người dùng và theo sản phẩm, phân rã ma trận.'),
+         ('Tổng hợp nhóm', 'Trung bình, ít khổ nhất, Borda, đồng thuận; độ đo mờ và tích phân Choquet.'),
+         ('Đánh giá', 'nDCG, độ hài lòng và độ đồng thuận của nhóm; thực nghiệm trên MovieLens.')],
+    modules=[
+      ('Học phần 1. Nền tảng hệ gợi ý', '', [
+        'Bài toán gợi ý; phản hồi tường minh và phản hồi ẩn',
+        'Lọc theo nội dung, lọc cộng tác, phân rã ma trận',
+        'Độ đo tương đồng Pearson, cosine, Jaccard và cách kết hợp trên dữ liệu thưa',
+      ]),
+      ('Học phần 2. Gợi ý cho nhóm', '', [
+        'Hình thành nhóm; tổng hợp hồ sơ và tổng hợp kết quả',
+        'Chiến lược trung bình, ít khổ nhất, đa số, Borda',
+        'Độ đo mờ, tích phân Choquet và Sugeno để mô hình hóa tương tác giữa thành viên',
+      ]),
+      ('Học phần 3. Đánh giá và nghiên cứu', '', [
+        'Độ đo nDCG, Precision, độ hài lòng và độ đồng thuận của nhóm',
+        'Thực nghiệm trên MovieLens và dữ liệu thưa; kiểm định thống kê',
+        'Đọc và tái lập các bài báo của Lab về gợi ý nhóm dựa trên tích phân Choquet',
+      ]),
+    ],
+    outcome='Thiết kế, cài đặt và đánh giá được một hệ gợi ý nhóm; đề xuất được chiến lược tổng hợp mới và so sánh với các phương pháp chuẩn.',
+    note=GHI_CHU_MOI,
+  ),
+  dict(
+    slug='khoa-hoc-ho-tro-quyet-dinh.html', num='09',
+    short='Hệ hỗ trợ ra quyết định',
+    title='Hệ hỗ trợ ra quyết định: mô hình đa tiêu chí, suy luận trong điều kiện không chắc chắn và AI giải thích được',
+    lead='Khóa học trình bày cách xây hệ hỗ trợ ra quyết định từ dữ liệu và tri thức chuyên gia: lý thuyết quyết định, ra quyết định đa tiêu chí (AHP, TOPSIS), hệ luật và suy luận xấp xỉ, cùng các mô hình học máy giải thích được. Ví dụ lấy từ tài chính, y tế và vận hành hệ thống.',
+    card='Lý thuyết quyết định, ra quyết định đa tiêu chí, hệ luật và suy luận xấp xỉ, học máy giải thích được, phân tích rủi ro.',
+    audience='Học viên cao học, nghiên cứu sinh, giảng viên và chuyên gia phân tích cần mô hình hóa quyết định',
+    facts=[('Cấu trúc', '3 học phần'), ('Hình thức', 'Lý thuyết, nghiên cứu tình huống, thực hành Python'),
+           ('Đánh giá', 'Đồ án hệ hỗ trợ quyết định cho một bài toán thật'), ('Học trước', 'Khóa 01')],
+    why=[('Mô hình quyết định', 'Cây quyết định, giá trị kỳ vọng, hàm hữu dụng; ra quyết định đa tiêu chí AHP, TOPSIS.'),
+         ('Suy luận', 'Hệ luật chuyên gia, suy luận mờ và suy luận ngôn ngữ, kết hợp tri thức với dữ liệu.'),
+         ('Tin cậy', 'Giải thích quyết định, phân tích độ nhạy, kiểm soát rủi ro khi dùng AI.')],
+    modules=[
+      ('Học phần 1. Cơ sở ra quyết định', '', [
+        'Quyết định trong điều kiện chắc chắn, rủi ro và không chắc chắn',
+        'Cây quyết định, giá trị kỳ vọng, hàm hữu dụng',
+        'Ra quyết định đa tiêu chí: xác định trọng số, AHP, TOPSIS, phân tích độ nhạy',
+      ]),
+      ('Học phần 2. Tri thức và suy luận', '', [
+        'Hệ luật chuyên gia và cách thu nhận tri thức',
+        'Suy luận xấp xỉ với logic mờ và đại số gia tử',
+        'Kết hợp tri thức chuyên gia với mô hình học từ dữ liệu',
+      ]),
+      ('Học phần 3. Hệ thống và ứng dụng', '', [
+        'Kiến trúc hệ hỗ trợ quyết định: dữ liệu, mô hình, giao diện',
+        'Mô hình học máy giải thích được: cây quyết định, SHAP',
+        'Ứng dụng: phân loại rủi ro tài chính, hỗ trợ chẩn đoán, điều khiển an toàn thông tin thích nghi',
+      ]),
+    ],
+    outcome='Mô hình hóa được một bài toán quyết định, chọn và kết hợp đúng phương pháp, xây được bản thử nghiệm có giải thích và phân tích độ nhạy.',
+    note=GHI_CHU_MOI,
+  ),
+  dict(
+    slug='khoa-hoc-tinh-toan-mem.html', num='10',
+    short='Tính toán mềm: Logic mờ và Đại số gia tử',
+    title='Tính toán mềm: Logic mờ, Đại số gia tử và suy luận ngôn ngữ',
+    lead='Khóa học đi từ tập mờ, logic mờ và các hệ suy luận Mamdani, Sugeno, ANFIS đến đại số gia tử: cấu trúc thứ tự của biến ngôn ngữ, độ đo tính mờ, ánh xạ định lượng ngữ nghĩa và suy luận nội suy. Ứng dụng gồm tăng cường độ tương phản ảnh, phân loại rủi ro và điều khiển thích nghi.',
+    card='Tập mờ, logic mờ, Mamdani, Sugeno, Type-2, ANFIS; đại số gia tử, độ đo tính mờ, định lượng ngữ nghĩa, suy luận nội suy.',
+    audience='Học viên cao học, nghiên cứu sinh và giảng viên quan tâm tính toán mềm và mô hình hóa tri thức ngôn ngữ',
+    facts=[('Cấu trúc', '3 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
+           ('Đánh giá', 'Bài tập lớn so sánh hệ mờ và hệ đại số gia tử trên cùng một bài toán'), ('Học trước', 'Khóa 01')],
+    why=[('Logic mờ', 'Tập mờ, phép toán, quan hệ mờ; hệ suy luận Mamdani, Sugeno, loại hai và ANFIS.'),
+         ('Đại số gia tử', 'Biến ngôn ngữ có thứ tự, gia tử, độ đo tính mờ, ánh xạ định lượng ngữ nghĩa.'),
+         ('Ứng dụng', 'Suy luận nội suy, tăng cường độ tương phản ảnh, phân loại rủi ro, điều khiển thích nghi.')],
+    modules=[
+      ('Học phần 1. Tập mờ và logic mờ', '', [
+        'Tập mờ, hàm thuộc; t-chuẩn và t-đối chuẩn',
+        'Quan hệ mờ và luật mờ; hệ suy luận Mamdani và Sugeno',
+        'Logic mờ loại hai; mạng nơ-ron mờ ANFIS',
+      ]),
+      ('Học phần 2. Đại số gia tử', '', [
+        'Biến ngôn ngữ và cấu trúc thứ tự; phần tử sinh, gia tử dương và gia tử âm',
+        'Độ đo tính mờ của hạng từ và của gia tử',
+        'Ánh xạ định lượng ngữ nghĩa và tính chất bảo toàn thứ tự',
+      ]),
+      ('Học phần 3. Suy luận và ứng dụng', '', [
+        'Suy luận nội suy dựa trên đại số gia tử; gộp tiền đề nhiều biến',
+        'So sánh với các hệ mờ chuẩn trên cùng dữ liệu và cùng cách đánh giá',
+        'Ứng dụng: tăng cường độ tương phản ảnh, phân loại rủi ro tài chính, chính sách an toàn thông tin thích nghi',
+      ]),
+    ],
+    outcome='Xây dựng và so sánh được hệ suy luận mờ và hệ suy luận dựa trên đại số gia tử; viết được phần phương pháp của một bài báo về tính toán mềm.',
+    note=GHI_CHU_MOI,
+  ),
+]
+for _c in COURSES:
+    _c['group'] = GROUP_OF[_c['num']]
+_thu_tu = {g: i for i, (g, _, _) in enumerate(GROUPS)}
+COURSES.sort(key=lambda c: (_thu_tu[c['group']], c['num']))

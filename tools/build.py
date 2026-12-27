@@ -9,7 +9,8 @@ from html import escape as e
 sys.path.insert(0, os.path.dirname(__file__))
 from layout import (page, redirect, page_hero, section, head, chips, rows, steps, cards, cta, facts,
                     LAB_MAIL, LAB_PHONE, LAB_PHONE_TEL, LAB_ADDR, ICON)
-from courses import COURSES, TRACK
+from courses import COURSES, TRACK, GROUPS
+from layout import ICON_HOC_THUAT
 from team_data import PEOPLE
 
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -186,13 +187,24 @@ def activity_list(items, list_id=None, show_type=True):
     return f'<ol class="timeline"{i}>' + ''.join(lis) + '</ol>'
 
 
-def course_cards(limit=None):
+def course_cards(limit=None, ds=None):
     out_ = []
-    for c in COURSES[:limit]:
+    for c in (ds if ds is not None else COURSES)[:limit]:
         out_.append(f'<a class="card card-link course-card" href="{c["slug"]}"><span class="num">Khóa {c["num"]}</span>'
                     f'<h3>{e(c["short"])}</h3><p class="desc">{e(c["card"])}</p>'
                     f'<p class="for">Dành cho: {e(c["audience"])}</p></a>')
     return '<div class="grid g3">' + ''.join(out_) + '</div>'
+
+
+def nhom_khoa_html(the='h2'):
+    '''Các khóa học xếp theo nhóm; nhóm học thuật có biểu tượng gây chú ý.'''
+    out_ = ''
+    for g, ten, mo_ta in GROUPS:
+        ds = [c for c in COURSES if c['group'] == g]
+        ic = ICON_HOC_THUAT if g == 'hoc-thuat' else ''
+        out_ += (f'<div class="nhom-khoa nhom-khoa--{g}" id="nhom-{g}"><div class="nhom-khoa-dau">{ic}<div><{the}>{e(ten)}</{the}><p class="muted">{e(mo_ta)}</p></div>'
+                 f'<span class="nhom-khoa-so">{len(ds)} khóa</span></div>' + course_cards(ds=ds) + '</div>')
+    return out_
 
 
 def track_html():
@@ -216,7 +228,7 @@ def nam_moi_section():
     so = [(str(len(pubs)), 'công bố trong năm 2026', 'hoat-dong.html'),
           (str(best), 'bài đạt Best Paper Award (SCI-2026, ICMEET-2026)', 'hoat-dong.html'),
           ('18', 'năng lực AI Agent trên WebDoc Genadata, thêm lớp Big Data', 'webdoc.html#nang-luc'),
-          ('6', 'khóa học, từ Toán cho AI đến Agentic AI', 'khoa-hoc.html')]
+          (str(len(COURSES)), 'khóa học, từ Toán cho AI, Tính toán mềm đến Agentic AI', 'khoa-hoc.html')]
     o = ''.join(f'<li><a href="{h}"><strong>{n}</strong><span>{e(t)}</span></a></li>' for n, t, h in so)
     noi_bat = [('Ảnh da liễu open-set trên đặc trưng DINOv2 đông cứng', 'Hội nghị CSA 2026', 'hoat-dong.html'),
                ('Tìm đúng K ảnh gần nhất bằng một chỉ mục (AMQB)', 'Preprint, tháng 12/2026', 'nghien-cuu.html'),
@@ -239,7 +251,7 @@ def build_index():
   <p class="lead">Pitech Lab thuộc Innotech Solutions. Chúng tôi phát triển phương pháp mới về tìm kiếm ảnh, hệ gợi ý và hệ đa tác tử, đưa kết quả vào sản phẩm, và dạy lại chính những gì mình làm.</p>
   <div class="actions"><a class="btn btn-primary" href="khoa-hoc.html">Xem các khóa học{ARROW}</a><a class="btn btn-ghost" href="nghien-cuu.html">Hướng nghiên cứu</a></div>
   <ul class="hero-facts">
-    <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>6</strong> khóa học</li><li><strong>1</strong> đề tài NAFOSTED đang thực hiện</li>
+    <li><strong>3</strong> hướng nghiên cứu</li><li><strong>3</strong> sản phẩm</li><li><strong>{len(COURSES)}</strong> khóa học</li><li><strong>1</strong> đề tài NAFOSTED đang thực hiện</li>
   </ul>
 </div>
 <figure class="hero-art"><span class="nm-so" aria-hidden="true">2027</span><img src="assets/img/hero-knot.webp" width="900" height="900" alt="Nút ba lá bằng thủy tinh xanh ngọc; trên thân là ảnh y tế được truy vấn, sơ đồ hệ gợi ý nhóm, luật ngôn ngữ của đại số gia tử, khóa an toàn thông tin và cảm biến IoT trên đồng ruộng" fetchpriority="high"></figure>
@@ -265,8 +277,8 @@ def build_index():
   </div>
 </div>''', mist=True)
 
-    courses = section(head('Khóa học', 'Sáu khóa học chia hai lộ trình: lộ trình Kỹ sư AI gồm năm khóa, đi từ nền tảng toán và dữ liệu đến tác nhân AI; lộ trình AI cho người đi làm gồm một khóa, không cần lập trình.') +
-                      track_html() + '<div style="height:32px"></div>' + course_cards() +
+    courses = section(head('Khóa học', f'{len(COURSES)} khóa học chia ba nhóm: khóa học cho học thuật, khóa học cho kỹ sư AI, khoa học dữ liệu và lập trình, và khóa AI cho người đi làm không cần lập trình.') +
+                      nhom_khoa_html('h3') +
                       f'<p style="margin-top:24px"><a class="more-link" href="khoa-hoc.html">Lộ trình học{ARROW}</a></p>')
 
     leader = PEOPLE[0]
@@ -297,7 +309,11 @@ BIA_KHOA = {'01': ('khoa-01-toan', 'Minh họa Toán cho AI: phân phối xác s
             '03': ('khoa-03-hoc-may', 'Minh họa Học máy: đường hồi quy, mạng nơ-ron và Transformer dự đoán từ tiếp theo.'),
             '04': ('khoa-04-thuc-chien', 'Minh họa AI thực chiến: một yêu cầu tạo ra văn bản, trang trình bày, hình ảnh, âm thanh; không cần biết lập trình.'),
             '05': ('khoa-05-ky-su-ai', 'Minh họa Kỹ sư AI: người dùng hỏi AI Agent, agent gọi công cụ trên WebDoc Genadata, AgentOps theo dõi độ chính xác, chi phí, độ trễ.'),
-            '06': ('khoa-06-agentic', 'Minh họa Agentic AI: vòng ReAct suy nghĩ, hành động, quan sát; MCP server; tác tử điều phối và các tác tử con.')}
+            '06': ('khoa-06-agentic', 'Minh họa Agentic AI: vòng ReAct suy nghĩ, hành động, quan sát; MCP server; tác tử điều phối và các tác tử con.'),
+            '07': ('khoa-07-truy-van-vector', 'Minh họa truy vấn trên không gian vector: ảnh truy vấn được chiếu vào không gian đặc trưng, các điểm gần nhất được xếp thành danh sách Top-K.'),
+            '08': ('khoa-08-goi-y-nhom', 'Minh họa hệ gợi ý nhóm: đánh giá của ba thành viên được tổng hợp bằng tích phân Choquet và Borda thành danh sách gợi ý chung.'),
+            '09': ('khoa-09-quyet-dinh', 'Minh họa hệ hỗ trợ quyết định: ma trận đa tiêu chí của ba phương án, bước suy luận có giải thích và phương án được chọn.'),
+            '10': ('khoa-10-tinh-toan-mem', 'Minh họa tính toán mềm: hàm thuộc Thấp, Trung bình, Cao của logic mờ và thang ngôn ngữ có thứ tự của đại số gia tử.'),}
 
 
 def build_research():
@@ -759,14 +775,14 @@ def build_courses():
     rows_ = ''.join(f'<li><div><span class="kicker">Khóa {c["num"]}</span><h3><a href="{c["slug"]}">{e(c["short"])}</a></h3></div>'
                     f'<div><p>{e(c["card"])}</p><p class="meta muted small" style="margin-top:6px">Dành cho: {e(c["audience"])}</p></div></li>' for c in COURSES)
     body = page_hero('Khóa học tại Pitech Lab',
-                     'Sáu khóa học được xây từ đề cương đại học và từ chính các dự án của Lab, chia hai lộ trình: Kỹ sư AI gồm năm khóa, từ toán và dữ liệu đến tác nhân AI; AI cho người đi làm gồm một khóa, không cần lập trình.',
+                     f'{len(COURSES)} khóa học được xây từ đề cương đại học, từ các hướng nghiên cứu và các dự án của Lab, chia ba nhóm: học thuật; kỹ sư AI, khoa học dữ liệu và lập trình; AI cho người đi làm.',
                      [('index.html', 'Trang chủ'), (None, 'Khóa học')],
                      '<div class="actions"><a class="btn btn-primary" href="contact.html?khoa=Tư vấn lộ trình">Tư vấn lộ trình</a></div>')
     body += section(head('Lộ trình gợi ý cho người muốn làm AI', 'Học theo thứ tự dưới đây. Người đã có nền tảng có thể bắt đầu từ khóa phù hợp sau buổi trao đổi với Lab.') + minh_hoa('khoa-hoc-lo-trinh', 'Lộ trình: Nền tảng với Khóa 01 Toán cho AI và Khóa 02 Phân tích dữ liệu, rồi Mô hình với Khóa 03, Tác nhân với Khóa 06, Dự án với Khóa 05. Khóa 04 AI thực chiến cho người đi làm học độc lập, không cần các khóa khác, không cần biết lập trình.', cls='minh-hoa--dau'))
-    body += section(head('Sáu khóa học') + course_cards(), mist=True)
+    body += section(head('Các nhóm khóa học') + nhom_khoa_html(), mist=True)
     body += section(head('Tóm tắt nội dung') + f'<ul class="rows">{rows_}</ul>')
     body += cta('Muốn đăng ký hoặc mở lớp cho đơn vị?', 'Lab tổ chức lớp mở và lớp riêng theo yêu cầu của trường, doanh nghiệp.', href='contact.html?khoa=Mở lớp cho đơn vị', label='Gửi yêu cầu')
-    out('khoa-hoc.html', page('khoa-hoc.html', 'Khóa học', 'Sáu khóa học của Pitech Lab: Toán cho AI, Phân tích dữ liệu chuyên sâu, Học máy – Học sâu – LLM, AI thực chiến, Kỹ sư AI và Agentic AI.', 'courses', body))
+    out('khoa-hoc.html', page('khoa-hoc.html', 'Khóa học', f'{len(COURSES)} khóa học của Pitech Lab: khóa học cho học thuật (Toán cho AI, Học máy, Truy vấn vector, Hệ gợi ý nhóm, Hỗ trợ quyết định, Tính toán mềm), cho kỹ sư AI và người đi làm.', 'courses', body))
 
     for i, c in enumerate(COURSES):
         q = f'contact.html?khoa={c["short"]}'
@@ -806,7 +822,7 @@ def build_about():
     body += section(f'''<div class="split"><div>{head('Nghiên cứu, sản phẩm và đào tạo đi cùng nhau')}</div><div>
 <p>Kết quả nghiên cứu về tìm kiếm ảnh, hệ gợi ý, hệ đa tác tử và AIoT được đưa vào sản phẩm như WebDoc Genadata và PoseAI. Các sản phẩm đó trở thành nơi học viên thực hành: khóa Kỹ sư AI chạy toàn bộ bài tập trên WebDoc Genadata.</p>
 <p>Lab tham gia các đề tài của Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED) và đề tài cấp Bộ, công bố tại các tạp chí, hội nghị trong nước và quốc tế.</p>
-<ul class="stat-line" style="margin-top:28px"><li><strong>3</strong><span>hướng nghiên cứu</span></li><li><strong>3</strong><span>sản phẩm</span></li><li><strong>6</strong><span>khóa học</span></li><li><strong>5</strong><span>thành viên chính</span></li></ul>
+<ul class="stat-line" style="margin-top:28px"><li><strong>3</strong><span>hướng nghiên cứu</span></li><li><strong>3</strong><span>sản phẩm</span></li><li><strong>{len(COURSES)}</strong><span>khóa học</span></li><li><strong>5</strong><span>thành viên chính</span></li></ul>
 </div></div>''' + minh_hoa('gioi-thieu-ba-viec', 'Sơ đồ ba việc của Lab nối thành vòng: Nghiên cứu đưa phương pháp đã kiểm chứng vào Sản phẩm, Sản phẩm thành bài tập cho Đào tạo, kỹ sư và sinh viên quay lại tham gia đề tài tiếp theo.'))
     body += section(head('Giá trị Lab theo đuổi') + cards([
         ('', 'Sáng tạo', 'Đề xuất phương pháp mới có cơ sở toán học, không dừng ở việc dùng lại công cụ có sẵn.', None, None),

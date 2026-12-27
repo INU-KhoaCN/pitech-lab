@@ -9,14 +9,21 @@ LAB_ADDR = '14 Phố Pháo Đài Láng, Hà Nội, phòng 502'
 SITE_URL = 'https://inu-khoacn.github.io/pitech-lab/'
 VERSION = '9'
 
-COURSES = [
-    ('khoa-hoc-toan.html', 'Ngôn ngữ Toán học cho AI'),
-    ('khoa-hoc-phan-tich-du-lieu.html', 'Phân tích dữ liệu chuyên sâu'),
-    ('khoa-hoc-hoc-may.html', 'Học máy, Học sâu và LLM'),
-    ('khoa-hoc-ai-thuc-chien.html', 'AI thực chiến cho người đi làm'),
-    ('khoa-hoc-ky-su-ai.html', 'Kỹ sư AI: Agent, AgentOps, WebAI'),
-    ('khoa-hoc-agentic-ai.html', 'Agentic AI và Hệ đa tác tử'),
-]
+from courses import COURSES as _KHOA, GROUPS as NHOM_KHOA
+COURSES = [(c['slug'], c['short']) for c in _KHOA]
+# Biểu tượng gây chú ý cho nhóm học thuật
+ICON_HOC_THUAT = ('<span class="ic-hoc-thuat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 8-4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+                  '<path d="M6 11.2V15c0 1.6 2.7 3 6 3s6-1.4 6-3v-3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+                  '<path d="M19.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg></span>')
+
+
+def _khoa_menu():
+    m = [('khoa-hoc.html', 'Tất cả khóa học', '')]
+    for g, ten, _ in NHOM_KHOA:
+        m.append((None, ten, g))
+        m += [(c['slug'], c['short'], '') for c in _KHOA if c['group'] == g]
+    return m
+
 
 NAV = [
     ('home', 'Trang chủ', 'index.html', None),
@@ -27,7 +34,7 @@ NAV = [
         ('poseai.html', 'PoseAI', 'Phân tích tư thế vận động'),
         ('face-recognition.html', 'Điểm danh bằng khuôn mặt', 'Nhận diện và báo cáo'),
     ]),
-    ('courses', 'Khóa học', None, [('khoa-hoc.html', 'Tất cả khóa học', '')] + [(h, t, '') for h, t in COURSES]),
+    ('courses', 'Khóa học', None, _khoa_menu()),
     ('activity', 'Công bố', 'hoat-dong.html', None),
     ('team', 'Đội ngũ', 'team.html', None),
     ('about', 'Về Lab', None, [
@@ -74,7 +81,23 @@ def nav_html(current):
             aria = ' aria-current="page"' if key == current else ''
             items.append(f'<li class="nav-item{cur}"><a href="{href}"{aria}>{label}</a></li>')
             continue
-        links = ''.join(f'<li><a href="{h}">{e(t)}{f"<small>{e(s)}</small>" if s else ""}</a></li>' for h, t, s in sub)
+        lk = lambda h, t, s: f'<li><a href="{h}">{e(t)}{f"<small>{e(s)}</small>" if s else ""}</a></li>'
+        if any(h is None for h, _, _ in sub):
+            # menu chia nhóm: mỗi nhóm một cột
+            dau, nhom = [], []
+            for h, t, s in sub:
+                if h is None:
+                    nhom.append([t, s, []])
+                elif nhom:
+                    nhom[-1][2].append((h, t, ''))
+                else:
+                    dau.append((h, t, s))
+            cot = ''.join(f'<li class="submenu-col submenu-col--{g}"><p class="submenu-group">' + (ICON_HOC_THUAT if g == 'hoc-thuat' else '') +
+                          f'<span>{e(t)}</span></p><ul>' + ''.join(lk(*x) for x in ds) + '</ul></li>' for t, g, ds in nhom)
+            items.append(f'<li class="nav-item{cur}"><button class="nav-link" type="button" aria-expanded="false">{label}{ICON["chev"]}</button>'
+                         f'<ul class="submenu submenu--nhom">' + ''.join(lk(*x) for x in dau).replace('<li>', '<li class="submenu-all">', 1) + cot + '</ul></li>')
+            continue
+        links = ''.join(lk(h, t, s) for h, t, s in sub)
         items.append(f'<li class="nav-item{cur}"><button class="nav-link" type="button" aria-expanded="false">{label}{ICON["chev"]}</button>'
                      f'<ul class="submenu">{links}</ul></li>')
     return ('<nav class="nav" id="nav" aria-label="Menu chính"><ul>' + ''.join(items) +
@@ -91,7 +114,8 @@ def header(current):
 
 
 def footer():
-    course_links = ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in COURSES)
+    course_links = ''.join(f'<li class="foot-group">{e(ten)}</li>' + ''.join(f'<li><a href="{c["slug"]}">{e(c["short"])}</a></li>' for c in _KHOA if c['group'] == g)
+                           for g, ten, _ in NHOM_KHOA)
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
   <div>

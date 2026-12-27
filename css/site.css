@@ -584,3 +584,50 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .timeline .cb-video figcaption { margin-top: 8px; font-size: .88rem; color: var(--muted); }
 .timeline .type--phan-bien { color: #3f5f78; background: #e6eef5; }
 [data-theme="dark"] .timeline .type--phan-bien { color: #b5cde0; background: rgba(181,205,224,.12); }
+
+/* ---------- Menu khóa học chia nhóm ---------- */
+.submenu--nhom { min-width: 0; width: min(880px, calc(100vw - 48px)); left: 50%; transform: translateX(-50%); }
+.nav-item.open > .submenu--nhom { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: 4px 12px; }
+.submenu--nhom .submenu-all { grid-column: 1 / -1; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.submenu--nhom ul { list-style: none; margin: 0; padding: 0; }
+.submenu-col { padding: 6px 4px; }
+.submenu-col--hoc-thuat { background: linear-gradient(180deg, rgba(242,169,59,.10), rgba(242,169,59,0) 70%); border-radius: 12px; }
+.submenu-group { display: flex; align-items: center; gap: 8px; margin: 4px 12px 6px; font-size: .78rem; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.submenu-col--hoc-thuat .submenu-group { color: #a86a10; }
+[data-theme="dark"] .submenu-col--hoc-thuat .submenu-group { color: #f6c46a; }
+
+/* Biểu tượng gây chú ý cho nhóm học thuật */
+.ic-hoc-thuat { position: relative; flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: #fff4e0; color: #b8730c; box-shadow: 0 0 0 1px rgba(242,169,59,.45); }
+.ic-hoc-thuat svg { width: 19px; height: 19px; }
+.ic-hoc-thuat::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; box-shadow: 0 0 0 0 rgba(242,169,59,.55); }
+[data-theme="dark"] .ic-hoc-thuat { background: rgba(246,196,106,.14); color: #f6c46a; }
+@media (prefers-reduced-motion: no-preference) {
+  .ic-hoc-thuat::after { animation: ic-nhip 2.4s ease-out infinite; }
+  .ic-hoc-thuat svg path:last-child { transform-origin: 19.5px 4.5px; animation: ic-lap 2.4s ease-in-out infinite; }
+}
+@keyframes ic-nhip { 0% { box-shadow: 0 0 0 0 rgba(242,169,59,.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(242,169,59,0); } }
+@keyframes ic-lap { 0%, 60%, 100% { transform: scale(1); opacity: 1; } 30% { transform: scale(1.5); opacity: .55; } }
+
+/* Nhóm khóa học trên trang */
+.nhom-khoa + .nhom-khoa { margin-top: clamp(40px, 6vw, 64px); }
+.nhom-khoa-dau { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+.nhom-khoa-dau h2, .nhom-khoa-dau h3 { margin: 0 0 4px; }
+.nhom-khoa-dau p { margin: 0; max-width: 70ch; }
+.nhom-khoa-dau .ic-hoc-thuat { width: 44px; height: 44px; margin-top: 2px; }
+.nhom-khoa-dau .ic-hoc-thuat svg { width: 26px; height: 26px; }
+.nhom-khoa-so { margin-left: auto; flex: none; font-size: .85rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.nhom-khoa--hoc-thuat .course-card { border-top: 3px solid #f2a93b; }
+.site-footer .foot-group { margin: 14px 0 6px; font-size: .78rem; font-weight: 700; color: #f6c46a; }
+.site-footer .foot-group:first-child { margin-top: 0; }
+
+@media (max-width: 1120px) {
+  .submenu--nhom { width: auto; transform: none; left: auto; }
+  .nav-item.open > .submenu--nhom { display: block; }
+  .submenu-col { padding: 4px 0; }
+  .submenu-group { margin: 10px 8px 2px; }
+}
+@media (max-width: 640px) { .nhom-khoa-so { display: none; } }
+.submenu--nhom a { white-space: normal; }
+.nav-item.open > .submenu--nhom { grid-template-columns: 1.35fr 1fr 1fr; }
+@media (max-width: 1120px) { .submenu a { white-space: normal; } }
