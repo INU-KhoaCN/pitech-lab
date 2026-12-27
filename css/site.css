@@ -747,3 +747,10 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 }
 @media (min-width: 1500px) { .nav > ul { gap: 12px; } }
 @media (min-width: 1700px) { .nav > ul { gap: 22px; } .site-header .wrap { max-width: 1620px; } }
+/* Cách A (thêm vào cách C): vạch ngăn mảnh ở giữa khoảng trống giữa hai mục, chỉ trên máy tính */
+@media (min-width: 1024px) {
+  .nav > ul { --g: 22px; gap: var(--g); }
+  .nav > ul > li + li:not(:last-child)::before { content: ""; position: absolute; left: calc(var(--g) / -2 - .5px); top: 50%; width: 1px; height: 18px; transform: translateY(-50%); background: var(--line-strong); pointer-events: none; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) { .nav > ul { --g: 10px; } }
+@media (min-width: 1500px) and (max-width: 1699px) { .nav > ul { --g: 12px; } }
