@@ -669,3 +669,15 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
   .site-header .wrap.bar { gap: 14px; }
 }
 .nav button.nav-link svg { flex-shrink: 0; width: 14px; height: 14px; }
+
+/* ---------- Cỡ chữ trên máy tính ----------
+   Toàn bộ cỡ chữ dùng rem, nên tăng cỡ gốc là mọi chữ lớn theo tỉ lệ.
+   Thanh menu giữ cỡ px để vẫn nằm gọn một hàng. */
+@media (min-width: 1024px) { html { font-size: 106.25%; } }          /* 17px */
+@media (min-width: 1600px) { html { font-size: 112.5%; } :root { --wrap: 1280px; } }  /* 18px */
+@media (min-width: 1361px) {
+  .nav a, .nav button.nav-link { font-size: 15.2px; }
+  .brand { font-size: 19px; }
+  .brand small { font-size: 12px; }
+  .site-header .btn-sm { font-size: 15px; }
+}
