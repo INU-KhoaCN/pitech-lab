@@ -231,7 +231,7 @@ NAM_MOI_TU, NAM_MOI_DEN = '2026-12-24', '2027-01-16'
 
 def nam_moi_bar():
     return (f'<div class="nm-bar" data-tu="{NAM_MOI_TU}" data-den="{NAM_MOI_DEN}" hidden><div class="wrap nm-bar-in">'
-            '<p><strong>Chúc mừng năm mới 2027</strong><span> · Pitech Lab cảm ơn mọi người đã đồng hành trong năm 2026.</span></p>'
+            '<p><strong>Chúc mừng năm mới 2027</strong><span>Pitech Lab cảm ơn mọi người đã đồng hành trong năm 2026.</span></p>'
             '<a href="#nam-2026">Xem Pitech Lab năm 2026</a>'
             f'<button class="icon-btn nm-dong" type="button" aria-label="Đóng lời chúc">{ICON["close"]}</button></div></div>')
 
