@@ -301,7 +301,7 @@
     ctx.fillStyle = 'rgba(0,0,0,.28)';
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
-    if (--cho <= 0) { ban(); cho = 28 + Math.floor(Math.random() * 26); }
+    if (--cho <= 0) { ban(); cho = (giam ? 70 : 28) + Math.floor(Math.random() * 26); }
     phao = phao.filter((p) => {
       p.y += p.vy; p.vy *= 0.985;
       ctx.fillStyle = p.mau; ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, 7); ctx.fill();
@@ -319,13 +319,7 @@
   const vong = () => { tr = 0; if (!document.hidden && cv.offsetParent) ve(); tr = requestAnimationFrame(vong); };
   const batDau = () => {
     doKich();
-    if (giam) { // Người xem chọn giảm chuyển động: vẽ một bông pháo đứng yên
-      no({ x: W * 0.45, y: H * 0.45, mau: MAU[0] });
-      for (let k = 0; k < 14; k++) { hat.forEach((h) => { h.x += h.vx; h.y += h.vy; h.vx *= 0.96; h.vy *= 0.96; }); }
-      ctx.globalCompositeOperation = 'lighter';
-      hat.forEach((h) => { ctx.fillStyle = h.mau; ctx.beginPath(); ctx.arc(h.x, h.y, 1.3, 0, 7); ctx.fill(); });
-      return;
-    }
+    // Máy bật giảm chuyển động (Windows hay tắt sẵn): vẫn chạy nhưng thưa và chậm hơn; người xem có thể đóng thanh chúc mừng
     ban(); tr = requestAnimationFrame(vong);
   };
   const bar = cv.closest('.nm-bar');
