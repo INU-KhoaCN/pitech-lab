@@ -764,3 +764,25 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .nm-loi-chuc p { font-size: 1.6rem; line-height: 1.45; }
 .nm-loi-chuc footer { font-size: 1.5rem; text-align: right; }
 .nm-bar-in p span { font-family: "Dancing Script", "Be Vietnam Pro", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.1; color: #eaf7f3; letter-spacing: 0; }
+/* Pháo hoa nhỏ cạnh lời chúc năm mới */
+.nm-bar-in .nm-phao { display: block; flex: none; margin: -10px auto -10px 4px; }
+.nm-phao svg { display: block; overflow: visible; width: 96px; height: 60px; }
+.nm-phao .ph-vet { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .nm-phao .ph { animation: nm-no 2.4s ease-out infinite; opacity: 0; }
+  .nm-phao .ph2 { animation-delay: .7s; }
+  .nm-phao .ph3 { animation-delay: 1.4s; }
+  .nm-phao .ph-vet { animation: nm-bay 2.4s ease-in infinite; }
+  @keyframes nm-no { 0%, 18% { transform: scale(.15); opacity: 0; } 26% { opacity: 1; } 60% { transform: scale(1); opacity: .9; } 85%, 100% { transform: scale(1.12); opacity: 0; } }
+  @keyframes nm-bay { 0% { opacity: 0; stroke-dashoffset: 0; } 4% { opacity: .9; } 18% { opacity: 0; stroke-dashoffset: -24; } 100% { opacity: 0; } }
+}
+@media (max-width: 640px) { .nm-bar-in .nm-phao { margin: -8px auto -8px 0; } .nm-phao svg { width: 70px; height: 44px; } }
+.nm-bar-in > p { flex: 0 1 auto; }
+@media (min-width: 641px) {
+  .nm-bar-in { flex-wrap: nowrap; }
+  .nm-bar-in > p { display: block; }
+  .nm-bar-in > p strong, .nm-bar-in > p span { display: block; }
+  .nm-bar-in > p strong { margin: 0 0 2px; }
+}
+.nm-bar-in > a { white-space: nowrap; flex: none; } .nm-bar-in > .nm-dong { flex: none; }
+@media (min-width: 641px) { .nm-bar-in { gap: 12px 14px; } .nm-bar-in > p strong { white-space: nowrap; } }
