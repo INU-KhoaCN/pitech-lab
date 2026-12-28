@@ -269,3 +269,67 @@
   new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(canvas);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 })();
+
+// Pháo hoa nhỏ cạnh lời chúc năm mới: pháo bay lên, nổ thành hạt rơi theo trọng lực rồi mờ dần
+(() => {
+  const cv = document.querySelector('.nm-phao canvas');
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const MAU = ['#f6c46a', '#ffe1a0', '#7fe0c8', '#ff9e7a', '#ffffff'];
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, phao = [], hat = [], cho = 0, tr = 0;
+  const doKich = () => {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const ban = () => {
+    const x = W * (0.2 + Math.random() * 0.6);
+    phao.push({ x, y: H + 2, vy: -(H * 0.045 + Math.random() * H * 0.012), dinh: H * (0.34 + Math.random() * 0.22),
+                mau: MAU[Math.floor(Math.random() * 4)] });
+  };
+  const no = (p) => {
+    const n = 26 + Math.floor(Math.random() * 12), v = H * 0.024;
+    for (let i = 0; i < n; i++) {
+      const g = (Math.PI * 2 * i) / n + Math.random() * 0.2, t = v * (0.6 + Math.random() * 0.5);
+      hat.push({ x: p.x, y: p.y, vx: Math.cos(g) * t, vy: Math.sin(g) * t, song: 1, mau: Math.random() < 0.25 ? '#ffffff' : p.mau });
+    }
+  };
+  const ve = () => {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,.28)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    if (--cho <= 0) { ban(); cho = 28 + Math.floor(Math.random() * 26); }
+    phao = phao.filter((p) => {
+      p.y += p.vy; p.vy *= 0.985;
+      ctx.fillStyle = p.mau; ctx.beginPath(); ctx.arc(p.x, p.y, 1.4, 0, 7); ctx.fill();
+      if (p.y <= p.dinh) { no(p); return false; }
+      return true;
+    });
+    hat = hat.filter((h) => {
+      h.x += h.vx; h.y += h.vy; h.vx *= 0.96; h.vy = h.vy * 0.96 + 0.035; h.song -= 0.016;
+      if (h.song <= 0) return false;
+      ctx.globalAlpha = h.song; ctx.fillStyle = h.mau;
+      ctx.beginPath(); ctx.arc(h.x, h.y, 1.3, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      return true;
+    });
+  };
+  const vong = () => { tr = 0; if (!document.hidden && cv.offsetParent) ve(); tr = requestAnimationFrame(vong); };
+  const batDau = () => {
+    doKich();
+    if (giam) { // Người xem chọn giảm chuyển động: vẽ một bông pháo đứng yên
+      no({ x: W * 0.45, y: H * 0.45, mau: MAU[0] });
+      for (let k = 0; k < 14; k++) { hat.forEach((h) => { h.x += h.vx; h.y += h.vy; h.vx *= 0.96; h.vy *= 0.96; }); }
+      ctx.globalCompositeOperation = 'lighter';
+      hat.forEach((h) => { ctx.fillStyle = h.mau; ctx.beginPath(); ctx.arc(h.x, h.y, 1.3, 0, 7); ctx.fill(); });
+      return;
+    }
+    ban(); tr = requestAnimationFrame(vong);
+  };
+  const bar = cv.closest('.nm-bar');
+  const thu = () => { if (bar && bar.hidden) return setTimeout(thu, 400); batDau(); };
+  thu();
+  addEventListener('resize', () => doKich());
+})();
