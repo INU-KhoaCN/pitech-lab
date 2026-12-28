@@ -777,3 +777,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 }
 .nm-bar-in > a { white-space: nowrap; flex: none; } .nm-bar-in > .nm-dong { flex: none; }
 @media (min-width: 641px) { .nm-bar-in { gap: 12px 14px; } .nm-bar-in > p strong { white-space: nowrap; } }
+/* Đoạn giới thiệu trang chủ: thuật ngữ đậm, tên sản phẩm màu xanh và bấm được */
+.lead-noi b { font-weight: 600; color: var(--ink); }
+.lead-noi a.sp { color: var(--cobalt); font-weight: 700; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cobalt) 35%, transparent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.lead-noi a.sp:hover { text-decoration-color: var(--cobalt); }
