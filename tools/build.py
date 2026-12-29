@@ -126,9 +126,10 @@ def field_of(title):
 
 
 TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('phan-bien', 'Đang phản biện'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
-SLIDE_CONG_BO = {'Hedge-algebra linguistic risk triage': ('assets/slide/ha-bir-slide.pdf', 'assets/img/ha-bir-slide-bia.webp', 149, '2,6 MB')}
+SLIDE_CONG_BO = {}
 
-VIDEO_CONG_BO = {'Towards Open-Set Dermatology': ('drive:1m-aNRbLWC-aVyf5duuEAp6E-rGqT4zlD', '', 'Video trình bày bài báo tại hội nghị CSA 2026.'),
+VIDEO_CONG_BO = {'Hedge-algebra linguistic risk triage': ('assets/video/ha-bir.mp4', 'assets/img/ha-bir-slide-bia.webp', 'Video giới thiệu HA-BIR (7 phút 27 giây): từ báo cáo tài chính của một doanh nghiệp ví dụ đến đại số gia tử, luật ngôn ngữ, định lý chứng nhận và kết quả.'),
+                 'Towards Open-Set Dermatology': ('drive:1m-aNRbLWC-aVyf5duuEAp6E-rGqT4zlD', '', 'Video trình bày bài báo tại hội nghị CSA 2026.'),
                  'Certified Top-K Search': ('assets/video/amqb.mp4', 'assets/img/amqb-poster.webp', 'Video giới thiệu AMQB (21 giây): trả về đúng Top-K như quét toàn bộ, sai số mỗi khoảng cách không quá 1/[4m(m+1)], chạy trên một chỉ mục tích trong có sẵn (FAISS, Milvus), tối đa T + 2 lần tìm; hình lấy từ bản thảo.'),
                  'Learning Linear Fusion Weights': ('assets/video/gal-omr.mp4', 'assets/img/gal-omr-poster.webp', 'Video giới thiệu GAL–OMR (27 giây): bài toán đặc trưng đông cứng, hai lớp GAL và OMR, tìm kiếm bằng một chỉ mục vector, kết quả mAP@10 trên DermNet, ROCOv2, SCIN và ví dụ Top-5; hình lấy từ bản thảo.')}
 TRANG_THAI_TEN = dict(TRANG_THAI)
