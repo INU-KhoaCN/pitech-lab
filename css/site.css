@@ -781,3 +781,11 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .lead-noi b { font-weight: 600; color: var(--ink); }
 .lead-noi a.sp { color: var(--cobalt); font-weight: 700; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cobalt) 35%, transparent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .lead-noi a.sp:hover { text-decoration-color: var(--cobalt); }
+/* Slide PDF đính kèm một công bố */
+.cb-slide { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 18px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.cb-slide-bia img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.cb-slide-bia:hover img { border-color: var(--cobalt); }
+.cb-slide-chu { display: grid; gap: 6px; }
+.cb-slide-chu > span { color: var(--muted); font-size: .92rem; }
+.cb-slide-nut { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+@media (max-width: 640px) { .cb-slide { grid-template-columns: 1fr; } }

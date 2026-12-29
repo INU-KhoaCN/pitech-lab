@@ -69,6 +69,7 @@ ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026, giải Best Paper Award. Phạm Thị Ngọc, Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'Hội nghị ICMEET-2026, giải Best Paper Award. Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
+    ('2026', 'cong-bo', 'Công bố', 'Hedge-algebra linguistic risk triage with budgeted information refinement for financial decision support', 'Bản thảo (preprint) trên ResearchGate, 12/2026. Lớp hỗ trợ quyết định đặt trên các điểm rủi ro tài chính có sẵn: diễn đạt điểm thành các hạng từ ngôn ngữ có thứ tự của đại số gia tử, mỗi hạng ứng với một khoảng số; chọn hành động theo quy tắc minimax dưới ngưỡng chi phí và chứng nhận mức sai lệch tối đa so với chính sách dùng điểm số; phân bổ một ngân sách nhỏ yêu cầu thêm thông tin (xem điểm chính xác hoặc tinh chỉnh hạng từ thêm một bậc). Thử nghiệm trên dữ liệu doanh nghiệp Mỹ, Việt Nam và dữ liệu mô phỏng. Ngô Hoàng Huy, Ngô Mai Bảo Khanh, Đặng Quốc Hữu, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Công Tuấn, Trần Thị Nhung.', 'https://www.researchgate.net/publication/419451118_Hedge-algebra_linguistic_risk_triage_with_budgeted_information_refinement_for_financial_decision_support', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Certified Top-K Search for Weighted Sums of Mahalanobis Distances with One Inner-Product Index', 'Bản thảo (preprint) trên ResearchGate, 12/2026. Tìm đúng K ảnh gần nhất cho điểm hợp nhất nhiều đặc trưng (tổng có trọng số của các khoảng cách Mahalanobis) chỉ bằng một chỉ mục tích trong, có chứng minh kết quả trùng với quét toàn bộ; thử nghiệm trên dữ liệu mô phỏng và bộ ảnh da liễu. Ngô Nguyên Khôi, Ngô Hoàng Huy, Phạm Thị Ngọc, Nguyễn Thanh Ý.', 'https://www.researchgate.net/publication/419336930_Certified_Top-K_Search_for_Weighted_Sums_of_Mahalanobis_Distances_with_One_Inner-Product_Index', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026. Phương pháp GAL–OMR: học hình học trong từng đặc trưng (GAL) rồi hợp nhất các đặc trưng bằng trọng số tuyến tính (OMR). Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
@@ -113,7 +114,7 @@ FIELD_OF = [
     ('Consensus-Driven Group Recommendation', 'grs'), ('Jaccard-Integrated Collaborative', 'grs'),
     ('Evaluating Open-Weight Language Models', 'llm'), ('Reliability-Oriented Vietnamese Legal', 'llm'), ('A RabbitMQ-Driven Microservice', 'llm'),
     ('Multichannel Image Contrast', 'ha'), ('Về hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Hai bài về tăng cường độ tương phản', 'ha'),
-    ('Enhancing Remote Sensing Image Contrast', 'ha'),
+    ('Enhancing Remote Sensing Image Contrast', 'ha'), ('Hedge-algebra linguistic risk triage', 'ha'),
 ]
 
 
@@ -125,6 +126,8 @@ def field_of(title):
 
 
 TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('phan-bien', 'Đang phản biện'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
+SLIDE_CONG_BO = {'Hedge-algebra linguistic risk triage': ('assets/slide/ha-bir-slide.pdf', 'assets/img/ha-bir-slide-bia.webp', 149, '2,6 MB')}
+
 VIDEO_CONG_BO = {'Towards Open-Set Dermatology': ('drive:1m-aNRbLWC-aVyf5duuEAp6E-rGqT4zlD', '', 'Video trình bày bài báo tại hội nghị CSA 2026.'),
                  'Certified Top-K Search': ('assets/video/amqb.mp4', 'assets/img/amqb-poster.webp', 'Video giới thiệu AMQB (21 giây): trả về đúng Top-K như quét toàn bộ, sai số mỗi khoảng cách không quá 1/[4m(m+1)], chạy trên một chỉ mục tích trong có sẵn (FAISS, Milvus), tối đa T + 2 lần tìm; hình lấy từ bản thảo.'),
                  'Learning Linear Fusion Weights': ('assets/video/gal-omr.mp4', 'assets/img/gal-omr-poster.webp', 'Video giới thiệu GAL–OMR (27 giây): bài toán đặc trưng đông cứng, hai lớp GAL và OMR, tìm kiếm bằng một chỉ mục vector, kết quả mAP@10 trên DermNet, ROCOv2, SCIN và ví dụ Top-5; hình lấy từ bản thảo.')}
@@ -189,6 +192,14 @@ def activity_list(items, list_id=None, show_type=True):
                      f'<figcaption>{e(vid[2])}</figcaption></figure>')
         else:
             vhtml = ''
+        sl = next((v for k, v in SLIDE_CONG_BO.items() if title.startswith(k)), None)
+        if sl:
+            vhtml += (f'<div class="cb-slide"><a class="cb-slide-bia" href="{sl[0]}" target="_blank" rel="noopener">'
+                      f'<img src="{sl[1]}" alt="Trang bìa slide trình bày bài báo" width="1800" height="1013" loading="lazy"></a>'
+                      f'<div class="cb-slide-chu"><strong>Slide trình bày ({sl[2]} trang)</strong>'
+                      f'<span>Tiếng Việt, đi từ báo cáo tài chính của một doanh nghiệp ví dụ đến đại số gia tử, luật ngôn ngữ, định lý và kết quả.</span>'
+                      f'<span class="cb-slide-nut"><a class="btn btn-primary btn-sm" href="{sl[0]}" target="_blank" rel="noopener">Xem slide</a>'
+                      f'<a class="btn btn-sm" href="{sl[0]}" download>Tải PDF ({sl[3]})</a></span></div></div>')
         neo = f' id="{ma_cb(title)}"' if list_id and typ == 'cong-bo' else ''
         giai = 'best-paper' if 'Best Paper' in body else ''
         lis.append(f'<li{neo} data-type="{typ}" data-field="{fld}" data-status="{tt}" data-year="{nhom_nam(year)}" data-index="{chi_muc(it)}" data-award="{giai}"><time>{year}</time><div>{t}<h3>{e(title)}</h3><p>{e(body)}{link}</p>{vhtml}</div></li>')
