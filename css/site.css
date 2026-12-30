@@ -790,14 +790,5 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 .cb-slide-nut { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 @media (max-width: 640px) { .cb-slide { grid-template-columns: 1fr; } }
 
-/* Căn đều hai bên cho đoạn văn và danh sách nội dung (không áp cho tiêu đề, nút, nhãn, bảng) */
-main p, main li, main dd, main blockquote, main figcaption, .site-footer p {
-  text-align: justify;
-  text-justify: inter-word;
-}
-main .crumbs, main .crumbs *, main .nav *, main .filter *, main .chips li, main .tags li, main .tag, main .type,
-main .actions *, main .hero-facts li, main .luot-xem, main .doi-tuong *, main .bang-khoa *,
-main .submenu *, main .stat *, main .nm-stat *, main .nm-loi-chuc footer, main .cb-slide-nut *,
-main li a.btn, main .timeline time {
-  text-align: left;
-}
+/* Căn đều hai bên: chỉ cho khối chữ đủ rộng (site.js gắn lớp .can-deu), để không giãn chữ ở cột hẹp */
+.can-deu { text-align: justify; text-justify: inter-word; }

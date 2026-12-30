@@ -327,3 +327,23 @@
   thu();
   addEventListener('resize', () => doKich());
 })();
+
+// Căn đều hai bên cho đoạn văn đủ rộng (rộng từ khoảng 26 lần cỡ chữ, tức chừng 55 ký tự trở lên mỗi dòng) và dài từ hai dòng.
+// Cột hẹp (thẻ thông tin, điện thoại) giữ căn trái để không có khoảng trắng lớn giữa hai chữ.
+(() => {
+  const CHON = 'main p, main li, main dd, main blockquote, main figcaption, .site-footer p';
+  const BO = '.crumbs, .nav, .filter, .chips, .tags, .actions, .hero-facts, .luot-xem, .doi-tuong, .bang-khoa, .stat, .nm-stat, .cb-slide-nut, .facts, .course-facts, button, .btn';
+  const ap = () => {
+    document.querySelectorAll(CHON).forEach((el) => {
+      if (el.closest(BO)) { el.classList.remove('can-deu'); return; }
+      const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16;
+      const lh = parseFloat(cs.lineHeight) || fs * 1.5;
+      const rong = el.clientWidth / fs >= 26, dai = el.clientHeight >= lh * 1.8;
+      el.classList.toggle('can-deu', rong && dai);
+    });
+  };
+  let h = 0;
+  addEventListener('resize', () => { clearTimeout(h); h = setTimeout(ap, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ap); else ap();
+  ap();
+})();
