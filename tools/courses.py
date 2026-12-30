@@ -283,7 +283,7 @@ COURSES += [
   dict(
     slug='khoa-hoc-he-goi-y-nhom.html', num='08',
     short='Hệ gợi ý nhóm',
-    title='Hệ gợi ý và gợi ý nhóm: dữ liệu thưa, sở thích động và tổng hợp ý kiến bằng tích phân mờ',
+    title='Hệ gợi ý và gợi ý nhóm: từ lọc cộng tác, học sâu và LLM đến tổng hợp ý kiến bằng tích phân mờ',
     lead=('Hệ gợi ý quyết định phần lớn những gì người dùng thấy trên các nền tảng số: sản phẩm, phim, khóa học, tin tức. '
           'Nhiều quyết định lại được đưa ra bởi một nhóm: chọn phim cho gia đình, điểm du lịch cho nhóm bạn, nhà hàng cho đồng nghiệp. '
           'Khóa học đi từ hệ gợi ý cho từng người (lọc cộng tác, phân rã ma trận, học sâu, đồ thị, gợi ý theo chuỗi và dùng mô hình ngôn ngữ lớn) '
@@ -500,4 +500,4 @@ for _c in COURSES:
     _c['sub'] = SUB_OF.get(_c['num'], '')
     if _c['num'] == '08':
         _c['short'] = 'Hệ gợi ý và gợi ý nhóm'
-        _c['title'] = 'Hệ gợi ý và gợi ý nhóm: dữ liệu thưa, sở thích động và tổng hợp ý kiến bằng tích phân mờ'
+        _c['title'] = 'Hệ gợi ý và gợi ý nhóm: từ lọc cộng tác, học sâu và LLM đến tổng hợp ý kiến bằng tích phân mờ'
