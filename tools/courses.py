@@ -283,72 +283,80 @@ COURSES += [
   dict(
     slug='khoa-hoc-he-goi-y-nhom.html', num='08',
     short='Hệ gợi ý nhóm',
-    title='Hệ gợi ý và gợi ý nhóm: từ lọc cộng tác, học sâu và LLM đến tổng hợp ý kiến bằng tích phân mờ',
-    lead=('Hệ gợi ý quyết định phần lớn những gì người dùng thấy trên các nền tảng số: sản phẩm, phim, khóa học, tin tức. '
-          'Nhiều quyết định lại được đưa ra bởi một nhóm: chọn phim cho gia đình, điểm du lịch cho nhóm bạn, nhà hàng cho đồng nghiệp. '
-          'Khóa học đi từ hệ gợi ý cho từng người (lọc cộng tác, phân rã ma trận, học sâu, đồ thị, gợi ý theo chuỗi và dùng mô hình ngôn ngữ lớn) '
-          'đến gợi ý cho cả nhóm khi dữ liệu đánh giá rất thưa, sở thích thay đổi theo thời gian và ý kiến các thành viên xung đột nhau. '
-          'Bên cạnh độ chính xác, học viên học cách đo và cân bằng độ đa dạng, công bằng, đồng thuận, khả năng giải thích và quyền riêng tư; '
-          'các phương pháp của nhóm nghiên cứu Lab (độ đo GEAS, khung GEASF, tích phân mờ Choquet) được dùng làm ví dụ nghiên cứu xuyên suốt.'),
-    card='Lọc cộng tác, phân rã ma trận, học sâu và đồ thị, gợi ý theo chuỗi, LLM; độ đo trên dữ liệu thưa, tổng hợp nhóm bằng Borda và tích phân Choquet; đánh giá công bằng, đồng thuận, giải thích.',
+    title='Hệ gợi ý và gợi ý nhóm: các loại bài toán, mô hình, đánh giá và gợi ý cho nhiều người',
+    lead=('Hệ gợi ý quyết định phần lớn những gì người dùng thấy trên các nền tảng số: sản phẩm, phim, bài hát, khóa học, tin tức, việc làm, điểm đến. '
+          'Đằng sau đó là nhiều bài toán khác nhau: dự đoán điểm từ đánh giá tường minh hay xếp hạng từ lượt nhấp, lượt mua; gợi ý món tiếp theo trong một phiên; '
+          'dự đoán xác suất nhấp quảng cáo; gợi ý theo ngữ cảnh, địa điểm; gợi ý hai chiều như việc làm, kết bạn; gợi ý cho cả một nhóm người. '
+          'Khóa học phân loại các bài toán này theo loại phản hồi, mục tiêu đầu ra, đối tượng nhận gợi ý và dữ liệu sẵn có, '
+          'rồi đi qua các họ mô hình chính: lọc cộng tác, phân rã ma trận, học sâu, đồ thị, mô hình chuỗi, học tăng cường và mô hình ngôn ngữ lớn. '
+          'Phần gợi ý nhóm dùng các kết quả của nhóm nghiên cứu Lab (độ đo GEAS, khung GEASF, tích phân mờ Choquet) làm ví dụ nghiên cứu.'),
+    card='Phân loại bài toán gợi ý (tường minh, ẩn, theo chuỗi, theo ngữ cảnh, hai chiều, nhóm); lọc cộng tác, phân rã ma trận, học sâu, đồ thị, LLM; đánh giá độ chính xác, đa dạng, công bằng.',
     audience='Học viên cao học, nghiên cứu sinh, giảng viên và kỹ sư dữ liệu làm hệ gợi ý hoặc ra quyết định nhóm',
-    facts=[('Cấu trúc', '7 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
-           ('Đánh giá', 'Đồ án hệ gợi ý hoặc gợi ý nhóm trên dữ liệu mở, viết thành báo cáo dạng bài báo'), ('Học trước', 'Khóa 01 và Khóa 12; nên học Khóa 03')],
-    why=[('Từ cá nhân đến nhóm', 'Nắm các họ mô hình gợi ý chính, từ k-NN và phân rã ma trận đến học sâu, đồ thị, gợi ý theo chuỗi và LLM, rồi mở rộng sang bài toán cho nhiều người cùng lúc.'),
-         ('Dữ liệu khó', 'Dữ liệu thưa, người dùng mới, sở thích thay đổi theo thời gian, sai lệch do độ phổ biến. Học cách đo tương đồng có tính đến lượng bằng chứng và cách mô hình hóa sở thích động.'),
-         ('Quyết định có trách nhiệm', 'Tổng hợp ý kiến nhóm bằng độ đo mờ và tích phân Choquet; đo công bằng, đồng thuận, độ đa dạng; giải thích được gợi ý và bảo vệ quyền riêng tư.')],
+    facts=[('Cấu trúc', '8 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
+           ('Đánh giá', 'Đồ án một bài toán gợi ý tự chọn trên dữ liệu mở, viết thành báo cáo dạng bài báo'), ('Học trước', 'Khóa 01 và Khóa 12; nên học Khóa 03')],
+    why=[('Nhận diện đúng bài toán', 'Phân biệt phản hồi tường minh và ẩn, dự đoán điểm và xếp hạng, gợi ý tĩnh và theo chuỗi, cho một người, hai phía hay cả nhóm; từ đó chọn đúng dữ liệu, mô hình và độ đo đánh giá.'),
+         ('Các họ mô hình chính', 'Lọc nội dung, lọc cộng tác, phân rã ma trận, học sâu, đồ thị, mô hình chuỗi, bandit và học tăng cường, LLM; biết điểm mạnh, giới hạn và chi phí của từng họ.'),
+         ('Gợi ý có trách nhiệm', 'Không chỉ chính xác: đa dạng, công bằng giữa người dùng và nhà cung cấp, đồng thuận trong nhóm, giải thích được và bảo vệ quyền riêng tư.')],
     modules=[
-      ('Học phần 1. Nền tảng hệ gợi ý', '', [
-        'Bài toán gợi ý và vai trò trong thương mại điện tử, giải trí, giáo dục, du lịch, dịch vụ công',
-        'Phản hồi tường minh (điểm đánh giá) và phản hồi ẩn (lượt xem, lượt mua); ma trận người dùng – sản phẩm; dự đoán điểm và xếp hạng',
-        'Lọc theo nội dung, lọc cộng tác theo người dùng và theo sản phẩm (k-NN), hệ gợi ý lai',
-        'Độ thưa, người dùng mới và sản phẩm mới (cold-start); chuẩn hóa ma trận đánh giá, hiệu chỉnh sai lệch theo người dùng và sản phẩm',
-        'Bộ dữ liệu mở: MovieLens, FilmTrust, Amazon Reviews, Yelp, Goodreads; cách chia tập theo ngẫu nhiên và theo thời gian',
+      ('Học phần 1. Bài toán gợi ý và cách phân loại', '', [
+        'Vai trò của hệ gợi ý: thương mại điện tử, phim nhạc, tin tức, giáo dục, tuyển dụng, du lịch, quảng cáo, dịch vụ công',
+        'Theo loại phản hồi: tường minh (điểm sao, thích/không thích), ẩn (nhấp, xem, mua, thời gian xem), kết hợp; phản hồi âm và dữ liệu chỉ có lớp dương',
+        'Theo đầu ra: dự đoán điểm, gợi ý Top-N, xếp hạng, dự đoán xác suất nhấp (CTR), gợi ý món tiếp theo, gợi ý gói sản phẩm',
+        'Theo đối tượng nhận: một người, một nhóm, hai phía (việc làm, kết bạn), nhiều bên liên quan (người dùng, người bán, nền tảng)',
+        'Theo dữ liệu và ngữ cảnh: nội dung, đồ thị xã hội và tin cậy, đồ thị tri thức, đa phương thức (ảnh, văn bản), thời gian, địa điểm, phiên làm việc, nhiều miền',
+        'Theo cách vận hành: ngoại tuyến theo lô, trực tuyến theo luồng, tương tác qua hội thoại; khởi đầu lạnh với người dùng mới và sản phẩm mới',
       ]),
-      ('Học phần 2. Độ đo tương đồng trên dữ liệu thưa', '', [
-        'Cosine, Pearson, Jaccard, Mean Squared Difference và vì sao chúng kém tin cậy khi số sản phẩm chấm chung quá ít',
-        'Hệ số co theo số bằng chứng, độ đo kết hợp Jaccard (TAJ), độ đo có tính đến bất định (UASim), độ đo dựa trên mạng tin cậy',
-        'Độ đo GEAS của Lab: kết hợp thành phần hình học của hai vector đánh giá với mức tin cậy theo lượng bằng chứng quan sát',
-        'Thực hành: so sánh MAE, RMSE của các độ đo trên MovieLens ở nhiều mức độ thưa',
+      ('Học phần 2. Phương pháp nền tảng', '', [
+        'Lọc theo nội dung: biểu diễn sản phẩm, hồ sơ người dùng, TF-IDF và vector nhúng',
+        'Lọc cộng tác theo người dùng và theo sản phẩm (k-NN); chuẩn hóa ma trận đánh giá, hiệu chỉnh sai lệch',
+        'Độ đo tương đồng: cosine, Pearson, Jaccard, MSD; hệ số co theo số bằng chứng; độ đo cho dữ liệu rất thưa như TAJ, UASim và GEAS của Lab',
+        'Hệ gợi ý lai, hệ dựa trên luật và dựa trên tri thức; luật kết hợp (người mua A thường mua B)',
+        'Xử lý khởi đầu lạnh: hỏi sở thích ban đầu, dùng thông tin nội dung, gợi ý theo độ phổ biến có kiểm soát',
       ]),
-      ('Học phần 3. Phân rã ma trận, học sâu và đồ thị', '', [
-        'Phân rã ma trận: SVD, SVD++, ALS, NMF; điều chuẩn và chọn số chiều ẩn',
-        'Học xếp hạng từ phản hồi ẩn: BPR, hàm mất mát theo cặp và theo danh sách, lấy mẫu âm',
+      ('Học phần 3. Phân rã ma trận và học từ phản hồi ẩn', '', [
+        'Phân rã ma trận cho phản hồi tường minh: SVD, SVD++, NMF, phân rã có thông tin thời gian',
+        'Phản hồi ẩn: mức tin cậy theo số lần tương tác, ALS cho phản hồi ẩn, lấy mẫu âm',
+        'Học xếp hạng: BPR, hàm mất mát theo điểm, theo cặp và theo danh sách',
+        'Máy phân rã (Factorization Machines) để đưa thêm đặc trưng người dùng, sản phẩm, ngữ cảnh',
+      ]),
+      ('Học phần 4. Học sâu, đồ thị và đa phương thức', '', [
         'Lọc cộng tác bằng mạng nơ-ron (NCF), autoencoder, mô hình hai tháp (two-tower) cho truy xuất ứng viên quy mô lớn',
-        'Gợi ý trên đồ thị người dùng – sản phẩm: lan truyền trên đồ thị, LightGCN; đồ thị tri thức và đồ thị xã hội',
-        'Kiến trúc hai giai đoạn trong hệ thống thực: truy xuất ứng viên bằng chỉ mục vector, rồi xếp hạng lại',
+        'Dự đoán xác suất nhấp: Wide & Deep, DeepFM, DCN; đặc trưng thưa và nhúng',
+        'Gợi ý trên đồ thị người dùng – sản phẩm: LightGCN; đồ thị tri thức; đồ thị xã hội và mạng tin cậy',
+        'Đa phương thức: dùng ảnh, văn bản, âm thanh của sản phẩm; liên hệ với truy vấn ảnh theo nội dung (Khóa 07)',
+        'Kiến trúc hệ thống thực: truy xuất ứng viên bằng chỉ mục vector, xếp hạng, xếp hạng lại theo nhiều mục tiêu',
       ]),
-      ('Học phần 4. Gợi ý theo chuỗi, ngữ cảnh và mô hình ngôn ngữ lớn', '', [
-        'Sở thích thay đổi theo thời gian: hàm suy giảm, cửa sổ trượt, mô hình chuỗi GRU4Rec, SASRec, BERT4Rec',
-        'Gợi ý theo ngữ cảnh (thời gian, địa điểm, thiết bị) và theo phiên làm việc',
-        'Học biểu diễn trạng thái người dùng và dự báo xu hướng: ý tưởng mô hình thế giới (World Model) và JEPA',
-        'Mô hình ngôn ngữ lớn cho gợi ý: biểu diễn sản phẩm bằng văn bản, gợi ý hội thoại, LLM sinh lời giải thích và mô phỏng người dùng',
+      ('Học phần 5. Gợi ý theo chuỗi, ngữ cảnh và tương tác', '', [
+        'Sở thích thay đổi theo thời gian: hàm suy giảm, cửa sổ trượt; mô hình chuỗi GRU4Rec, SASRec, BERT4Rec',
+        'Gợi ý theo phiên khi không biết người dùng là ai; gợi ý theo ngữ cảnh và theo địa điểm (POI)',
+        'Gợi ý nhiều miền (cross-domain) và chuyển giao tri thức giữa các miền',
+        'Cân bằng khai thác và khám phá: multi-armed bandit, contextual bandit; học tăng cường cho lợi ích dài hạn',
+        'Mô hình ngôn ngữ lớn cho gợi ý: gợi ý hội thoại, sinh lời giải thích, mô phỏng người dùng; mô hình thế giới (World Model, JEPA) cho dự báo sở thích',
       ]),
-      ('Học phần 5. Gợi ý cho nhóm', '', [
-        'Loại nhóm (ổn định, tạm thời, ngẫu nhiên), hình thành nhóm; tổng hợp hồ sơ và tổng hợp kết quả',
-        'Chiến lược trung bình, ít khổ nhất (least misery), vui nhất (most pleasure), trung bình loại trừ khổ, đa số; Borda Count, TOPSIS',
-        'Độ đo mờ, tích phân Choquet và Sugeno: trọng số thành viên, tương tác hỗ trợ, bổ sung và xung đột',
-        'Khung GEASF của Lab: độ đo GEAS, tập ứng viên của nhóm, tổng hợp Choquet–Borda; biểu diễn dự đoán bằng số mờ trực cảm và neutrosophic',
-        'Ảnh hưởng xã hội, vai trò và tính cách thành viên; mô hình đồng thuận, thương lượng; mô phỏng thảo luận nhóm bằng hệ đa tác tử dùng LLM',
-        'Giải thích gợi ý cho nhóm: vì sao mục này được chọn và ai được lợi, ai phải nhường',
+      ('Học phần 6. Gợi ý cho nhóm và cho nhiều bên', '', [
+        'Gợi ý nhóm: loại nhóm, hình thành nhóm; tổng hợp hồ sơ và tổng hợp kết quả',
+        'Chiến lược trung bình, ít khổ nhất (least misery), vui nhất (most pleasure), đa số; Borda Count, TOPSIS',
+        'Độ đo mờ, tích phân Choquet và Sugeno: vai trò thành viên, tương tác hỗ trợ và xung đột; khung GEASF của Lab; số mờ trực cảm và neutrosophic',
+        'Ảnh hưởng xã hội, thương lượng và đồng thuận; mô phỏng thảo luận nhóm bằng hệ đa tác tử dùng LLM; giải thích gợi ý cho nhóm',
+        'Gợi ý hai chiều (việc làm, kết bạn, cố vấn) và gợi ý nhiều bên liên quan: cân bằng lợi ích người dùng, người bán và nền tảng',
       ]),
-      ('Học phần 6. Đánh giá và gợi ý có trách nhiệm', '', [
-        'Đánh giá dự đoán (MAE, RMSE) và danh sách (Precision@K, Recall@K, MAP, NDCG@K); lỗi thường gặp khi đánh giá ngoại tuyến',
+      ('Học phần 7. Đánh giá và gợi ý có trách nhiệm', '', [
+        'Chọn độ đo theo bài toán: MAE, RMSE cho dự đoán điểm; Precision@K, Recall@K, MAP, NDCG@K, HitRate cho xếp hạng; AUC, log loss cho CTR',
+        'Cách chia dữ liệu và lỗi thường gặp khi đánh giá ngoại tuyến: rò rỉ theo thời gian, lấy mẫu ứng viên, so sánh không công bằng',
         'Độ phủ, đa dạng, độ mới, bất ngờ thú vị (serendipity); sai lệch do độ phổ biến và vòng lặp phản hồi',
-        'Đánh giá nhóm: mức hài lòng, công bằng, đồng thuận; độ mới theo mạng tin cậy (NTC, NTR)',
-        'Công bằng cho người dùng và cho nhà cung cấp; quyền riêng tư, học liên kết (federated) và quy định bảo vệ dữ liệu cá nhân',
-        'Đánh giá trực tuyến: thử nghiệm A/B, chỉ số kinh doanh, kiểm định thống kê và thử bỏ từng thành phần (ablation)',
+        'Đánh giá nhóm: hài lòng, công bằng, đồng thuận; công bằng cho người dùng và nhà cung cấp; giải thích được',
+        'Quyền riêng tư, học liên kết (federated) và quy định bảo vệ dữ liệu cá nhân; đánh giá trực tuyến bằng thử nghiệm A/B',
       ]),
-      ('Học phần 7. Thực hành, công cụ và nghiên cứu', '', [
-        'Thư viện: Surprise, implicit, LightFM, RecBole, Microsoft Recommenders; chỉ mục vector FAISS cho truy xuất ứng viên',
-        'Dự án mẫu: gợi ý khóa học cho sinh viên, gợi ý điểm du lịch cho nhóm, gợi ý phim cho gia đình',
-        'Seminar: đọc và tái lập các bài báo của Lab về GEAS, GEASF và gợi ý nhóm dựa trên tích phân Choquet, cùng các bài báo kinh điển của lĩnh vực',
-        'Viết đồ án thành bản thảo bài báo hội nghị: đặt vấn đề, thực nghiệm tái lập được, so sánh công bằng với phương pháp chuẩn',
+      ('Học phần 8. Thực hành, công cụ và nghiên cứu', '', [
+        'Dữ liệu mở: MovieLens, FilmTrust, Amazon Reviews, Yelp, Goodreads, Last.fm, MIND (tin tức), dữ liệu phiên thương mại điện tử',
+        'Thư viện: Surprise, implicit, LightFM, RecBole, Microsoft Recommenders; chỉ mục vector FAISS',
+        'Dự án mẫu theo từng loại bài toán: gợi ý khóa học cho sinh viên, món tiếp theo trong phiên mua sắm, việc làm hai chiều, điểm du lịch cho nhóm',
+        'Seminar: bài báo kinh điển của lĩnh vực và các bài báo của Lab về GEAS, GEASF, gợi ý nhóm bằng tích phân Choquet',
+        'Viết đồ án thành bản thảo bài báo: đặt bài toán đúng loại, thực nghiệm tái lập được, so sánh công bằng với phương pháp chuẩn',
       ]),
     ],
-    outcome=('Xây dựng được hệ gợi ý cá nhân và hệ gợi ý nhóm hoàn chỉnh, từ dữ liệu, độ đo, mô hình đến tổng hợp ý kiến; '
-             'chọn được mô hình phù hợp với dữ liệu thưa, phản hồi ẩn hay dữ liệu theo chuỗi; đánh giá đúng cách theo độ chính xác, đa dạng, công bằng và đồng thuận; '
-             'đọc, tái lập và đề xuất được cải tiến cho các phương pháp đã công bố.'),
+    outcome=('Nhận diện và phát biểu đúng loại bài toán gợi ý cho một tình huống thực tế; chọn được dữ liệu, mô hình và độ đo đánh giá phù hợp; '
+             'cài đặt và đánh giá được hệ gợi ý cho cá nhân, theo chuỗi và cho nhóm; đọc, tái lập và đề xuất cải tiến cho các phương pháp đã công bố.'),
     note=GHI_CHU_MOI,
   ),
   dict(
@@ -500,4 +508,4 @@ for _c in COURSES:
     _c['sub'] = SUB_OF.get(_c['num'], '')
     if _c['num'] == '08':
         _c['short'] = 'Hệ gợi ý và gợi ý nhóm'
-        _c['title'] = 'Hệ gợi ý và gợi ý nhóm: từ lọc cộng tác, học sâu và LLM đến tổng hợp ý kiến bằng tích phân mờ'
+        _c['title'] = 'Hệ gợi ý và gợi ý nhóm: các loại bài toán, mô hình, đánh giá và gợi ý cho nhiều người'
