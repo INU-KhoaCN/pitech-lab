@@ -316,6 +316,7 @@ COURSES += [
       ]),
       ('Học phần 3. Độ tương đồng và dự đoán sở thích cá nhân', '', [
         'Lọc cộng tác theo người dùng và theo sản phẩm; công thức dự đoán có trừ trung bình; chọn số lân cận',
+        'Biểu diễn người dùng và sản phẩm bằng {vector nhúng} (embedding): học từ phân rã ma trận hoặc mạng nơ-ron; điểm dự đoán là tích vô hướng hai vector; độ gần trong không gian ẩn',
         'Cosine, Pearson, Jaccard, MSD và vì sao chúng dao động mạnh khi hai người chỉ chấm chung vài sản phẩm',
         'Các cải tiến: hệ số co theo số sản phẩm chấm chung, kết hợp Jaccard (TAJ), độ đo có tính đến bất định (UASim); lọc cộng tác tích hợp Jaccard (bài báo của Lab tại VNICT 2026)',
         'Độ đo GEAS của Lab: thành phần hình học của hai vector đánh giá và thành phần bằng chứng theo số sản phẩm chấm chung, kết hợp qua ngưỡng chuyển đổi và hệ số trộn',
@@ -335,6 +336,7 @@ COURSES += [
         'Tập ứng viên của nhóm: hợp các danh sách Top-N của từng thành viên; lọc sản phẩm đã xem',
         'Chiến lược cổ điển: trung bình, ít khổ nhất, vui nhất, trung bình loại trừ khổ, đa số; Borda Count và các phương pháp bỏ phiếu xếp hạng; TOPSIS',
         'Độ đo mờ và tích phân Choquet: trọng số thành viên theo mức hoạt động, tương tác hỗ trợ và xung đột; so sánh với tích phân Sugeno',
+        'Vector nhóm: tổng hợp vector nhúng của các thành viên (trung bình, có trọng số, Choquet) rồi tìm sản phẩm gần vector nhóm; so sánh với tổng hợp điểm dự đoán',
         'Khung Choquet–Borda và GEASF của Lab: từ độ đo GEAS, tập ứng viên đến danh sách gợi ý chung (bài báo arXiv 2603.21012)',
         'Biểu diễn dự đoán bằng số mờ trực cảm và số neutrosophic để giữ mức bất định khi tổng hợp; tích phân Choquet trực cảm cho nhóm động',
         'Các hướng khác để đối chiếu: mô hình học sâu cho nhóm (AGREE, attention, đồ thị) và gợi ý nhóm dựa trên mạng tin cậy',

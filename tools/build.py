@@ -950,6 +950,25 @@ def build_courses():
                             rows([(t, f'<p>{hl(b, nhan=False)}</p>') for t, b in c['why']]), mist=True)
         elif c.get('why'):
             body += section(head('Ba mảng kỹ năng') + cards([('', t, hl(b, nhan=False), None, None) for t, b in c['why']]), mist=True)
+        if c['slug'] == 'khoa-hoc-he-goi-y-nhom.html':
+            def _h(k, w, h, cap, cls=''):
+                return (f'<figure class="grs-fig {cls}"><img src="assets/img/grs-tinh-huong-{k}.webp" width="{w}" height="{h}" loading="lazy" alt="{e(cap)}">'
+                        f'<figcaption>{hl(cap, nhan=False)}</figcaption></figure>')
+            body += section(head('Minh họa: gợi ý nhóm cho một hội đồng chuyên gia',
+                                 'Một hội đồng gồm nhiều chuyên gia cần chọn ra vài phương án, ví dụ vài án lệ để tham khảo, từ một kho hồ sơ lớn. Mỗi người chỉ kịp đánh giá một ít hồ sơ và có ý kiến khác nhau.') +
+                            '<div class="grs-luoi grs-luoi--2">' + _h('1', 944, 628, 'Bối cảnh: hội đồng cần thống nhất một quyết định chung') +
+                            _h('2', 826, 550, 'Khó khăn: hồ sơ quá nhiều, mỗi chuyên gia chỉ đánh giá được vài hồ sơ ({dữ liệu thưa}) và ý kiến không giống nhau') + '</div>' +
+                            _h('3', 886, 318, 'Quy trình: {ý kiến cá nhân} đi qua {hệ thống hỗ trợ} để thành {quyết định nhóm}', 'grs-fig--rong') +
+                            '<div class="grs-luoi grs-luoi--3">' +
+                            _h('4', 604, 440, 'Bước 1, {hiểu từng chuyên gia}: dự đoán đánh giá còn thiếu bằng lọc cộng tác và vector nhúng') +
+                            _h('5', 528, 460, 'Bước 2, {tổng hợp nhóm}: gộp ý kiến bằng Borda, tích phân Choquet, có xét vai trò và xung đột') +
+                            _h('7', 642, 880, 'Bước 3, {gợi ý được đồng thuận}: danh sách cuối cùng cân bằng độ chính xác, công bằng và đồng thuận') + '</div>' +
+                            _h('6', 1142, 762, 'Kiến trúc ví dụ: phân tích vụ việc, tính độ tương đồng (Jaccard, lọc cộng tác) trên kho án lệ, đưa danh sách ứng viên cho mô-đun quyết định nhóm của hội đồng', 'grs-fig--rong') +
+                            '<p class="muted grs-chu">Hình minh họa, không phải ảnh chụp người thật hay hệ thống đang vận hành.</p>')
+            body += section(head('Minh họa: vector nhúng của người dùng và sản phẩm',
+                                 'Từ ma trận đánh giá thưa, mô hình học cho mỗi người dùng và mỗi sản phẩm một vector. Người và sản phẩm hợp nhau nằm gần nhau; vector nhóm tổng hợp từ vector các thành viên.') +
+                            '<figure class="minh-hoa"><img src="assets/img/mh-goi-y-vector-nhung.webp" width="1800" height="900" loading="lazy" '
+                            'alt="Minh họa: ma trận đánh giá thưa, vector nhúng của người dùng A, B, C và sản phẩm 1, 2, 3, không gian ẩn hai chiều với vector nhóm g gần sản phẩm 3 và 4"></figure>', mist=True)
         mods = ''.join(f'<div class="module"><div><h3>{e(t)}</h3>' + (f'<p class="src">{e(src)}</p>' if src else '') + '</div><ul>' + ''.join(f'<li>{hl(x)}</li>' for x in items) + '</ul></div>'
                        for t, src, items in c['modules'])
         body += section(head('Nội dung chi tiết') + mods, id='noi-dung')

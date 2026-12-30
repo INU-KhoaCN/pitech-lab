@@ -817,3 +817,14 @@ strong.thuoc-tinh { font-weight: 700; color: var(--ink); text-decoration: underl
 .sk-nut { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .sk-trong { margin: 0; }
 .sk-ds:not(:empty) + .sk-trong { display: none; }
+/* Minh họa tình huống gợi ý nhóm (Khóa 08) */
+.grs-luoi { display: grid; gap: 20px; margin: 20px 0; align-items: start; }
+.grs-luoi--2 { grid-template-columns: 1fr 1fr; }
+.grs-luoi--3 { grid-template-columns: 1fr 1fr 0.8fr; }
+.grs-fig { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.grs-fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.grs-fig figcaption { margin-top: 10px; font-size: .92rem; color: var(--ink-2); line-height: 1.55; }
+.grs-fig--rong { margin: 20px 0; }
+.grs-fig--rong img { max-height: 760px; object-fit: contain; }
+.grs-chu { font-size: .85rem; margin: 8px 0 0; }
+@media (max-width: 760px) { .grs-luoi--2, .grs-luoi--3 { grid-template-columns: 1fr; } }
