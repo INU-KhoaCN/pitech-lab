@@ -792,3 +792,7 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 
 /* Căn đều hai bên: chỉ cho khối chữ đủ rộng (site.js gắn lớp .can-deu), để không giãn chữ ở cột hẹp */
 .can-deu { text-align: justify; text-justify: inter-word; }
+/* Thuật ngữ và nhãn đầu mục trong nội dung khóa học */
+b.tt { font-weight: 600; color: var(--cobalt); }
+strong.nhan { font-weight: 700; color: var(--ink); }
+.hero b.tt, .lead b.tt { font-weight: 600; }

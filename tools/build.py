@@ -167,6 +167,55 @@ def chi_muc(it):
     return 'scie-scopus' if it[1] == 'cong-bo' and re.search(r'SCIE|Scopus', it[4]) else ''
 
 
+# ---------- Làm nổi thuật ngữ trong nội dung khóa học ----------
+# 1) Phần nhãn trước dấu hai chấm ở đầu mục ("Theo loại phản hồi: ...") được in đậm.
+# 2) Thuật ngữ, tên phương pháp, bộ dữ liệu, chỉ số (chữ Latin có chữ hoa, số, ký hiệu) và các thuật ngữ tiếng Việt trong danh sách: in đậm màu xanh.
+THUAT_NGU_VI = sorted({
+    'phản hồi tường minh', 'phản hồi ẩn', 'lọc cộng tác', 'lọc theo nội dung', 'phân rã ma trận', 'độ đo tương đồng', 
+    'độ thưa', 'dữ liệu thưa', 'ma trận đánh giá', 'khởi đầu lạnh', 'tập ứng viên', 'tổng hợp ý kiến', 'tổng hợp hồ sơ', 'tổng hợp kết quả',
+    'độ đo mờ', 'tích phân Choquet', 'tích phân Sugeno', 'tích phân mờ', 'số mờ trực cảm', 'tập mờ trực cảm', 'số neutrosophic', 'tập mờ', 'logic mờ',
+    'đại số gia tử', 'mạng tin cậy', 'mạng xã hội', 'đồ thị tri thức', 'mô hình chuỗi', 'mô hình thế giới', 'mô hình ngôn ngữ lớn',
+    'hệ đa tác tử', 'hệ gợi ý nhóm', 'gợi ý nhóm', 'hệ gợi ý', 'gợi ý hai chiều', 'gợi ý theo phiên', 'gợi ý theo ngữ cảnh',
+    'hệ số co', 'cửa sổ trượt', 'suy giảm theo thời gian', 'dấu thời gian', 'hiệu chỉnh sai lệch', 
+    'công bằng', 'đồng thuận', 'mức hài lòng', 'độ mới', 'đa dạng', 'độ phủ', 'quyền riêng tư', 'học liên kết', 'thử bỏ từng thành phần',
+    'kiểm định thống kê', 'học tăng cường', 'học sâu', 'học máy', 'mạng nơ-ron', 'mạng nơ-ron đồ thị', 'chỉ mục vector',
+    'vector nhúng', 'không gian vector', 'truy vấn ảnh', 'xếp hạng đa tạp', 
+    'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
+    'ra quyết định đa tiêu chí', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
+}, key=len, reverse=True)
+TEN_RIENG = {'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
+             'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
+             'RecBole', 'Transformer', 'Copeland', 'Lean', 'Gauss', 'Euclid', 'Dijkstra', 'Boolean', 'Hermitian', 'Unitary', 'Euclidean', 'Manhattan', 'Cosine', 'Embedding', 'Bayes', 'Markov', 'Lagrange', 'Taylor', 'Fourier'}
+_re_latin = re.compile(r"(?<![\w>])([A-Za-z][A-Za-z0-9+@./&\-]*[A-Za-z0-9+]|[0-9]+[KM])(?![\w<])")
+_re_vi = re.compile('(?<![\\wÀ-ỹ])(' + '|'.join(re.escape(t) for t in THUAT_NGU_VI) + ')(?![\\wÀ-ỹ])', re.I)
+
+
+def _la_thuat_ngu(w):
+    if w in TEN_RIENG:
+        return True
+    hoa = sum(ch.isupper() for ch in w)
+    return hoa >= 2 or any(ch.isdigit() for ch in w) or re.search(r'[a-z][A-Z]', w) is not None or any(ch in w for ch in '+@')
+
+
+def hl(text, nhan=True):
+    """Thoát HTML rồi làm nổi nhãn đầu mục và thuật ngữ."""
+    t = e(text)
+    tien = ''
+    if nhan:
+        m = re.match(r'^([^:<>]{2,60}?):\s', t)
+        if m and '(' not in m.group(1):
+            tien, t = f'<strong class="nhan">{m.group(1)}:</strong> ', t[m.end():]
+    # đánh dấu thuật ngữ tiếng Việt, rồi thuật ngữ Latin ngoài các thẻ đã chèn
+    t = _re_vi.sub(lambda m: f'<b class="tt">{m.group(1)}</b>', t)
+    parts = re.split(r'(<[^>]+>[^<]*</b>|<[^>]+>)', t)
+    for i, ptx in enumerate(parts):
+        if ptx.startswith('<'):
+            continue
+        parts[i] = _re_latin.sub(lambda m: f'<b class="tt">{m.group(1)}</b>' if _la_thuat_ngu(m.group(1)) else m.group(1), ptx)
+    return tien + ''.join(parts)
+
+
+
 def ma_cb(title):
     """Mã neo ổn định cho một mục công bố (dùng cho liên kết #cb-...)."""
     t = unicodedata.normalize('NFD', title).encode('ascii', 'ignore').decode().lower()
@@ -826,21 +875,21 @@ def build_courses():
 
     for i, c in enumerate(COURSES):
         q = f'contact.html?khoa={c["short"]}'
-        body = page_hero(c['title'], e(c['lead']), [('index.html', 'Trang chủ'), ('khoa-hoc.html', 'Khóa học'), (None, f'Khóa {c["num"]}')],
+        body = page_hero(c['title'], hl(c['lead'], nhan=False), [('index.html', 'Trang chủ'), ('khoa-hoc.html', 'Khóa học'), (None, f'Khóa {c["num"]}')],
                          f'<div class="actions"><a class="btn btn-primary" href="{q}">Đăng ký khóa học</a><a class="btn btn-ghost" href="#noi-dung">Xem nội dung</a></div>')
         body += section(facts([('Dành cho', c['audience'])] + c['facts']), tight=True)
         if c['num'] in BIA_KHOA:
             body += section(minh_hoa(BIA_KHOA[c['num']][0], BIA_KHOA[c['num']][1], 1800, 630, 'minh-hoa--dau'), tight=True)
         if c.get('why') and c['slug'] == 'khoa-hoc-toan.html':
             body += section(head('Toán dùng ở đâu trong AI', 'Mỗi phần toán trong khóa được gắn với chỗ nó xuất hiện trong mô hình thật.') +
-                            rows([(t, f'<p>{e(b)}</p>') for t, b in c['why']]), mist=True)
+                            rows([(t, f'<p>{hl(b, nhan=False)}</p>') for t, b in c['why']]), mist=True)
         elif c.get('why'):
-            body += section(head('Ba mảng kỹ năng') + cards([('', t, e(b), None, None) for t, b in c['why']]), mist=True)
-        mods = ''.join(f'<div class="module"><div><h3>{e(t)}</h3>' + (f'<p class="src">{e(src)}</p>' if src else '') + '</div><ul>' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul></div>'
+            body += section(head('Ba mảng kỹ năng') + cards([('', t, hl(b, nhan=False), None, None) for t, b in c['why']]), mist=True)
+        mods = ''.join(f'<div class="module"><div><h3>{e(t)}</h3>' + (f'<p class="src">{e(src)}</p>' if src else '') + '</div><ul>' + ''.join(f'<li>{hl(x)}</li>' for x in items) + '</ul></div>'
                        for t, src, items in c['modules'])
         body += section(head('Nội dung chi tiết') + mods, id='noi-dung')
         if c.get('projects'):
-            body += section(head('Bài tập lớn') + cards([('', t, e(b), None, None) for t, b in c['projects']], cols=2), mist=True)
+            body += section(head('Bài tập lớn') + cards([('', t, hl(b, nhan=False), None, None) for t, b in c['projects']], cols=2), mist=True)
         if c.get('principles'):
             body += section(head('Nguyên tắc xuyên suốt') + '<ul class="rows">' + ''.join(f'<li><div><h3>{e(p)}</h3></div><div></div></li>' for p in c['principles']) + '</ul>', tight=True)
         if c.get('competencies'):
@@ -848,7 +897,7 @@ def build_courses():
                             cards([('', t, e(b), None, None) for t, b in c['competencies']], cols=2), mist=True)
         extra = f'<div class="note" style="margin-top:20px"><p>{e(c["note"])}</p></div>' if c.get('note') else ''
         nxt = COURSES[(i + 1) % len(COURSES)]
-        body += section(f'<div class="split split--even"><div>{head("Sau khóa học")}<p class="lead">{e(c["outcome"])}</p>{extra}</div>'
+        body += section(f'<div class="split split--even"><div>{head("Sau khóa học")}<p class="lead">{hl(c["outcome"], nhan=False)}</p>{extra}</div>'
                         f'<div class="card"><p class="tagline">Khóa tiếp theo</p><h3><a href="{nxt["slug"]}">Khóa {nxt["num"]}. {e(nxt["short"])}</a></h3><p>{e(nxt["card"])}</p></div></div>')
         body += cta('Đăng ký khóa học', 'Gửi thông tin, Lab sẽ liên hệ về lịch khai giảng, hình thức học và học phí.', href=q, label='Đăng ký')
         out(c['slug'], page(c['slug'], c['short'], c['lead'][:155], 'courses', body))
