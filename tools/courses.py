@@ -283,33 +283,58 @@ COURSES += [
   dict(
     slug='khoa-hoc-he-goi-y-nhom.html', num='08',
     short='Hệ gợi ý nhóm',
-    title='Hệ gợi ý nhóm: lọc cộng tác, độ đo tương đồng và tổng hợp ý kiến bằng tích phân mờ',
-    lead='Từ hệ gợi ý cho từng người đến gợi ý cho cả một nhóm: lọc cộng tác, độ đo tương đồng trên dữ liệu thưa, các chiến lược tổng hợp ý kiến như trung bình, ít khổ nhất, Borda, và tích phân mờ Choquet để mô hình hóa tương tác giữa các thành viên.',
-    card='Lọc cộng tác, độ đo tương đồng trên dữ liệu thưa, chiến lược tổng hợp nhóm, Borda, tích phân Choquet, đánh giá đồng thuận.',
-    audience='Học viên cao học, nghiên cứu sinh và giảng viên quan tâm hệ gợi ý và ra quyết định nhóm',
-    facts=[('Cấu trúc', '3 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
-           ('Đánh giá', 'Đồ án gợi ý nhóm trên dữ liệu mở và báo cáo'), ('Học trước', 'Khóa 01')],
-    why=[('Mô hình hóa sở thích', 'Ma trận đánh giá, lọc cộng tác theo người dùng và theo sản phẩm, phân rã ma trận.'),
-         ('Tổng hợp nhóm', 'Trung bình, ít khổ nhất, Borda, đồng thuận; độ đo mờ và tích phân Choquet.'),
-         ('Đánh giá', 'nDCG, độ hài lòng và độ đồng thuận của nhóm; thực nghiệm trên MovieLens.')],
+    title='Hệ gợi ý và gợi ý nhóm: dữ liệu thưa, sở thích động và tổng hợp ý kiến bằng tích phân mờ',
+    lead=('Nhiều quyết định được đưa ra bởi một nhóm: chọn phim cho gia đình, điểm du lịch cho nhóm bạn, nhà hàng cho đồng nghiệp. '
+          'Hệ gợi ý nhóm phải dự đoán đúng sở thích của từng người khi dữ liệu chỉ có các bộ ba (người dùng, sản phẩm, điểm đánh giá) rất thưa, '
+          'theo kịp sở thích thay đổi theo thời gian, rồi gộp các ý kiến khác nhau, thậm chí xung đột, thành một danh sách cân bằng giữa độ chính xác, '
+          'mức hài lòng, công bằng và đồng thuận. Khóa học đi qua cả quy trình đó, từ lọc cộng tác cơ bản đến độ đo tương đồng hình học kết hợp bằng chứng (GEAS), '
+          'khung gợi ý nhóm GEASF và tích phân mờ Choquet mà nhóm nghiên cứu của Lab đã công bố.'),
+    card='Lọc cộng tác trên dữ liệu thưa, độ đo GEAS, mô hình sở thích động, chiến lược tổng hợp nhóm, Borda, tích phân Choquet, số mờ mở rộng, đánh giá công bằng và đồng thuận.',
+    audience='Học viên cao học, nghiên cứu sinh, giảng viên và kỹ sư dữ liệu làm hệ gợi ý hoặc ra quyết định nhóm',
+    facts=[('Cấu trúc', '5 học phần'), ('Hình thức', 'Lý thuyết, seminar đọc bài báo, thực hành Python'),
+           ('Đánh giá', 'Đồ án gợi ý nhóm trên MovieLens hoặc FilmTrust, viết thành báo cáo dạng bài báo'), ('Học trước', 'Khóa 01 và Khóa 12')],
+    why=[('Dữ liệu thưa', 'Khi hai người dùng chỉ chấm chung vài sản phẩm, cosine và Pearson cho kết quả không tin cậy. Học cách đo tương đồng có tính đến lượng bằng chứng quan sát được.'),
+         ('Sở thích động', 'Sở thích và cấu trúc nhóm thay đổi theo thời gian, ngữ cảnh, xu hướng. Từ hàm suy giảm theo thời gian đến mô hình chuỗi và mô hình thế giới (World Model, JEPA).'),
+         ('Tổng hợp nhóm', 'Trung bình, ít khổ nhất, Borda giả định các thành viên độc lập và ngang nhau. Độ đo mờ và tích phân Choquet mô hình hóa được vai trò, hỗ trợ và xung đột giữa các thành viên.')],
     modules=[
-      ('Học phần 1. Nền tảng hệ gợi ý', '', [
-        'Bài toán gợi ý; phản hồi tường minh và phản hồi ẩn',
-        'Lọc theo nội dung, lọc cộng tác, phân rã ma trận',
-        'Độ đo tương đồng Pearson, cosine, Jaccard và cách kết hợp trên dữ liệu thưa',
+      ('Học phần 1. Nền tảng hệ gợi ý và dữ liệu phản hồi tường minh', '', [
+        'Bài toán gợi ý; phản hồi tường minh (điểm đánh giá) và phản hồi ẩn (lượt xem, lượt mua); ma trận người dùng – sản phẩm',
+        'Độ thưa dữ liệu, người dùng mới và sản phẩm mới (cold-start); sai lệch theo người dùng và theo sản phẩm',
+        'Lọc theo nội dung, lọc cộng tác theo người dùng và theo sản phẩm (k-NN), phân rã ma trận',
+        'Chuẩn hóa ma trận đánh giá: trừ trung bình, z-score, hiệu chỉnh sai lệch, chuẩn hóa thích ứng theo dữ liệu',
+        'Bộ dữ liệu chuẩn: MovieLens 100K, 1M, 20M, FilmTrust; cách chia tập huấn luyện và kiểm tra',
       ]),
-      ('Học phần 2. Gợi ý cho nhóm', '', [
-        'Hình thành nhóm; tổng hợp hồ sơ và tổng hợp kết quả',
-        'Chiến lược trung bình, ít khổ nhất, đa số, Borda',
-        'Độ đo mờ, tích phân Choquet và Sugeno để mô hình hóa tương tác giữa thành viên',
+      ('Học phần 2. Độ đo tương đồng trên dữ liệu thưa', '', [
+        'Cosine, Pearson, Jaccard và vì sao chúng kém tin cậy khi số sản phẩm chấm chung quá ít',
+        'Các độ đo cải tiến: kết hợp Jaccard (TAJ), độ đo có tính đến bất định (UASim), hệ số co theo số bằng chứng',
+        'Độ đo GEAS: kết hợp thành phần hình học của hai vector đánh giá với mức tin cậy theo lượng bằng chứng quan sát, có ngưỡng chuyển đổi',
+        'Dự đoán điểm bằng lân cận có trọng số GEAS; chọn tập lân cận và tập ứng viên cho từng thành viên',
+        'Thực hành: so sánh MAE, RMSE của các độ đo trên MovieLens ở nhiều mức độ thưa',
       ]),
-      ('Học phần 3. Đánh giá và nghiên cứu', '', [
-        'Độ đo nDCG, Precision, độ hài lòng và độ đồng thuận của nhóm',
-        'Thực nghiệm trên MovieLens và dữ liệu thưa; kiểm định thống kê',
-        'Đọc và tái lập các bài báo của Lab về gợi ý nhóm dựa trên tích phân Choquet',
+      ('Học phần 3. Sở thích thay đổi theo thời gian', '', [
+        'Hàm suy giảm theo thời gian, cửa sổ trượt; mô hình chuỗi RNN, LSTM, GRU, Transformer cho lịch sử đánh giá',
+        'Học biểu diễn trạng thái người dùng trong không gian ẩn; ý tưởng mô hình thế giới (World Model) và JEPA',
+        'Dự báo xu hướng sở thích để hình thành tập ứng viên cho nhóm trong môi trường động',
+        'Đánh giá độ ổn định của gợi ý khi sở thích và thành phần nhóm thay đổi',
+      ]),
+      ('Học phần 4. Tổng hợp ý kiến nhóm', '', [
+        'Hình thành nhóm; tổng hợp hồ sơ và tổng hợp kết quả; nhóm ổn định và nhóm tạm thời',
+        'Chiến lược trung bình, ít khổ nhất (least misery), vui nhất (most pleasure), trung bình loại trừ khổ, đa số',
+        'Phương pháp xếp hạng Borda Count và tính ổn định trên dữ liệu thưa; TOPSIS và ra quyết định đa tiêu chí',
+        'Độ đo mờ, tích phân Choquet và Sugeno: trọng số thành viên, tương tác hỗ trợ, bổ sung và xung đột',
+        'Khung GEASF: độ đo GEAS, tập ứng viên của nhóm, tổng hợp Choquet–Borda',
+        'Biểu diễn dự đoán bằng số mờ trực cảm và số neutrosophic để giữ lại mức bất định khi tổng hợp',
+      ]),
+      ('Học phần 5. Đánh giá và làm nghiên cứu', '', [
+        'Đánh giá dự đoán cá nhân (MAE, RMSE) và chất lượng danh sách (Precision@K, Recall@K, NDCG@K)',
+        'Đánh giá nhóm: mức hài lòng, công bằng, đồng thuận, độ mới; độ mới theo mạng tin cậy (NTC, NTR)',
+        'Thiết kế thực nghiệm, thử bỏ từng thành phần (ablation), kiểm định thống kê sự khác biệt',
+        'Seminar: đọc và tái lập các bài báo của Lab về GEAS, GEASF và gợi ý nhóm dựa trên tích phân Choquet',
+        'Viết đồ án thành bản thảo bài báo hội nghị',
       ]),
     ],
-    outcome='Thiết kế, cài đặt và đánh giá được một hệ gợi ý nhóm; đề xuất được chiến lược tổng hợp mới và so sánh với các phương pháp chuẩn.',
+    outcome=('Cài đặt được một hệ gợi ý nhóm hoàn chỉnh trên dữ liệu đánh giá thưa, từ chuẩn hóa dữ liệu, độ đo tương đồng, dự đoán cá nhân đến tổng hợp nhóm; '
+             'đánh giá đúng cách theo cả độ chính xác, công bằng và đồng thuận; đọc, tái lập và đề xuất được cải tiến cho các phương pháp đã công bố.'),
     note=GHI_CHU_MOI,
   ),
   dict(
@@ -461,4 +486,4 @@ for _c in COURSES:
     _c['sub'] = SUB_OF.get(_c['num'], '')
     if _c['num'] == '08':
         _c['short'] = 'Hệ gợi ý và gợi ý nhóm'
-        _c['title'] = 'Hệ gợi ý và gợi ý nhóm: lọc cộng tác, độ đo tương đồng và tổng hợp ý kiến bằng tích phân mờ'
+        _c['title'] = 'Hệ gợi ý và gợi ý nhóm: dữ liệu thưa, sở thích động và tổng hợp ý kiến bằng tích phân mờ'
