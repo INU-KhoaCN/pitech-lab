@@ -113,7 +113,7 @@ PEOPLE = [
     ]),
   dict(
     key='ngoc', name='ThS. Phạm Thị Ngọc', role='Nghiên cứu viên · Kỹ sư phần mềm',
-    photo=None, initials='PN',
+    photo='assets/img/team-pham-thi-ngoc.webp', face='assets/img/team-pham-thi-ngoc-mat.webp', initials='PN',
     unit='Trưởng Bộ môn Khoa học dữ liệu, Khoa Công nghệ, Trường Đại học Intracom · Kỹ sư phần mềm, Innotech Solutions',
     degree='Thạc sĩ CNTT (2026), nghiên cứu sinh CNTT, Trường Đại học Điện lực',
     bio='Hơn năm năm làm kỹ sư phần mềm về phát triển web, AI, NLP, OCR và hệ thống thông tin. Nghiên cứu hệ gợi ý nhóm với tích phân mờ Choquet, truy vấn ảnh theo nội dung, ứng dụng LLM và AI agent, kỹ nghệ phần mềm an toàn. Thành viên nghiên cứu các đề tài cấp quốc gia (NAFOSTED) và cấp Bộ.',
