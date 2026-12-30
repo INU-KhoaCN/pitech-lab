@@ -378,11 +378,68 @@ def build_index():
     recent = section(head('Công bố và đề tài gần đây') + activity_list(ACTIVITIES[:6]) +
                      f'<p style="margin-top:20px"><a class="more-link" href="hoat-dong.html">Xem tất cả{ARROW}</a></p>')
 
-    body = hero + research + products + courses + team + recent + cta(
+    sap = section(head('Sự kiện sắp diễn ra') + '<div class="sk-ds sk-ds--gon">' + ''.join(su_kien_the(ev, gon=True) for ev in EVENTS) + '</div>'
+                  + f'<p style="margin-top:20px"><a class="more-link" href="su-kien.html">Tất cả sự kiện{ARROW}</a></p>', id='su-kien-trang-chu')
+    body = hero + research + products + sap + courses + team + recent + cta(
         'Có bài toán cần nghiên cứu hoặc cần đội làm sản phẩm AI?',
         'Gửi mô tả ngắn, Lab sẽ phản hồi để trao đổi phạm vi và cách thử nghiệm đầu tiên.')
     out('index.html', page('index.html', 'Pitech Lab', 'Pitech Lab (Innotech Solutions): nghiên cứu trí tuệ nhân tạo, sản phẩm WebDoc Genadata và PoseAI, khóa học Toán học thuật, logic mờ, đại số gia tử, học máy, LLMs, hệ gợi ý và Agentic AI.',
                            'home', body, full_title='Pitech Lab | Nghiên cứu AI, sản phẩm và đào tạo kỹ sư AI'))
+
+
+# ---------------------------------------------------------------- Sự kiện
+# den: ngày cuối của khoảng thời gian dự kiến (YYYY-MM-DD); sau ngày này thẻ tự chuyển sang "Đã diễn ra" (site.js)
+EVENTS = [
+    dict(
+        ma='hoi-thao-poseai-2027',
+        ten='Hội thảo khoa học: Ứng dụng AI và Big Data trong đánh giá thể chất và tối ưu hóa chương trình Giáo dục thể chất tại các trường đại học sư phạm trong bối cảnh chuyển đổi số',
+        thoi_gian='Dự kiến tháng 10 hoặc 11/2027, buổi sáng',
+        den='2027-11-30',
+        dia_diem='Trường Đại học Sư phạm Hà Nội 2, Phú Thọ',
+        hinh_thuc='Trực tiếp kết hợp trực tuyến',
+        loai='Hội thảo khoa học',
+        khuon_kho='Đề tài nghiên cứu ứng dụng NAFOSTED mã số NCUD.10-2025.08',
+        tom_tat=('Công bố kết quả nghiên cứu giai đoạn đầu và kết quả thử nghiệm lần thứ nhất của hệ thống PoseAI, hệ thống AI và IoT đánh giá thể chất sinh viên; '
+                 'lấy ý kiến chuyên gia Giáo dục thể chất, Khoa học thể thao và AI để hoàn thiện mô hình, thống nhất tiêu chí chấm kỹ thuật động tác trước khi mở rộng thử nghiệm.'),
+        noi_dung=[
+            'Thực trạng công tác đánh giá thể chất sinh viên tại các trường đại học sư phạm',
+            'Hệ thống PoseAI: kiến trúc đa tác tử phân tích tư thế vận động thời gian thực bằng camera (33 điểm mốc khung xương), giảng viên kiểm duyệt kết quả AI; trình diễn trực tiếp',
+            'PoseSense: đo lực cơ và phản xạ bằng bàn đặt chân gắn cảm biến lực, cảm biến điện cơ (EMG), cảm biến quán tính (IMU) và cảm biến nhịp tim',
+            'PoseTrain: lõi tập luyện cá nhân hóa và bảng theo dõi chỉ số thể chất sinh viên trên nền tảng học tập',
+            'Kết quả bước đầu: đối chiếu AI với chấm điểm của giảng viên (đếm số lần tập, đo góc khớp, phát hiện lỗi kỹ thuật)',
+            'Đánh giá độ chính xác của bộ chẩn đoán phiên tập PoseDx trên dữ liệu chuẩn và video do giảng viên gán nhãn',
+            'Hệ thống mã lỗi kỹ thuật động tác (squat, plank, gập bụng) và gợi ý khắc phục',
+            'Bảo mật và quản trị dữ liệu thể chất: phân quyền theo vai trò, nhật ký kiểm duyệt, mã hóa dữ liệu, định hướng hạ tầng Big Data',
+            'Kinh nghiệm triển khai thử nghiệm: đặt camera, thu thập dữ liệu và phối hợp kiểm duyệt với giảng viên',
+        ],
+        lien_quan=[('poseai.html', 'PoseAI')],
+    ),
+]
+
+
+def su_kien_the(ev, gon=False):
+    lq = ''.join(f'<a class="btn btn-ghost btn-sm" href="{h}">Xem {e(t)}</a>' for h, t in ev['lien_quan'])
+    meta = (f'<dl class="sk-meta"><div><dt>Thời gian</dt><dd>{e(ev["thoi_gian"])}</dd></div>'
+            f'<div><dt>Địa điểm</dt><dd>{e(ev["dia_diem"])}</dd></div>'
+            f'<div><dt>Hình thức</dt><dd>{e(ev["hinh_thuc"])}</dd></div>')
+    if not gon:
+        meta += f'<div><dt>Khuôn khổ</dt><dd>{e(ev["khuon_kho"])}</dd></div>'
+    meta += '</dl>'
+    nd = '' if gon else ('<h4 class="sk-h">Nội dung chính</h4><ul class="sk-nd">' + ''.join(f'<li>{e(x)}</li>' for x in ev['noi_dung']) + '</ul>')
+    ten = f'<a href="su-kien.html#{ev["ma"]}">{e(ev["ten"])}</a>' if gon else e(ev['ten'])
+    return (f'<article class="su-kien" id="{ev["ma"] if not gon else ""}" data-den="{ev["den"]}">'
+            f'<p class="sk-loai"><span class="sk-nhan">Sắp diễn ra</span>{e(ev["loai"])}</p>'
+            f'<h3>{ten}</h3>{meta}<p class="sk-tt">{e(ev["tom_tat"])}</p>{nd}'
+            f'<div class="sk-nut">{lq}</div></article>').replace(' id=""', '')
+
+
+def build_events():
+    the = ''.join(su_kien_the(ev) for ev in EVENTS)
+    body = page_hero('Sự kiện', 'Hội thảo, trình diễn sản phẩm và các buổi chia sẻ của Pitech Lab cùng các đơn vị đối tác. Thời gian ghi "dự kiến" sẽ được cập nhật khi có lịch chính thức.',
+                     [('index.html', 'Trang chủ'), (None, 'Sự kiện')])
+    body += section(head('Sắp diễn ra') + f'<div class="sk-ds" data-sk="sap">{the}</div>', id='sap-dien-ra')
+    body += section(head('Đã diễn ra') + '<div class="sk-ds" data-sk="da"></div><p class="muted sk-trong">Các sự kiện đã diễn ra sẽ được lưu tại đây, kèm ảnh, video và tài liệu.</p>', id='da-dien-ra', mist=True)
+    out('su-kien.html', page('su-kien.html', 'Sự kiện', 'Sự kiện của Pitech Lab: hội thảo khoa học, trình diễn PoseAI và các sản phẩm, buổi chia sẻ chuyên môn.', 'about', body))
 
 
 # ---------------------------------------------------------------- Nghiên cứu
@@ -833,6 +890,9 @@ def build_poseai():
         ('Đối chiếu điểm AI và điểm giảng viên', '<p>Lịch sử duyệt được lưu và xuất CSV để đánh giá độ chính xác của mô hình.</p>'),
         ('An toàn khi tập', '<p>Theo dõi 5 vùng nhịp tim có ngưỡng cảnh báo; giảng viên điều chỉnh độ nhạy của cảnh báo chấn thương.</p>'),
     ]) + '<h3 style="margin:36px 0 8px">Công nghệ</h3>' + chips(['MediaPipe Pose', 'Cảm biến IMU (BLE)', 'Cảm biến nhịp tim', 'Multi-agent', 'LLM', 'Dashboard thời gian thực', 'JWT, RBAC']), mist=True)
+    lq = [ev for ev in EVENTS if any(h == 'poseai.html' for h, _ in ev['lien_quan'])]
+    if lq:
+        body += section(head('Sự kiện liên quan') + '<div class="sk-ds sk-ds--gon">' + ''.join(su_kien_the(ev, gon=True).replace('<a class="btn btn-ghost btn-sm" href="poseai.html">Xem PoseAI</a>', f'<a class="btn btn-ghost btn-sm" href="su-kien.html#{ev["ma"]}">Xem chi tiết sự kiện</a>') for ev in lq) + '</div>')
     body += cta('Muốn triển khai PoseAI cho trường của bạn?', 'Liên hệ để xem demo và trao đổi về thiết bị, bài tập và quy trình đánh giá.')
     out('poseai.html', page('poseai.html', 'PoseAI', 'PoseAI: phân tích tư thế vận động của sinh viên bằng camera, cảm biến và 7 AI agent, có giảng viên kiểm duyệt.', 'products', body))
 
@@ -1120,7 +1180,7 @@ def build_redirects():
 
 if __name__ == '__main__':
     for f in (build_index, build_research, build_products, build_webdoc, build_poseai, build_face, build_courses,
-              build_about, build_team, build_partners, build_activity, build_internship, build_contact, build_404, build_redirects):
+              build_about, build_team, build_partners, build_activity, build_internship, build_events, build_contact, build_404, build_redirects):
         f()
     # Mã phiên bản = băm toàn bộ nội dung trang, CSS, JS. Ghi vào từng trang và tệp phien-ban.txt;
     # js/bao-ve.js so hai giá trị để tải lại khi trình duyệt còn giữ bản cũ.

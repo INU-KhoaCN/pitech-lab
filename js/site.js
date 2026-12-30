@@ -347,3 +347,20 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ap); else ap();
   ap();
 })();
+
+// Sự kiện: sau ngày kết thúc (data-den), thẻ chuyển sang "Đã diễn ra"; trên trang chủ và trang sản phẩm thì ẩn
+(() => {
+  const homNay = new Date(); homNay.setHours(0, 0, 0, 0);
+  const qua = (el) => { const d = new Date((el.dataset.den || '') + 'T23:59:59'); return !isNaN(d) && d < homNay; };
+  const da = document.querySelector('.sk-ds[data-sk="da"]');
+  document.querySelectorAll('.su-kien[data-den]').forEach((el) => {
+    if (!qua(el)) return;
+    el.classList.add('da-qua');
+    const n = el.querySelector('.sk-nhan'); if (n) n.textContent = 'Đã diễn ra';
+    if (da && el.closest('.sk-ds[data-sk="sap"]')) da.prepend(el);
+    else if (!da) el.remove();
+  });
+  document.querySelectorAll('.sk-ds--gon').forEach((ds) => { if (!ds.children.length) ds.closest('.section')?.remove(); });
+  const sap = document.querySelector('.sk-ds[data-sk="sap"]');
+  if (sap && !sap.children.length) sap.insertAdjacentHTML('afterend', '<p class="muted">Hiện chưa có sự kiện sắp diễn ra.</p>');
+})();

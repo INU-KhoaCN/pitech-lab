@@ -56,6 +56,7 @@ NAV = [
         ('about.html', 'Giới thiệu', ''),
         ('doi-tac.html', 'Đối tác', ''),
         ('thuc-tap.html', 'Thực tập tại Lab', ''),
+        ('su-kien.html', 'Sự kiện', ''),
     ]),
 ]
 
@@ -146,7 +147,7 @@ def footer():
   <div><h2>Lab</h2><ul>
     <li><a href="about.html">Giới thiệu</a></li><li><a href="nghien-cuu.html">Nghiên cứu</a></li>
     <li><a href="team.html">Đội ngũ</a></li><li><a href="hoat-dong.html">Công bố học thuật</a></li>
-    <li><a href="thuc-tap.html">Thực tập</a></li><li><a href="doi-tac.html">Đối tác</a></li></ul></div>
+    <li><a href="thuc-tap.html">Thực tập</a></li><li><a href="su-kien.html">Sự kiện</a></li><li><a href="doi-tac.html">Đối tác</a></li></ul></div>
   <div><h2>Sản phẩm và giải pháp</h2><ul>
     <li><a href="webdoc.html">WebDoc Genadata</a></li><li><a href="poseai.html">PoseAI</a></li>
     <li><a href="face-recognition.html">Điểm danh bằng khuôn mặt</a></li></ul>
