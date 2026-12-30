@@ -284,10 +284,10 @@ COURSES += [
     slug='khoa-hoc-he-goi-y-nhom.html', num='08',
     short='Hệ gợi ý nhóm',
     title='Hệ gợi ý và gợi ý nhóm trên dữ liệu đánh giá thưa, có yếu tố thời gian',
-    lead=('Hệ gợi ý có nhiều nhánh: theo loại phản hồi (tường minh hay ẩn), theo đầu ra (dự đoán điểm hay xếp hạng), theo người nhận (một người, hai phía hay cả nhóm), '
-          'theo dữ liệu đi kèm (nội dung, mạng xã hội, ngữ cảnh) và theo tính động (tĩnh hay thay đổi theo thời gian). Khóa học mở đầu bằng bức tranh phân loại đó, '
-          'rồi đi sâu vào một nhánh khó và rất phổ biến trong thực tế: gợi ý cho một nhóm người khi dữ liệu chỉ có các bộ ba (người dùng, sản phẩm, điểm đánh giá) kèm thời điểm đánh giá, '
-          'rất thưa, không có thông tin nhân khẩu học hay quan hệ xã hội. Học viên đi qua đủ các bước xây một hệ như vậy: chuẩn hóa dữ liệu, đo tương đồng khi người dùng chỉ chấm chung vài sản phẩm, '
+    lead=('Hệ gợi ý có nhiều nhánh: theo **loại phản hồi** ({tường minh} hay {ẩn}), theo **đầu ra** ({dự đoán điểm} hay {xếp hạng}), theo **người nhận** ({một người}, {hai phía} hay {cả nhóm}), '
+          'theo **dữ liệu đi kèm** ({nội dung}, {mạng xã hội}, {ngữ cảnh}) và theo **tính động** ({tĩnh} hay {thay đổi theo thời gian}). Khóa học mở đầu bằng bức tranh phân loại đó, '
+          'rồi đi sâu vào một nhánh khó và rất phổ biến trong thực tế: {gợi ý cho một nhóm người} khi dữ liệu chỉ có các bộ ba ({người dùng}, {sản phẩm}, {điểm đánh giá}) kèm {thời điểm đánh giá}, '
+          '{rất thưa}, không có thông tin nhân khẩu học hay quan hệ xã hội. Học viên đi qua đủ các bước xây một hệ như vậy: chuẩn hóa dữ liệu, đo tương đồng khi người dùng chỉ chấm chung vài sản phẩm, '
           'dự đoán sở thích cá nhân có tính đến thời gian, chọn tập ứng viên cho nhóm, tổng hợp ý kiến bằng Borda và tích phân mờ Choquet, rồi đánh giá theo độ chính xác, công bằng và đồng thuận. '
           'Các bài báo và mã nguồn của nhóm nghiên cứu Lab (GEAS, GEASF, Choquet–Borda) là ví dụ xuyên suốt.'),
     card='Phân loại hệ gợi ý; nhánh trọng tâm: gợi ý nhóm trên dữ liệu đánh giá tường minh thưa, có thời gian; chuẩn hóa, độ đo GEAS, dự đoán theo thời gian, Borda, tích phân Choquet, đánh giá đồng thuận.',
@@ -299,13 +299,13 @@ COURSES += [
          ('Ra quyết định cho cả nhóm', 'Chọn tập ứng viên, tổng hợp ý kiến bằng Borda và tích phân Choquet có xét tương tác giữa thành viên; đo công bằng và đồng thuận, không chỉ độ chính xác.')],
     modules=[
       ('Học phần 1. Bản đồ hệ gợi ý và vị trí của gợi ý nhóm', '', [
-        'Theo loại phản hồi: tường minh (điểm sao, thích/không thích), ẩn (nhấp, xem, mua, thời gian xem), kết hợp',
-        'Theo đầu ra: dự đoán điểm, gợi ý Top-N và xếp hạng, xác suất nhấp (CTR), món tiếp theo trong phiên',
-        'Theo người nhận: cá nhân, nhóm, hai phía (việc làm, kết bạn), nhiều bên liên quan',
-        'Theo dữ liệu đi kèm: chỉ có điểm đánh giá; có nội dung sản phẩm; có hồ sơ, nhân khẩu học; có mạng xã hội và tin cậy; có ngữ cảnh, địa điểm',
-        'Theo tính động: tĩnh; có dấu thời gian; theo chuỗi và theo phiên',
-        'Theo họ kỹ thuật: lọc nội dung, lọc cộng tác lân cận (k-NN), phân rã ma trận, học sâu và đồ thị, mô hình chuỗi, tập mờ và ra quyết định đa tiêu chí, mô hình ngôn ngữ lớn',
-        'Nhánh trọng tâm của khóa học: gợi ý nhóm trên dữ liệu tường minh thưa, có thể có thời gian; vì sao các mô hình học sâu chưa phát huy được ở đây',
+        'Theo loại phản hồi: {tường minh} (điểm sao, thích/không thích), {ẩn} (nhấp, xem, mua, thời gian xem), {kết hợp}',
+        'Theo đầu ra: {dự đoán điểm}, {gợi ý Top-N} và {xếp hạng}, {xác suất nhấp} (CTR), {món tiếp theo} trong phiên',
+        'Theo người nhận: {cá nhân}, {nhóm}, {hai phía} (việc làm, kết bạn), {nhiều bên liên quan}',
+        'Theo dữ liệu đi kèm: {chỉ có điểm đánh giá}; có {nội dung sản phẩm}; có {hồ sơ, nhân khẩu học}; có {mạng xã hội và tin cậy}; có {ngữ cảnh, địa điểm}',
+        'Theo tính động: {tĩnh}; {có dấu thời gian}; {theo chuỗi} và {theo phiên}',
+        'Theo họ kỹ thuật: {lọc nội dung}, {lọc cộng tác lân cận} (k-NN), {phân rã ma trận}, {học sâu và đồ thị}, {mô hình chuỗi}, {tập mờ và ra quyết định đa tiêu chí}, {mô hình ngôn ngữ lớn}',
+        'Nhánh trọng tâm của khóa học: {gợi ý nhóm} trên {dữ liệu tường minh thưa}, có thể có {yếu tố thời gian}; vì sao các mô hình học sâu chưa phát huy được ở đây',
       ]),
       ('Học phần 2. Dữ liệu đánh giá tường minh thưa', '', [
         'Bộ ba (người dùng, sản phẩm, điểm) kèm thời điểm đánh giá; ma trận đánh giá và độ thưa trên 95%',

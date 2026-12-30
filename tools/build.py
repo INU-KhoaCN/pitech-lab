@@ -198,21 +198,26 @@ def _la_thuat_ngu(w):
 
 
 def hl(text, nhan=True):
-    """Thoát HTML rồi làm nổi nhãn đầu mục và thuật ngữ."""
+    """Thoát HTML rồi làm nổi nhãn đầu mục và thuật ngữ.
+    Đánh dấu tay trong nội dung: **thuộc tính** (đậm, màu chữ) và {giá trị/thuật ngữ} (đậm, màu xanh)."""
     t = e(text)
+    giu = []
+    def _cat(html):
+        giu.append(html)
+        return f'\x00{len(giu) - 1}\x00'
+    t = re.sub(r'\*\*(.+?)\*\*', lambda m: _cat(f'<strong class="thuoc-tinh">{m.group(1)}</strong>'), t)
+    t = re.sub(r'\{(.+?)\}', lambda m: _cat(f'<b class="tt">{m.group(1)}</b>'), t)
     tien = ''
     if nhan:
-        m = re.match(r'^([^:<>]{2,60}?):\s', t)
+        m = re.match(r'^([^:<>\x00]{2,60}?):\s', t)
         if m and '(' not in m.group(1):
-            tien, t = f'<strong class="nhan">{m.group(1)}:</strong> ', t[m.end():]
-    # đánh dấu thuật ngữ tiếng Việt, rồi thuật ngữ Latin ngoài các thẻ đã chèn
-    t = _re_vi.sub(lambda m: f'<b class="tt">{m.group(1)}</b>', t)
-    parts = re.split(r'(<[^>]+>[^<]*</b>|<[^>]+>)', t)
-    for i, ptx in enumerate(parts):
-        if ptx.startswith('<'):
-            continue
-        parts[i] = _re_latin.sub(lambda m: f'<b class="tt">{m.group(1)}</b>' if _la_thuat_ngu(m.group(1)) else m.group(1), ptx)
-    return tien + ''.join(parts)
+            tien, t = _cat(f'<strong class="nhan">{m.group(1)}:</strong>') + ' ', t[m.end():]
+    t = _re_vi.sub(lambda m: _cat(f'<b class="tt">{m.group(1)}</b>'), t)
+    t = _re_latin.sub(lambda m: _cat(f'<b class="tt">{m.group(1)}</b>') if _la_thuat_ngu(m.group(1)) else m.group(1), t)
+    kq = tien + t
+    while '\x00' in kq:
+        kq = re.sub(r'\x00(\d+)\x00', lambda m: giu[int(m.group(1))], kq)
+    return kq
 
 
 
@@ -900,7 +905,7 @@ def build_courses():
         body += section(f'<div class="split split--even"><div>{head("Sau khóa học")}<p class="lead">{hl(c["outcome"], nhan=False)}</p>{extra}</div>'
                         f'<div class="card"><p class="tagline">Khóa tiếp theo</p><h3><a href="{nxt["slug"]}">Khóa {nxt["num"]}. {e(nxt["short"])}</a></h3><p>{e(nxt["card"])}</p></div></div>')
         body += cta('Đăng ký khóa học', 'Gửi thông tin, Lab sẽ liên hệ về lịch khai giảng, hình thức học và học phí.', href=q, label='Đăng ký')
-        out(c['slug'], page(c['slug'], c['short'], c['lead'][:155], 'courses', body))
+        out(c['slug'], page(c['slug'], c['short'], re.sub(r'\*\*|[{}]', '', c['lead'])[:155], 'courses', body))
 
 
 # ---------------------------------------------------------------- Về Lab

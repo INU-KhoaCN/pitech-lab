@@ -796,3 +796,4 @@ html[data-theme="dark"] .member-initials { background: linear-gradient(140deg, #
 b.tt { font-weight: 600; color: var(--cobalt); }
 strong.nhan { font-weight: 700; color: var(--ink); }
 .hero b.tt, .lead b.tt { font-weight: 600; }
+strong.thuoc-tinh { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, #f2a93b 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
