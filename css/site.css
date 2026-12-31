@@ -828,3 +828,5 @@ strong.thuoc-tinh { font-weight: 700; color: var(--ink); text-decoration: underl
 .grs-fig--rong img { max-height: 760px; object-fit: contain; }
 .grs-chu { font-size: .85rem; margin: 8px 0 0; }
 @media (max-width: 760px) { .grs-luoi--2, .grs-luoi--3 { grid-template-columns: 1fr; } }
+.cb-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; }
+.cb-pdf span { color: var(--muted); font-size: .88rem; }

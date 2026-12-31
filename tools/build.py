@@ -128,6 +128,10 @@ def field_of(title):
 TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('phan-bien', 'Đang phản biện'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
 SLIDE_CONG_BO = {}
 
+# Bài báo có bản PDF của nhà xuất bản không được đăng công khai: hiện nút đề nghị Lab gửi bản PDF qua email
+YEU_CAU_PDF = ['Multichannel Image Contrast Enhancement']
+EMAIL_LAB = 'innotech.ai.solution@gmail.com'
+
 VIDEO_CONG_BO = {'Hedge-algebra linguistic risk triage': ('assets/video/ha-bir.mp4', 'assets/img/ha-bir-slide-bia.webp', 'Video giới thiệu HA-BIR (7 phút 27 giây): từ báo cáo tài chính của một doanh nghiệp ví dụ đến đại số gia tử, luật ngôn ngữ, định lý chứng nhận và kết quả.'),
                  'Towards Open-Set Dermatology': ('drive:1m-aNRbLWC-aVyf5duuEAp6E-rGqT4zlD', '', 'Video trình bày bài báo tại hội nghị CSA 2026.'),
                  'Certified Top-K Search': ('assets/video/amqb.mp4', 'assets/img/amqb-poster.webp', 'Video giới thiệu AMQB (21 giây): trả về đúng Top-K như quét toàn bộ, sai số mỗi khoảng cách không quá 1/[4m(m+1)], chạy trên một chỉ mục tích trong có sẵn (FAISS, Milvus), tối đa T + 2 lần tìm; hình lấy từ bản thảo.'),
@@ -247,6 +251,12 @@ def activity_list(items, list_id=None, show_type=True):
                      f'<figcaption>{e(vid[2])}</figcaption></figure>')
         else:
             vhtml = ''
+        if any(title.startswith(k) for k in YEU_CAU_PDF):
+            from urllib.parse import quote
+            tieu_de = quote(f'Đề nghị bản PDF bài báo: {title}')
+            noi_dung = quote(f'Kính gửi Pitech Lab,\n\nTôi muốn xin bản PDF của bài báo "{title}" để phục vụ nghiên cứu, học tập.\n\nHọ tên:\nĐơn vị:\nMục đích sử dụng:\n\nXin cảm ơn.')
+            vhtml += (f'<p class="cb-pdf"><a class="btn btn-ghost btn-sm" href="mailto:{EMAIL_LAB}?subject={tieu_de}&amp;body={noi_dung}">Đề nghị gửi bản PDF</a>'
+                      f'<span>Lab gửi bản PDF qua email cho mục đích nghiên cứu, học tập.</span></p>')
         sl = next((v for k, v in SLIDE_CONG_BO.items() if title.startswith(k)), None)
         if sl:
             vhtml += (f'<div class="cb-slide"><a class="cb-slide-bia" href="{sl[0]}" target="_blank" rel="noopener">'
