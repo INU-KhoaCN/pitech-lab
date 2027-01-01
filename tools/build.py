@@ -98,7 +98,8 @@ ACTIVITIES = [
     ('2017', 'cong-bo', 'Công bố', 'Hai báo cáo tại Hội nghị FAIR X', 'Chuẩn hóa dữ liệu đặc trưng ảnh mức thấp trong truy vấn ảnh theo nội dung; phương pháp hiệu quả xác định điểm đánh dấu cao độ và hồi quy phi tuyến tổng hợp thanh điệu âm tiết tiếng Việt. Nhà xuất bản Khoa học tự nhiên và Công nghệ.'),
     ('2016', 'cong-bo', 'Công bố', 'Learning Interaction Measure with Relevance Feedback in Image Retrieval', 'Journal of Computer Science and Cybernetics, 2016.'),
     ('2016', 'cong-bo', 'Sách', 'Lập trình C và hệ thống nhúng', 'Đồng tác giả, 175 trang. Nhà xuất bản Khoa học tự nhiên và Công nghệ, 2016. ISBN 978-604-913-462-3.'),
-    ('2014', 'cong-bo', 'Công bố', 'Hai báo cáo tại Hội nghị FAIR 2014', 'Phương pháp logic mờ phát hiện suy giảm vận tốc xung siêu âm trong bê tông cọc khoan nhồi; mô hình trang trại chăn nuôi thông minh dựa trên kiến trúc hướng dịch vụ và mạng cảm biến không dây. Thái Nguyên, 19–20/6/2014. Ngô Hoàng Huy, Nguyễn Trịnh Nguyên và cộng sự.'),
+    ('2014', 'cong-bo', 'Công bố', 'Phương pháp phát hiện sự suy giảm vận tốc của xung siêu âm trong môi trường bê tông cọc khoan nhồi dựa trên logic mờ', 'Báo cáo tại Hội nghị khoa học quốc gia lần thứ VII về Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2014), Trường Đại học Công nghệ Thông tin và Truyền thông, Thái Nguyên, 19–20/6/2014. Ngô Hoàng Huy, Nguyễn Trịnh Nguyên, Nguyễn Thế Dũng, Nguyễn Đức Hải, Đỗ Xuân Thiệu, Nguyễn Tu Trung.'),
+    ('2014', 'cong-bo', 'Công bố', 'Xây dựng mô hình trang trại chăn nuôi gia súc thông minh dựa trên kiến trúc hướng dịch vụ và mạng cảm biến không dây', 'Báo cáo tại Hội nghị khoa học quốc gia lần thứ VII về Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2014), Trường Đại học Công nghệ Thông tin và Truyền thông, Thái Nguyên, 19–20/6/2014. Nguyễn Trịnh Nguyên, Đỗ Xuân Thiệu, Ngô Hoàng Huy, Nguyễn Tu Trung, Nguyễn Đức Hải.'),
     ('2006', 'cong-bo', 'Sách', 'Lập trình Windows với C++', 'Đồng tác giả, 3 tập, 1 300 trang. Nhà xuất bản Giao thông Vận tải, 2006.'),
 ]
 ACTIVITIES.sort(key=lambda a: -int(a[0][:4]))
@@ -133,6 +134,69 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Phương pháp phát hiện sự suy giảm vận tốc ': '''
+<p class="gt-ht">Báo cáo tại Hội nghị khoa học quốc gia lần thứ VII về Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2014), Trường Đại học Công nghệ Thông tin và Truyền thông, Đại học Thái Nguyên, 19–20/6/2014. Hình lấy từ bài báo.</p>
+<h4>Bài toán</h4>
+<p>Cọc khoan nhồi là phần móng nằm sâu trong đất, không nhìn thấy sau khi đổ bê tông. Phương pháp siêu âm xuyên lỗ (CSL, Crosshole Sonic Logging) thả đầu phát và đầu thu xuống các ống đặt sẵn trong cọc, đo thời gian xung siêu âm truyền qua bê tông ở từng độ sâu. Bê tông đồng nhất cho vận tốc ổn định; vận tốc giảm đột ngột (thường hơn 20%) báo hiệu khuyết tật như rỗng, nứt, lẫn bùn đất. Việc đọc biểu đồ và đánh dấu các đoạn suy giảm thường làm thủ công theo kinh nghiệm kỹ sư. Bài báo tự động hóa bước này bằng logic mờ.</p>
+<div class="gt-bang"><table><thead><tr><th>Vận tốc âm (m/s)</th><th>&lt; 2000</th><th>2000–3000</th><th>3000–3500</th><th>3500–4000</th><th>&gt; 4000</th></tr></thead><tbody>
+<tr><td>Chất lượng bê tông</td><td>Rất kém</td><td>Kém</td><td>Trung bình</td><td>Tốt</td><td>Rất tốt</td></tr>
+<tr><td>Cấp chất lượng cọc</td><td>V</td><td>IV</td><td>III</td><td>II</td><td>I</td></tr>
+</tbody></table></div>
+<p>Bảng trên là phân loại theo tiêu chuẩn ASTM D6760 mà bài báo dùng làm điểm xuất phát.</p>
+<h4>Quy trình đề xuất</h4>
+<ul>
+<li><strong>Xác định thời gian đến FAT.</strong> Thời gian đến đầu tiên (FAT) là khoảng từ lúc phát xung đến lúc đầu thu nhận tín hiệu đầu tiên. Bài báo dùng hai cửa sổ trượt, một dài và một ngắn nằm bên phải, dịch dần theo từng mẫu; FAT được đặt tại thời điểm tỉ số biên độ trung bình của hai cửa sổ vượt ngưỡng.</li>
+<li><strong>Dựng biểu đồ vận tốc.</strong> Tại mỗi độ sâu, vận tốc bằng khoảng cách giữa tâm hai ống đo chia cho FAT; vẽ vận tốc theo chiều sâu cọc.</li>
+<li><strong>Mờ hóa theo kinh nghiệm chuyên gia.</strong> Năm nhãn chất lượng (rất kém, kém, trung bình, tốt, rất tốt) được biểu diễn bằng năm hàm thuộc hình thang, cho phép các khoảng chồng lên nhau thay vì cắt cứng như bảng tiêu chuẩn.</li>
+<li><strong>Vận tốc đại diện cho từng nhãn.</strong> Sau khi phân hoạch dữ liệu, mỗi tập mờ có một vận tốc đại diện V<sub>tb</sub>, tính theo một trong ba cách: trung bình, trung vị hoặc trọng tâm (trung bình có trọng số là độ thuộc).</li>
+<li><strong>Sáu luật đánh giá.</strong> Đánh dấu độ sâu không đo được; gán nhãn rất kém, kém, rất tốt theo khoảng; với nhãn trung bình và tốt, nếu vận tốc tại độ sâu đó thấp hơn một tỉ lệ của V<sub>tb</sub> của tập thì báo suy giảm vận tốc từ 20% trở lên.</li>
+</ul>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/f14-sa-fat.webp" width="532" height="416" loading="lazy" alt="Đồ thị một xung siêu âm với khoảng thời gian đến FAT được đánh dấu"><figcaption>Hình 1. Giá trị FAT của một xung siêu âm.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/f14-sa-ong.webp" width="419" height="96" loading="lazy" alt="Sơ đồ bố trí 2, 3, 4 ống đo siêu âm trong cọc và cọc barrette"><figcaption>Hình 2. Bố trí ống đo: A1 cọc đường kính đến 60 cm (2 ống); A2 từ 60 đến 100 cm (3 ống); A3 trên 100 cm (từ 4 ống); A4 cọc barrette.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-sa-cua-so.webp" width="604" height="196" loading="lazy" alt="Phương pháp hai cửa sổ dài và ngắn trượt trên tín hiệu siêu âm"><figcaption>Hình 3. Phương pháp cửa sổ xác định FAT.</figcaption></figure>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/f14-sa-frame.webp" width="1335" height="190" loading="lazy" alt="Ba khung tín hiệu ở ba độ sâu khác nhau với ba giá trị FAT"><figcaption>Hình 4. Ba khung tín hiệu ở các độ sâu khác nhau, ứng với ba giá trị FAT khác nhau.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-sa-ham-thuoc.webp" width="798" height="230" loading="lazy" alt="Năm hàm thuộc hình thang cho các nhãn chất lượng bê tông theo vận tốc"><figcaption>Hình 8. Thiết kế hàm thuộc hình thang cho năm nhãn chất lượng theo vận tốc (0–6000 m/s).</figcaption></figure>
+<h4>Thực nghiệm tại hiện trường</h4>
+<p>Thiết bị gồm máy tính, card số hóa 12 bit, tốc độ lấy mẫu 500.000 mẫu/giây, bộ phát xung 200–800 V, bộ thu và bộ kéo cáp; mỗi khung tín hiệu có 294 mẫu. Dữ liệu lấy từ ba cọc thật: N17 và N09 (công trình Kim Văn – Kim Lũ) và CN140-303 (công trình Nam Đô Complex), mặt cắt 2–4, khoảng cách hai ống 1,17–1,2 m.</p>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/f14-sa-van-toc.webp" width="1293" height="590" loading="lazy" alt="Biểu đồ thời gian đến và biểu đồ vận tốc theo độ sâu của ba cọc N17, N09 và CN140-303"><figcaption>Biểu đồ thời gian đến FAT theo độ sâu và biểu đồ vận tốc sóng của ba cọc N17, N09, CN140-303.</figcaption></figure>
+<ul>
+<li><strong>Cọc N17.</strong> Từ 4,03 m đến 61,95 m vận tốc trên 4000 m/s, xếp loại rất tốt; bê tông tương đối đồng nhất, đủ điều kiện sử dụng.</li>
+<li><strong>Cọc CN140-303.</strong> Từ 4,03 m đến 19,4 m trên 4000 m/s (rất tốt), từ 19,4 m đến 41 m khoảng 3700–4000 m/s (tốt). Thuật toán tự đánh dấu các đoạn suy giảm vận tốc ở 14–23 m và 23–30,5 m, nhìn rõ trên xung tại độ sâu 29,5 m.</li>
+</ul>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-sa-suy-giam.webp" width="855" height="650" loading="lazy" alt="Biểu đồ vận tốc cọc CN140-303 với các vị trí suy giảm vận tốc được đánh dấu bằng đường đỏ"><figcaption>Cọc CN140-303: (a) vận tốc theo toàn bộ chiều sâu; (b), (c) các đoạn 14–23 m và 23–30,5 m có suy giảm vận tốc, được thuật toán đánh dấu.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/f14-sa-xung-295.webp" width="360" height="120" loading="lazy" alt="Xung siêu âm tại độ sâu 29,5 m có suy giảm vận tốc"><figcaption>Xung siêu âm tại độ sâu 29,5 m, nơi xuất hiện suy giảm vận tốc.</figcaption></figure>
+<h4>Ý nghĩa</h4>
+<p>Biểu diễn nhãn chất lượng bằng tập mờ là lựa chọn tự nhiên vì ranh giới giữa các mức vận tốc vốn không cứng. Cách tính vận tốc đại diện theo trọng tâm, trung bình hay trung vị cho phép so sánh từng độ sâu với chuẩn của chính cọc đó, thay vì một ngưỡng cố định. Kết quả vẫn là công cụ hỗ trợ: chẩn đoán cuối cùng do kỹ sư kiểm định đưa ra.</p>
+''',
+    'Xây dựng mô hình trang trại chăn nuôi gi': '''
+<p class="gt-ht">Báo cáo tại Hội nghị khoa học quốc gia lần thứ VII về Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2014), Trường Đại học Công nghệ Thông tin và Truyền thông, Đại học Thái Nguyên, 19–20/6/2014. Hình lấy từ bài báo.</p>
+<h4>Bài toán</h4>
+<p>Chăn nuôi gia súc quy mô trang trại cần giữ ánh sáng, nhiệt độ, độ ẩm và nồng độ CO<sub>2</sub> trong chuồng ở mức phù hợp, đồng thời theo dõi đàn và phát hiện sớm sự cố. Làm thủ công thì tốn người và phản ứng chậm. Bài báo đề xuất mô hình trang trại thông minh: mạng cảm biến không dây và camera thu thập dữ liệu, máy chủ tự điều khiển thiết bị và cảnh báo, người nuôi theo dõi và điều khiển mọi lúc mọi nơi qua web hoặc điện thoại.</p>
+<h4>Kiến trúc ba tầng theo hướng dịch vụ</h4>
+<ul>
+<li><strong>Tầng vật lý.</strong> Cảm biến môi trường (ánh sáng, nhiệt độ, độ ẩm, CO<sub>2</sub>) trên các nút PSoC tạo thành mạng không dây; camera trong chuồng theo dõi đàn, camera ngoài chống trộm và cháy; các thiết bị điều khiển như đèn, máy tạo ẩm, điều hòa, quạt thông gió.</li>
+<li><strong>Tầng trung gian.</strong> Năm thành phần: quản lý cảm biến, quản lý dữ liệu video, quản lý thiết bị, cơ sở dữ liệu trang trại và máy chủ quản lý. Máy chủ định kỳ so sánh dữ liệu đo với giá trị chuẩn để điều khiển thiết bị.</li>
+<li><strong>Tầng ứng dụng.</strong> Dịch vụ cho máy tính, web, PDA và điện thoại thông minh; thêm hệ thống thông tin quản lý đàn lợn.</li>
+</ul>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-cn-kien-truc.webp" width="659" height="315" loading="lazy" alt="Cấu trúc ba tầng của hệ thống trang trại: tầng vật lý, tầng giữa và tầng ứng dụng"><figcaption>Hình 4. Cấu trúc hệ thống trang trại chăn nuôi gia súc.</figcaption></figure>
+<h4>Các dịch vụ</h4>
+<ul>
+<li><strong>Giám sát môi trường.</strong> Cảm biến gửi dữ liệu định kỳ; bộ quản lý cảm biến tách giá trị, chuẩn hóa đơn vị và ghi vào cơ sở dữ liệu để hiển thị cho người dùng.</li>
+<li><strong>Giám sát video.</strong> Video từ camera được phát trực tuyến qua web theo thời gian thực.</li>
+<li><strong>Điều khiển thiết bị tự động và bằng tay.</strong> Khi giá trị đo lệch khỏi chuẩn, máy chủ kiểm tra trạng thái thiết bị và bật, tắt cho phù hợp; người dùng cũng có thể ra lệnh qua giao diện.</li>
+<li><strong>Cảnh báo nguy hiểm.</strong> Báo cho người nuôi theo thời gian thực khi thời tiết hay trạng thái trang trại thay đổi bất thường, kèm đề xuất biện pháp khẩn cấp.</li>
+</ul>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-cn-moi-truong.webp" width="633" height="283" loading="lazy" alt="Sơ đồ tuần tự dịch vụ giám sát môi trường"><figcaption>Hình 5. Quy trình dịch vụ giám sát môi trường.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-cn-video.webp" width="632" height="246" loading="lazy" alt="Sơ đồ tuần tự dịch vụ giám sát video"><figcaption>Hình 6. Quy trình dịch vụ giám sát video.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/f14-cn-tu-dong.webp" width="394" height="476" loading="lazy" alt="Sơ đồ tuần tự dịch vụ điều khiển tự động thiết bị"><figcaption>Hình 7. Quy trình dịch vụ điều khiển tự động thiết bị.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-cn-canh-bao.webp" width="567" height="329" loading="lazy" alt="Sơ đồ tuần tự so sánh dữ liệu cảm biến với giá trị chuẩn và thông báo người dùng"><figcaption>Quy trình so sánh dữ liệu cảm biến với giá trị chuẩn rồi thông báo người dùng.</figcaption></figure>
+<h4>Mạng cảm biến không dây trên PSoC</h4>
+<p>Mỗi nút cảm biến dùng vi mạch PSoC của Cypress, vốn có sẵn các khối tương tự và số bên trong nên không cần mạch ngoài ngoài cảm biến: tín hiệu đi qua bộ đệm, khuếch đại, lọc, ADC rồi SPI tới mô-đun vô tuyến CyFi ở băng tần 2,4 GHz (trải phổ trực tiếp DSSS, tốc độ 250 Kbps hoặc 1 Mbps). Các nút nối theo mạng hình sao về một trung tâm (hub); cấu hình đơn giản, đổi lại các nút không liên lạc trực tiếp với nhau.</p>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/f14-cn-nut.webp" width="730" height="181" loading="lazy" alt="Sơ đồ nút cảm biến PSoC: cảm biến, bộ đệm, khuếch đại, lọc, ADC, SPI, mô-đun RF"><figcaption>Hình 11. Nút cảm biến sử dụng PSoC.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/f14-cn-sao.webp" width="350" height="259" loading="lazy" alt="Mạng hình sao gồm năm nút cảm biến nối về một hub"><figcaption>Hình 12. Mạng hình sao.</figcaption></figure>
+<h4>Triển khai thử nghiệm</h4>
+<p>Hệ thống được xây dựng và chạy thử tại trang trại nuôi lợn của hợp tác xã Cổ Đông, Sơn Tây, Hà Nội, giúp chủ trang trại theo dõi và điều khiển môi trường chuồng nuôi từ xa.</p>
+''',
     'Một phương pháp mới để nâng cao độ tương phản': '''
 <p class="gt-ht">Phần giới thiệu dựa trên Luận án tiến sĩ của Nguyễn Văn Quyền (Học viện Khoa học và Công nghệ, 2019), mục 2.1, nơi trình bày chi tiết kết quả của bài này. Hình lấy từ luận án.</p>
 <h4>Bài toán</h4>
@@ -580,7 +644,7 @@ THUAT_NGU_VI = sorted({
     'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
     'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'phản hồi tường minh thưa', 'đại số gia tử', 'gia tử', 'độ đo tính mờ', 'khoảng mờ', 'độ tương phản', 'độ sáng xung quanh', 'độ thuần nhất', 'phân cụm mờ', 'toán tử mờ hóa', 'hằng số khuếch đại', 'entropy mờ', 'luật ngôn ngữ', 'số mờ trực cảm', 'hàm thuộc', 'hàm không thuộc', 'độ do dự', 'số mẫu hiệu dụng', 'độ chồng lấp', 'khung nhìn', 'truy hồi sớm', 'truy hồi sâu', 'phản lý tưởng', 'điểm lý tưởng', 'độ đo tương đồng', 'thành phần hình học', 'thành phần bằng chứng', 'mức hài lòng', 'sai số nhóm', 'độ mới', 'dự đoán cá nhân', 'bất định', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
 }, key=len, reverse=True)
-TEN_RIENG = {'TID2013', 'ESIHE', 'RICE', 'GHMF', 'ROHIM', 'FCM', 'BiomedCLIP', 'DermNet', 'ROCOv2', 'SCIN', 'GDPCP', 'NMF', 'Borda', 'Count', 'TOPSIS', 'NeuMF', 'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
+TEN_RIENG = {'PSoC', 'CyFi', 'ASTM', 'CSL', 'FAT', 'TID2013', 'ESIHE', 'RICE', 'GHMF', 'ROHIM', 'FCM', 'BiomedCLIP', 'DermNet', 'ROCOv2', 'SCIN', 'GDPCP', 'NMF', 'Borda', 'Count', 'TOPSIS', 'NeuMF', 'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
              'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
              'RecBole', 'Transformer', 'Copeland', 'Lean', 'Gauss', 'Euclid', 'Dijkstra', 'Boolean', 'Hermitian', 'Unitary', 'Euclidean', 'Manhattan', 'Cosine', 'Embedding', 'Bayes', 'Markov', 'Lagrange', 'Taylor', 'Fourier'}
 _re_latin = re.compile(r"(?<![\w>])([A-Za-z][A-Za-z0-9+@./&\-]*[A-Za-z0-9+]|[0-9]+[KM])(?![\w<])")
