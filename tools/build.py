@@ -88,7 +88,7 @@ ACTIVITIES = [
     ('2020', 'cong-bo', 'Công bố', 'Enhancing the Performance of Manifold Ranking in Image Retrieval using Combined Rank on Low-level Features and Embedded Vectors', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2020.'),
     ('2020', 'cong-bo', 'Công bố', 'A Modified Efficient Manifold Ranking Algorithm for Large Database Image Retrieval', 'Nonlinear Phenomena in Complex Systems (Scopus), 2020.'),
     ('2020', 'cong-bo', 'Công bố', 'A New Computational Method for Determining Parameters Representing Fundamental Frequency Contours of Speech Words', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2020.'),
-    ('2020', 'cong-bo', 'Công bố', 'Về hệ luật ngôn ngữ xây dựng toán tử Hint và ứng dụng tăng cường độ tương phản ảnh màu', 'Tạp chí Nghiên cứu Khoa học và Công nghệ Quân sự, 2020 (bài tiếng Việt).'),
+    ('2020', 'cong-bo', 'Công bố', 'Về một hệ luật ngôn ngữ xây dựng toán tử Hint và áp dụng trong nâng cao độ tương phản ảnh mầu', 'Tạp chí Khoa học, Trường Đại học Hải Phòng, số 1, 01/2020, tr. 49–58. Nguyễn Văn Quyền. Mở rộng hệ 5 luật của toán tử Hint trong bài Applied Soft Computing 2019 thành hệ 7 luật với hai gia tử very và little.'),
     ('2019', 'cong-bo', 'Công bố', 'Multichannel Image Contrast Enhancement Based on Linguistic Rule-Based Intensificators', 'Applied Soft Computing 76 (2019) 744–762, Elsevier (SCIE, Q1). Ngô Hoàng Huy, Nguyễn Cát Hồ, Nguyễn Văn Quyền. Đề tài NAFOSTED 102.01-2017.06.', 'https://doi.org/10.1016/j.asoc.2018.12.034', 'DOI 10.1016/j.asoc.2018.12.034'),
     ('2019', 'cong-bo', 'Công bố', 'A Novel Non-Gaussian Feature Normalization Method and its Application in Content Based Image Retrieval', 'Nonlinear Phenomena in Complex Systems (Scopus), 2019.'),
     ('2019', 'cong-bo', 'Công bố', 'Enhancing Remote Sensing Image Contrast based on Combination of Fuzzy Logic and Local Approach', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2019.'),
@@ -117,7 +117,7 @@ FIELD_OF = [
     ('Learning Interaction Measure', 'cbir'), ('Ba báo cáo tại Hội nghị FAIR 2024', 'cbir khac'), ('Hai báo cáo tại Hội nghị FAIR X', 'cbir khac'),
     ('Consensus-Driven Group Recommendation', 'grs'), ('Jaccard-Integrated Collaborative', 'grs'),
     ('Evaluating Open-Weight Language Models', 'llm'), ('Reliability-Oriented Vietnamese Legal', 'llm'), ('A RabbitMQ-Driven Microservice', 'llm'),
-    ('Multichannel Image Contrast', 'ha'), ('Về hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Một phương pháp mới để nâng cao độ tương phản', 'ha'), ('Xây dựng độ đo thuần nhất và nâng cao', 'ha'),
+    ('Multichannel Image Contrast', 'ha'), ('Về một hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Một phương pháp mới để nâng cao độ tương phản', 'ha'), ('Xây dựng độ đo thuần nhất và nâng cao', 'ha'),
     ('Enhancing Remote Sensing Image Contrast', 'ha'), ('Hedge-algebra linguistic risk triage', 'ha'),
 ]
 
@@ -134,6 +134,25 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Về một hệ luật ngôn ngữ xây dựng toán tử Hint': '''
+<p class="gt-ht">Bài bổ sung cho bài <a href="#cb-multichannel-image-contrast-enhancement-based-on">Applied Soft Computing 2019</a> (Ngô Hoàng Huy, Nguyễn Cát Hồ, Nguyễn Văn Quyền), nơi toán tử Hint được đề xuất. Tạp chí Khoa học, Trường Đại học Hải Phòng, số 1, tháng 1/2020, tr. 49–58.</p>
+<h4>Câu hỏi của bài</h4>
+<p>Toán tử Hint trong bài 2019 được dựng từ hệ 5 luật chỉ dùng một gia tử <em>very</em>: "nếu x là 0 thì y là 0; x là c<sup>−</sup> thì y là very c<sup>−</sup>; x là W thì y là W; x là c<sup>+</sup> thì y là very c<sup>+</sup>; x là 1 thì y là 1". Nếu chuyên gia mô tả kỹ hơn bằng nhiều gia tử hơn, toán tử có thay đổi, có tốt hơn không?</p>
+<h4>Nền tảng dùng lại</h4>
+<ul>
+<li>Đại số gia tử tuyến tính, hàm độ đo tính mờ fm, hàm dấu sign và ánh xạ định lượng ngữ nghĩa v (Định nghĩa 2.1–2.3, Mệnh đề 2.1–2.3).</li>
+<li>Phương pháp giải hệ luật bằng nội suy trên siêu mặt ngữ nghĩa S<sub>norm</sub>.</li>
+<li>Định nghĩa toán tử HAINT và Định lý 1 của bài 2019: với m = β<sub>Y</sub><sup>2</sup>/β<sub>X</sub> &lt; 1, Hint có dạng tường minh theo γ = log((1 − mβ<sub>X</sub>)/(1 + mβ<sub>X</sub>)) / log((1 − β<sub>X</sub>)/(1 + β<sub>X</sub>)).</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/mh-hint-duong-cong.webp" width="1650" height="690" loading="lazy" alt="Minh họa: đồ thị hàm Hint dạng chữ S so với đường y bằng x cho hai bộ tham số"><figcaption>Minh họa: đường cong Hint tính theo công thức (7)–(8) của bài với hai bộ tham số; càng xa θ, điểm tối càng tối hơn và điểm sáng càng sáng hơn. Bài báo có hai hình tương tự (Hình 1, 2).</figcaption></figure>
+<h4>Hệ 7 luật với hai gia tử</h4>
+<div class="gt-ct">R<sub>1</sub>–R<sub>3</sub>: c<sup>−</sup> → c<sup>−</sup>, c<sup>+</sup> → c<sup>+</sup>, W → W; &nbsp; R<sub>4</sub>: low → very low; &nbsp; R<sub>5</sub>: high → very high; &nbsp; R<sub>6</sub>: little low → low; &nbsp; R<sub>7</sub>: little high → high &nbsp; (kèm điều kiện v<sub>Y</sub>(y) ≤ v<sub>X</sub>(x))</div>
+<div class="gt-dl"><p><strong>Mệnh đề 3.1.</strong> Với β<sub>X</sub> ∈ (β<sub>Y</sub><sup>2</sup>, 1) và m = β<sub>Y</sub><sup>2</sup>/β<sub>X</sub>, nếu β<sub>Y</sub> ∈ [0,7; 1) thì F(v<sub>X</sub>(little low)) &gt; v<sub>Y</sub>(low), đồng thời v<sub>Y</sub>(little low) &gt; F(v<sub>X</sub>(little low)). Nói cách khác, chính toán tử Hint của bài 2019 đã thỏa luôn hai luật mới R<sub>6</sub> và R<sub>7</sub>.</p>
+<p>Chứng minh dùng bất đẳng thức Bernoulli với 0 &lt; γ &lt; m và đưa về điều kiện β<sub>Y</sub><sup>3</sup> + 2β<sub>Y</sub><sup>2</sup> + β<sub>Y</sub> ≥ 2, đúng khi β<sub>Y</sub> ≥ 0,7. Nhận xét sau mệnh đề cho thấy có thể nới miền thành β<sub>Y</sub> ∈ [0,6321; 1), kiểm tra bằng đồ thị hai vế của bất đẳng thức (19).</p></div>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/hint7-h3.webp" width="1200" height="685" loading="lazy" alt="Đồ thị hai hàm số vế trái và vế phải của bất đẳng thức 19"><figcaption>Hình 3 của bài: đồ thị hai vế của bất đẳng thức (19), dùng để kiểm tra miền tham số.</figcaption></figure>
+<h4>Kết luận</h4>
+<p>Hint dựng từ hệ 7 luật hai gia tử cho kết quả tăng độ tương phản tương đương Hint dựng từ hệ 5 luật một gia tử. Thêm luật và gia tử chưa chắc làm toán tử tốt hơn; hệ 5 luật của bài 2019 là đủ, và điều đó củng cố cách chọn tham số đơn giản của bài 2019.</p>
+''',
     'Phương pháp phát hiện sự suy giảm vận tốc ': '''
 <p class="gt-ht">Báo cáo tại Hội nghị khoa học quốc gia lần thứ VII về Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2014), Trường Đại học Công nghệ Thông tin và Truyền thông, Đại học Thái Nguyên, 19–20/6/2014. Hình lấy từ bài báo.</p>
 <h4>Bài toán</h4>
@@ -222,6 +241,11 @@ GIOI_THIEU_CONG_BO = {
 <figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/qt-la24.webp" width="905" height="334" loading="lazy" alt="Ảnh mờ hóa của ảnh #1 theo Cheng và theo thuật toán đề xuất"><figcaption>Hình 2.4 (luận án). Ảnh mờ hóa của #1: (a) một dải động; (b) thuật toán đề xuất. Vùng khung chữ nhật ở (a) mất chi tiết.</figcaption></figure>
 <figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/qt-la25.webp" width="526" height="334" loading="lazy" alt="Kênh B của ảnh biến đổi theo Cheng và theo thuật toán đề xuất"><figcaption>Hình 2.5 (luận án). Kênh B của ảnh biến đổi: (a) một dải động; (b) thuật toán đề xuất.</figcaption></figure>
 <figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la27.webp" width="1296" height="632" loading="lazy" alt="Sáu cặp ảnh mờ hóa: ảnh trái theo một dải động, ảnh phải theo thuật toán đề xuất"><figcaption>Hình 2.7 (luận án). Phép mờ hóa cho sáu ảnh thử; trong mỗi cặp, ảnh trái dùng một dải động, ảnh phải dùng thuật toán đề xuất.</figcaption></figure>
+<h4>Các bài liên quan trong cùng hướng nghiên cứu</h4>
+<ul>
+<li><strong><a href="#cb-multichannel-image-contrast-enhancement-based-on">Applied Soft Computing 2019</a>.</strong> Phép biến đổi nhiều dải động của bài này trở thành toán tử mờ hóa F<sub>k</sub> trong thuật toán Hint-FC<sub>fz</sub>; ở đó FCM được áp dụng cho cả ảnh nhiều kênh, và độ sáng từng điểm được tăng cường bằng toán tử Hint dựng từ hệ luật ngôn ngữ.</li>
+<li><strong><a href="#cb-ve-mot-he-luat-ngon-ngu">Bài 2020 về hệ 7 luật</a>.</strong> Bổ sung cho bài 2019: chứng minh Hint dựng từ hệ 5 luật (chỉ gia tử very) thỏa luôn hệ 7 luật có thêm gia tử little, và cho kết quả tương đương.</li>
+</ul>
 <h4>Ý nghĩa</h4>
 <p>Phép biến đổi nhiều dải động là bước chuẩn bị cho toán tử tăng tương phản theo đại số gia tử: nó được dùng lại trong bài về độ đo thuần nhất (2017) và phát triển thành toán tử mờ hóa của bài Applied Soft Computing 2019.</p>
 ''',
@@ -348,6 +372,12 @@ GIOI_THIEU_CONG_BO = {
 <figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h7.webp" width="1600" height="791" loading="lazy" alt="Hình 7: ảnh I02 của TID2013 và ảnh kết quả của các phương pháp so sánh"><figcaption>Hình 7. Ảnh I02 (TID2013, tối và tương phản thấp) và kết quả của ESIHE, RICE, GHMF, ROHIM, Hint-FC<sub>fz</sub>. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
 <figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h8.webp" width="1600" height="860" loading="lazy" alt="Hình 8: ảnh I10 của TID2013 và ảnh kết quả của các phương pháp so sánh"><figcaption>Hình 8. Ảnh I10 (TID2013) và kết quả của các phương pháp. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
 <figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h9.webp" width="1600" height="1424" loading="lazy" alt="Hình 9: ảnh I24 của TID2013 và ảnh kết quả của các phương pháp so sánh"><figcaption>Hình 9. Ảnh I24 (TID2013) và kết quả của các phương pháp. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<h4>Các bài bổ sung</h4>
+<ul>
+<li><strong><a href="#cb-mot-phuong-phap-moi-de-nang">Tạp chí CNTT&amp;TT, 06/2017</a></strong> (Nguyễn Văn Quyền, Trần Thái Sơn, Nguyễn Tân Ân, Ngô Hoàng Huy, Đặng Duy An). Đặt nền cho bước 1 của Hint-FC<sub>fz</sub>: phân cụm mờ FCM cả tổ hợp kênh, lược đồ xám mờ theo từng cụm và nhiều dải động mức xám để dựng phép biến đổi kênh ảnh bảo toàn thứ tự.</li>
+<li><strong><a href="#cb-xay-dung-do-do-thuan-nhat">Tạp chí CNTT&amp;TT, 12/2017</a></strong> (Nguyễn Văn Quyền, Ngô Hoàng Huy, Nguyễn Cát Hồ, Trần Thái Sơn). Tìm phép gộp tốt hơn cho độ thuần nhất, tiền đề của độ đo HO<sub>MP</sub>.</li>
+<li><strong><a href="#cb-ve-mot-he-luat-ngon-ngu">Tạp chí Khoa học ĐH Hải Phòng, 01/2020</a></strong> (Nguyễn Văn Quyền). Mở rộng hệ 5 luật của Hint thành hệ 7 luật với hai gia tử very và little; Mệnh đề 3.1 chứng minh Hint của bài này thỏa luôn hai luật mới khi β<sub>Y</sub> ≥ 0,7 (có thể nới đến 0,6321), và thực nghiệm cho kết quả tương đương. Nghĩa là hệ 5 luật một gia tử đã đủ.</li>
+</ul>
 <h4>Hướng tiếp theo</h4>
 <ul>
 <li>Thử hệ luật phức tạp hơn năm luật và nhiều gia tử hơn.</li>
