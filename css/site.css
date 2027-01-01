@@ -853,3 +853,10 @@ strong.thuoc-tinh { font-weight: 700; color: var(--ink); text-decoration: underl
 .cb-gt-nd em { font-style: normal; font-weight: 700; color: #a86a10; }
 .gt-hinh--hep { max-width: 480px; margin-left: auto; margin-right: auto; } .gt-hinh figcaption { font-size: .88rem; color: var(--ink-2); margin-top: 8px; text-align: center; }
 .gt-ht { padding: 10px 14px; border-left: 3px solid var(--amber, #e2a33b); background: #fff8ea; border-radius: 6px; }
+.gt-ct { font-family: "Cambria Math", "STIX Two Math", Cambria, "Times New Roman", serif; font-size: 1.02em; background: var(--soft, #eef7f4); border-radius: 8px; padding: 10px 14px; margin: 10px 0; overflow-x: auto; text-align: center; line-height: 1.7; }
+span.gt-ct { display: block; }
+.gt-dl { border-left: 3px solid var(--teal, #0f7a6c); background: #f6fbfa; padding: 10px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+.gt-dl p { margin: 0 0 6px; }
+.gt-hinh--vua { max-width: 720px; margin-left: auto; margin-right: auto; }
+.gt-hinh img { background: #fff; }
+.gt-nguon { font-size: .88rem; color: var(--ink-2); }

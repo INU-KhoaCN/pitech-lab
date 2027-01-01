@@ -132,6 +132,94 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Multichannel Image Contrast Enhancement': '''
+<h4>Bài toán</h4>
+<p>Tăng độ tương phản ảnh màu theo <em>hướng trực tiếp</em>: thay đổi độ sáng tại từng điểm ảnh thay vì biến đổi lược đồ xám (hướng gián tiếp). Hướng trực tiếp hiệu quả hơn nhưng khó, vì phải giữ cân bằng giữa đặc trưng toàn cục và chi tiết cục bộ. Bài báo cho phép chuyên gia mô tả cách tăng tương phản bằng <em>luật ngôn ngữ</em> như "nếu độ sáng là thấp thì độ sáng mới là rất thấp", rồi dùng đại số gia tử để chuyển hệ luật đó thành một hàm chữ S số học tác động lên từng điểm ảnh.</p>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/ice-hint-tom-tat.webp" width="1100" height="1270" loading="lazy" alt="Tóm tắt đồ họa của bài báo: chuyên gia đưa hệ luật ngôn ngữ và tham số mờ; phân cụm mờ FCM trên toàn ảnh; dựng toán tử mờ hóa; tính độ thuần nhất HO_MP, độ sáng xung quanh, hằng số khuếch đại; áp dụng toán tử Hint cho từng kênh; ghép các kênh thành ảnh kết quả"><figcaption>Tóm tắt đồ họa (graphical abstract) của bài báo. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<h4>Bốn đóng góp</h4>
+<ul>
+<li><strong>Hình thức hóa bằng đại số gia tử.</strong> Miền từ của biến độ sáng được mô hình bằng đại số gia tử; chỉ cần vài tham số mờ là tính được ngữ nghĩa số của mọi từ, nên hệ luật của chuyên gia biến thành một lưới điểm trong [0, 1]<sup>2</sup> và giữ được tính đơn điệu.</li>
+<li><strong>Toán tử tăng tương phản Hint.</strong> Phân rã bộ tăng tương phản trực tiếp thành các toán tử định nghĩa theo từng điểm ảnh; dựng Hint là hàm nội suy phi tuyến đi qua năm điểm của hệ luật và đối xứng quanh độ sáng trung hòa θ, có chứng minh (Bổ đề 1, Định lý 1–2).</li>
+<li><strong>Độ đo thuần nhất HO<sub>MP</sub>.</strong> Sau khi thử hơn 30 cách kết hợp bốn thành phần độ đo của Cheng và cộng sự (2003), chọn phép Max-Product cho ảnh độ thuần nhất mượt hơn.</li>
+<li><strong>Phân cụm mờ toàn ảnh.</strong> Lần đầu áp dụng phân cụm mờ C-means chuẩn (FCM) cho cả ảnh nhiều kênh trong bài toán này; hình chiếu các cụm lên từng kênh được gộp lại thành toán tử mờ hóa, giúp giữ đặc trưng vùng khi đổi độ sáng từng điểm.</li>
+</ul>
+<h4>Nền tảng đại số gia tử</h4>
+<p>Miền từ của biến ngôn ngữ X được hình thức hóa thành cấu trúc thứ tự A<sub>X</sub> = (Dom(X), G, C, H, ≤) với hai từ nguyên thủy G = {c<sup>−</sup>, c<sup>+</sup>} (ví dụ tối, sáng), hằng C = {0, W, 1} (W là từ trung hòa) và tập gia tử H = H<sup>−</sup> ∪ H<sup>+</sup> như <em>rất</em> (V), <em>hơi</em> (L). Mỗi từ có dấu đại số quyết định gia tử làm nó tăng hay giảm; tập H(x) gồm các từ sinh từ x là mô hình tính mờ của x.</p>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h1.webp" width="1800" height="371" loading="lazy" alt="Hình 1: cấu trúc ngữ nghĩa nhiều mức của Dom(X) và cấu trúc tương ứng của các khoảng mờ của các từ"><figcaption>Hình 1. Cấu trúc ngữ nghĩa nhiều mức của Dom(X) (phần 1) và cấu trúc tương ứng các khoảng mờ ℑ(x) của các từ (phần 2). Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<p>Ánh xạ định lượng ngữ nghĩa (SQM) f đưa mỗi từ về một giá trị trong [0, 1] và mỗi H(x) về một khoảng mờ ℑ(x) có độ dài fm(x). Độ đo tính mờ thỏa các tiên đề:</p>
+<div class="gt-ct">fm(c<sup>−</sup>) + fm(c<sup>+</sup>) = 1, &nbsp; Σ<sub>h∈H</sub> fm(hx) = fm(x), &nbsp; fm(hx) = μ(h)·fm(x), &nbsp; α + β = Σ<sub>h∈H</sub> μ(h) = 1.</div>
+<p>Vì vậy khi biết vài tham số độc lập fm(c<sup>−</sup>), μ(h) là tính được ngữ nghĩa số và khoảng mờ của mọi từ, dù có vô số từ. Bài báo đưa công thức đệ quy tính f(x) và hai ví dụ: với fm(c<sup>−</sup>) = 0,45 và μ(V) = 0,55, từ "hơi rất sáng" (LVc<sup>+</sup>) có f ≈ 0,772, tương ứng độ sáng khoảng 197 trên thang 0–255.</p>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h2.webp" width="1708" height="304" loading="lazy" alt="Hình 2: một phần cấu trúc con của các khoảng mờ của một số từ nằm trong khoảng mờ của s"><figcaption>Hình 2. Một phần cấu trúc con các khoảng mờ trong ℑ(s) (Ví dụ 1 của bài báo). Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/ice-hint-h3.webp" width="1000" height="274" loading="lazy" alt="Hình 3: vị trí của khoảng mờ ℑ(LVc+) trong ℑ(Vc+)"><figcaption>Hình 3. Vị trí của ℑ(LVc<sup>+</sup>) trong ℑ(Vc<sup>+</sup>) (Ví dụ 2). Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<h4>Phân rã bộ tăng tương phản trực tiếp</h4>
+<p>Trên mỗi kênh, bộ tăng tương phản được phân rã thành các toán tử định nghĩa theo từng điểm ảnh:</p>
+<ul>
+<li><strong>Mờ hóa F.</strong> Ánh xạ độ sáng về [0, 1] bằng một hàm tăng.</li>
+<li><strong>Độ sáng xung quanh S.</strong> Tính độ sáng nền b trong cửa sổ quanh điểm ảnh.</li>
+<li><strong>Độ đo tương phản C.</strong> c(b, l) = |l − b| / (l + b).</li>
+<li><strong>Tăng tương phản CE.</strong> Thỏa CE(c) ≥ c.</li>
+<li><strong>Bộ tăng tương phản CI.</strong> Giữ nguyên l = b, làm tối hơn khi l &lt; b, sáng hơn khi l &gt; b; viết được dưới dạng CI = C<sup>−1</sup> ∘ CE ∘ C.</li>
+</ul>
+<h4>Hệ luật và toán tử Hint</h4>
+<p>Hệ luật chuyên gia dùng trong bài gồm năm luật nối độ sáng vào X với độ sáng ra Y:</p>
+<div class="gt-ct">Nếu X là 0 thì Y là 0; &nbsp; X là c<sup>−</sup> thì Y là rất c<sup>−</sup>; &nbsp; X là W thì Y là W; &nbsp; X là c<sup>+</sup> thì Y là rất c<sup>+</sup>; &nbsp; X là 1 thì Y là 1.</div>
+<p>Qua SQM, năm luật thành năm điểm (v<sub>X</sub>(x<sub>k</sub>), v<sub>Y</sub>(y<sub>k</sub>)) xác định gần đúng một hàm chữ S.</p>
+<div class="gt-dl"><p><strong>Định nghĩa 1 (toán tử Hint).</strong> Hint là mọi hàm liên tục đi qua năm điểm lưới sinh từ hệ luật và là một bộ tăng tương phản đối với b = v<sub>X</sub>(W) = θ.</p></div>
+<div class="gt-dl"><p><strong>Bổ đề 1.</strong> Với mọi a, τ ∈ (0, 1):</p>
+<ul>
+<li>(i) ((1 − a)/(1 + a))<sup>τ</sup> &lt; (1 − τa)/(1 + τa);</li>
+<li>(ii) tồn tại γ = γ(a, τ) ∈ (0, 1) sao cho ((1 − a)/(1 + a))<sup>γ</sup> = (1 − τa)/(1 + τa), và γ &lt; τ; kèm các bất đẳng thức so sánh cho l ở hai phía của a.</li>
+</ul>
+<p>Bổ đề cho thấy phép mũ làm tương phản tăng mạnh hơn phép biến đổi tuyến tính.</p></div>
+<p>Chọn tham số m = β<sub>Y</sub><sup>2</sup>/β<sub>X</sub> điều khiển mức tăng tương phản và dùng tính đối xứng của đại số gia tử quanh W (quy tắc θ-đối xứng R<sub>θ</sub>), chỉ cần định nghĩa Hint trên [0, θ] với CE(s) = s<sup>γ</sup>, γ = ln((1 − mβ<sub>X</sub>)/(1 + mβ<sub>X</sub>)) / ln((1 − β<sub>X</sub>)/(1 + β<sub>X</sub>)).</p>
+<div class="gt-dl"><p><strong>Định lý 1.</strong></p>
+<ul>
+<li>(i) Hint<sub>θ</sub> là một bộ tăng tương phản, có dạng tường minh
+<span class="gt-ct">Hint<sub>θ</sub>(l) = θ · (1 − CE(C(l)))/(1 + CE(C(l))) khi 0 &lt; l ≤ θ; &nbsp; Hint<sub>θ</sub>(l) = 1 − (1 − θ) · (1 − CE(C(l)))/(1 + CE(C(l))) khi θ &lt; l ≤ 1.</span></li>
+<li>(ii) Hint<sub>θ</sub> là một phép nội suy phi tuyến đi qua đúng năm điểm của hệ luật. Tỉ số Hint<sub>θ</sub>(l)/l đạt max trên (0, v<sub>X</sub>(c<sup>−</sup>)) và min trên (v<sub>X</sub>(c<sup>−</sup>), θ) cùng bằng m; tương tự ở nửa sáng.</li>
+</ul></div>
+<div class="gt-dl"><p><strong>Định lý 2 (so với phương pháp Cheng 2003).</strong> Khi m bằng hằng số khuếch đại ξ của Cheng:</p>
+<ul>
+<li>(i) Mức tăng tương phản của Hint lớn hơn: (C(l))<sup>γ</sup> &gt; (C(l))<sup>ξ<sup>t</sup></sup> với mọi t ∈ [0, 1].</li>
+<li>(ii) Trên khoảng nghĩa của "rất thấp" [0, v<sub>X</sub>(c<sup>−</sup>)], Hint<sub>θ</sub>(l) &lt; CI<sub>Ch</sub>(l), tức Hint làm vùng tối tối hơn, tăng tương phản tốt hơn.</li>
+</ul>
+<p>Ngoài ra, bài báo chỉ ra công thức của Cheng cho nửa sáng có thể vượt khỏi [0, 1], trong khi Hint đối xứng nên luôn nằm trong miền.</p></div>
+<h4>Thuật toán Hint-FC<sub>fz</sub></h4>
+<ul>
+<li><strong>Bước 1.</strong> Phân cụm mờ cả ảnh RGB thành C cụm (FCM, p = 2). Trên mỗi kênh, tính lược đồ xám mờ của từng cụm và khoảng động [B<sub>ck1</sub>, B<sub>ck2</sub>], rồi lấy trung bình các phép chuẩn hóa theo cụm làm toán tử mờ hóa F<sub>k</sub>.</li>
+<li><strong>Bước 2.</strong> Tính đặc trưng cục bộ trên F<sub>k</sub>(i<sub>k</sub>): độ sáng xung quanh δ (dùng HO<sub>MP</sub>) và hằng số khuếch đại ξ trong cửa sổ d × d.</li>
+<li><strong>Bước 3.</strong> Đặt tham số mờ tại từng điểm: θ = δ<sub>k,ij</sub>, β<sub>X</sub> = 0,6, β<sub>Y</sub> = √(0,6·ξ<sub>k,ij</sub>), rồi tính γ và CE.</li>
+<li><strong>Bước 4.</strong> Tính Hint<sub>θ</sub> theo Định lý 1 và đưa về thang độ sáng gốc.</li>
+</ul>
+<div class="gt-ct">HO<sub>MP</sub>(l, w) = max{E·H, V·R<sub>4</sub>} &nbsp; (E: biên độ gradient, V: độ lệch chuẩn, H: entropy, R<sub>4</sub>: độ nhọn, đều lấy phần bù và chuẩn hóa)</div>
+<h4>Thực nghiệm</h4>
+<p>Sáu ảnh thử (ba ảnh tối #1–#3, ba ảnh độ tương phản thấp I03, I04, I07) cho hai thí nghiệm đầu; 27 ảnh (thêm 24 ảnh của bộ TID2013) cho hai thí nghiệm sau. Tiêu chí: độ tương phản trung bình CM trên từng kênh, entropy E<sub>avg</sub> (càng cao càng nhiều chi tiết) và entropy mờ E<sub>linF</sub> (càng thấp tương phản toàn ảnh càng cao), kèm đánh giá bằng mắt.</p>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h4.webp" width="1600" height="812" loading="lazy" alt="Hình 4: sáu ảnh thử có độ tương phản thấp: ba ảnh tối và ba ảnh sáng"><figcaption>Hình 4. Sáu ảnh thử: ba ảnh tối #1–#3 và ba ảnh sáng I03, I04, I07. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h5.webp" width="1600" height="281" loading="lazy" alt="Hình 5: ảnh độ thuần nhất theo HO_Ch03 và theo HO_MP cùng ảnh kết quả tương ứng"><figcaption>Hình 5. (a) Ảnh độ thuần nhất của I04 theo HO<sub>Ch03</sub>; (b) kết quả Ch03 với HO<sub>Ch03</sub>; (c) độ thuần nhất theo HO<sub>MP</sub>, mượt và sáng hơn; (d) kết quả Ch03 với HO<sub>MP</sub>. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/ice-hint-h6.webp" width="997" height="336" loading="lazy" alt="Hình 6: ảnh độ thuần nhất của I04 và hiệu độ sáng giữa ảnh kết quả Ch03 và ảnh gốc nhân 10"><figcaption>Hình 6. (a) Độ thuần nhất của I04 theo HO<sub>Ch03</sub>; (b) hiệu độ sáng giữa kết quả Ch03 và ảnh gốc, nhân 10 để dễ nhìn. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<ul>
+<li><strong>Hint so với Ch03.</strong> Cùng độ đo tương phản và tham số: Hint cho CM cao hơn trên cả ba kênh R, G, B ở cả sáu ảnh, và tốt hơn Ch03 theo entropy ở hầu hết trường hợp.</li>
+<li><strong>Tác dụng của phân cụm mờ (Hint-FC<sub>fz</sub> so với Hint).</strong> Tốt hơn ở cả sáu ảnh theo CM<sub>G</sub>, CM<sub>B</sub> và E<sub>avg</sub>; ví dụ ảnh I04: CM<sub>R</sub> 0,0909 so với 0,0216, E<sub>avg</sub> 7,643 so với 7,320.</li>
+<li><strong>Hint-FC<sub>fz</sub> so với Ch03-FC<sub>fz</sub> (27 ảnh).</strong> Tốt hơn ở khoảng 96–100% số ảnh theo CM; trung bình CM tăng khoảng 7–10% trên RGB và hơn 220% trên HSV.</li>
+<li><strong>So với bốn phương pháp gián tiếp</strong> ESIHE (2014), RICE (2015), GHMF (2015), ROHIM (2017) trên HSV: Hint-FC<sub>fz</sub> đạt E<sub>avg</sub> tốt nhất ở 17/27 ảnh; theo E<sub>linF</sub> thì GHMF thường tốt nhất (Hint-FC<sub>fz</sub> chỉ 2/27). Bằng mắt, ảnh của Hint-FC<sub>fz</sub> có màu tự nhiên hơn và lộ nhiều chi tiết hơn ở các vùng đánh dấu.</li>
+</ul>
+<div class="gt-bang"><table><thead><tr><th>Hint-FC<sub>fz</sub> so với Ch03-FC<sub>fz</sub>, trung bình 27 ảnh (%)</th><th>RGB</th><th>HSV</th></tr></thead><tbody>
+<tr><td>CM kênh R</td><td>+10,34</td><td>+245,22</td></tr>
+<tr><td>CM kênh G</td><td>+6,72</td><td>+222,94</td></tr>
+<tr><td>CM kênh B</td><td>+9,49</td><td>+233,20</td></tr>
+<tr><td>E<sub>avg</sub> (cao hơn là tốt)</td><td>+0,84</td><td>+3,23</td></tr>
+<tr><td>E<sub>linF,avg</sub> (thấp hơn là tốt)</td><td>−0,55</td><td>−5,41</td></tr>
+</tbody></table></div>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h7.webp" width="1600" height="791" loading="lazy" alt="Hình 7: ảnh I02 của TID2013 và ảnh kết quả của các phương pháp so sánh"><figcaption>Hình 7. Ảnh I02 (TID2013, tối và tương phản thấp) và kết quả của ESIHE, RICE, GHMF, ROHIM, Hint-FC<sub>fz</sub>. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h8.webp" width="1600" height="860" loading="lazy" alt="Hình 8: ảnh I10 của TID2013 và ảnh kết quả của các phương pháp so sánh"><figcaption>Hình 8. Ảnh I10 (TID2013) và kết quả của các phương pháp. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h9.webp" width="1600" height="1424" loading="lazy" alt="Hình 9: ảnh I24 của TID2013 và ảnh kết quả của các phương pháp so sánh"><figcaption>Hình 9. Ảnh I24 (TID2013) và kết quả của các phương pháp. Ngo, Nguyen, Nguyen (2019), © Elsevier B.V.</figcaption></figure>
+<h4>Hướng tiếp theo</h4>
+<ul>
+<li>Thử hệ luật phức tạp hơn năm luật và nhiều gia tử hơn.</li>
+<li>Đánh giá ảnh hưởng của phương pháp nội suy và giá trị tham số mờ tới chất lượng bộ tăng tương phản.</li>
+</ul>
+<p class="gt-nguon">Hình trong mục này lấy từ bài báo đã xuất bản: H.H. Ngo, C.H. Nguyen, V.Q. Nguyen, Applied Soft Computing 76 (2019) 744–762, <a href="https://doi.org/10.1016/j.asoc.2018.12.034" target="_blank" rel="noopener">doi:10.1016/j.asoc.2018.12.034</a>. Ảnh thử I01–I24 thuộc bộ dữ liệu TID2013.</p>
+''',
     'Multi-view Image Dissimilarity': '''
 <p class="gt-ht">Gửi <a href="https://sciconf.co/" target="_blank" rel="noopener">9th International Conference on Smart Computing and Informatics (SCI-2027)</a>, 26–27/4/2027, Swinburne Innovation Space, Hà Nội; kỷ yếu dự kiến trong Springer Lecture Notes in Networks and Systems. Bài đang phản biện, chưa có thư chấp nhận.</p>
 <h4>Bài toán</h4>
@@ -419,9 +507,9 @@ THUAT_NGU_VI = sorted({
     'kiểm định thống kê', 'học tăng cường', 'học sâu', 'học máy', 'mạng nơ-ron', 'mạng nơ-ron đồ thị', 'chỉ mục vector',
     'vector nhúng', 'không gian vector', 'truy vấn ảnh', 'xếp hạng đa tạp', 
     'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
-    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'phản hồi tường minh thưa', 'số mờ trực cảm', 'hàm thuộc', 'hàm không thuộc', 'độ do dự', 'số mẫu hiệu dụng', 'độ chồng lấp', 'khung nhìn', 'truy hồi sớm', 'truy hồi sâu', 'phản lý tưởng', 'điểm lý tưởng', 'độ đo tương đồng', 'thành phần hình học', 'thành phần bằng chứng', 'mức hài lòng', 'sai số nhóm', 'độ mới', 'dự đoán cá nhân', 'bất định', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
+    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'phản hồi tường minh thưa', 'đại số gia tử', 'gia tử', 'độ đo tính mờ', 'khoảng mờ', 'độ tương phản', 'độ sáng xung quanh', 'độ thuần nhất', 'phân cụm mờ', 'toán tử mờ hóa', 'hằng số khuếch đại', 'entropy mờ', 'luật ngôn ngữ', 'số mờ trực cảm', 'hàm thuộc', 'hàm không thuộc', 'độ do dự', 'số mẫu hiệu dụng', 'độ chồng lấp', 'khung nhìn', 'truy hồi sớm', 'truy hồi sâu', 'phản lý tưởng', 'điểm lý tưởng', 'độ đo tương đồng', 'thành phần hình học', 'thành phần bằng chứng', 'mức hài lòng', 'sai số nhóm', 'độ mới', 'dự đoán cá nhân', 'bất định', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
 }, key=len, reverse=True)
-TEN_RIENG = {'BiomedCLIP', 'DermNet', 'ROCOv2', 'SCIN', 'GDPCP', 'NMF', 'Borda', 'Count', 'TOPSIS', 'NeuMF', 'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
+TEN_RIENG = {'TID2013', 'ESIHE', 'RICE', 'GHMF', 'ROHIM', 'FCM', 'BiomedCLIP', 'DermNet', 'ROCOv2', 'SCIN', 'GDPCP', 'NMF', 'Borda', 'Count', 'TOPSIS', 'NeuMF', 'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
              'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
              'RecBole', 'Transformer', 'Copeland', 'Lean', 'Gauss', 'Euclid', 'Dijkstra', 'Boolean', 'Hermitian', 'Unitary', 'Euclidean', 'Manhattan', 'Cosine', 'Embedding', 'Bayes', 'Markov', 'Lagrange', 'Taylor', 'Fourier'}
 _re_latin = re.compile(r"(?<![\w>])([A-Za-z][A-Za-z0-9+@./&\-]*[A-Za-z0-9+]|[0-9]+[KM])(?![\w<])")
