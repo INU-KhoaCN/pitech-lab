@@ -70,7 +70,7 @@ ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'Hội nghị ICMEET-2026, giải Best Paper Award. Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
     ('2026', 'cong-bo', 'Công bố', 'Hedge-algebra linguistic risk triage with budgeted information refinement for financial decision support', 'Bản thảo (preprint) trên ResearchGate, 12/2026, chưa qua bình duyệt; phiên bản v7.0 có tên Multi-hedge linguistic decision support for financial risk triage with budgeted information refinement and minimax certification. HA-BIR dùng một đại số gia tử xuyên suốt từ báo cáo tài chính đến hành động: học luật ngôn ngữ từ dữ liệu có rất ít sự kiện kiệt quệ, diễn đạt rủi ro bằng một từ, rồi chọn hành động kèm cận trên của tổn thất do quyết định bằng từ. Thử nghiệm trên dữ liệu sáu nền kinh tế. Ngô Hoàng Huy, Ngô Mai Bảo Khánh, Đặng Quốc Hữu, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Công Tuấn, Trần Thị Nhung.', 'https://www.researchgate.net/publication/419451118_Hedge-algebra_linguistic_risk_triage_with_budgeted_information_refinement_for_financial_decision_support', 'Xem trên ResearchGate'),
-    ('2026', 'cong-bo', 'Công bố', 'Certified Top-K Search for Weighted Sums of Mahalanobis Distances with One Inner-Product Index', 'Bản thảo (preprint) trên ResearchGate, 12/2026. Tìm đúng K ảnh gần nhất cho điểm hợp nhất nhiều đặc trưng (tổng có trọng số của các khoảng cách Mahalanobis) chỉ bằng một chỉ mục tích trong, có chứng minh kết quả trùng với quét toàn bộ; thử nghiệm trên dữ liệu mô phỏng và bộ ảnh da liễu. Ngô Nguyên Khôi, Ngô Hoàng Huy, Phạm Thị Ngọc, Nguyễn Thanh Ý.', 'https://www.researchgate.net/publication/419336930_Certified_Top-K_Search_for_Weighted_Sums_of_Mahalanobis_Distances_with_One_Inner-Product_Index', 'Xem trên ResearchGate'),
+    ('2026', 'cong-bo', 'Công bố', 'Certified Top-K Search for Weighted Sums of Mahalanobis Distances with One Inner-Product Index', 'Bản thảo (preprint) trên ResearchGate, 12/2026, chưa qua bình duyệt; phiên bản v13 có tên Exact Top-K Multi-View Retrieval on Unmodified Vector-Search Infrastructure via Adaptive Mahalanobis Quadratic Bounds. Phương pháp AMQB tìm đúng K ảnh gần nhất cho điểm hợp nhất nhiều đặc trưng (tổng có trọng số của các khoảng cách Mahalanobis) chỉ bằng một chỉ mục tích trong có sẵn như FAISS, Milvus, có chứng minh kết quả trùng với quét toàn bộ; thử nghiệm trên sáu bộ dữ liệu mô phỏng và bộ ảnh da liễu DermNet. Ngô Nguyên Khôi, Ngô Hoàng Huy, Phạm Thị Ngọc, Nguyễn Thanh Ý.', 'https://www.researchgate.net/publication/419336930_Certified_Top-K_Search_for_Weighted_Sums_of_Mahalanobis_Distances_with_One_Inner-Product_Index', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026. Phương pháp GAL–OMR: học hình học trong từng đặc trưng (GAL) rồi hợp nhất các đặc trưng bằng trọng số tuyến tính (OMR). Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
     ('2025', 'cong-bo', 'Công bố', 'Investigating Security Challenges and Implementing Secure Features in Mobile App Development with React Native and Kotlin', 'IEEE EEE-AM 2025 (Scopus). Phạm Thị Ngọc và cộng sự.'),
@@ -130,6 +130,48 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Certified Top-K Search': '''
+<h4>Bài toán</h4>
+<p>Khi mỗi ảnh được mô tả bằng nhiều đặc trưng (ResNet-50, EfficientNet-B7, ViT-B/16, DINOv2), cách hợp nhất đơn giản và hiệu quả là lấy tổng có trọng số của các khoảng cách Mahalanobis trên từng đặc trưng. Mỗi số hạng là khoảng cách <em>không bình phương</em>, nên điểm hợp nhất không phải dạng toàn phương và các chỉ mục vector (FAISS, Milvus) vốn chỉ tính tích trong hay bình phương khoảng cách không tìm trực tiếp được. Thực tế người ta phải quét toàn bộ kho ảnh, hoặc tìm gần đúng rồi xếp hạng lại mà không có bảo đảm nào về kết quả.</p>
+<h4>Ý tưởng chính</h4>
+<p>Trên một khoảng giới hạn, khoảng cách luôn xấp xỉ đều được bằng một hàm affine của bình phương của nó, mà bình phương khoảng cách lại đúng là thứ chỉ mục vector tính. Xấp xỉ minimax với cách phủ tối ưu biến khoảng cách hợp nhất thành bao dưới của các dạng Mahalanobis dịch chuyển, và mọi dạng này cùng được chấm điểm bằng một vector nâng chung cho mỗi ảnh.</p>
+<h4>Bốn đóng góp</h4>
+<ul>
+<li><strong>Xấp xỉ minimax tối ưu.</strong> Xấp xỉ khoảng cách bằng hàm affine của bình phương, kèm cách phủ tối ưu cho sai số cho trước và số mảnh tiệm cận chính xác.</li>
+<li><strong>Một chỉ mục chung.</strong> Một chỉ mục kích thước p + T dùng cho mọi nhánh và mọi bộ trọng số không âm, có kết quả về bảo toàn thứ hạng và bán kính được chứng nhận.</li>
+<li><strong>Thuật toán AMQB.</strong> Vài lần dò chặn miền giá trị của từng đặc trưng; một dây cung một phía trên miền đó cho một cận dưới toàn phương mà không ứng viên chưa xét nào vi phạm được; một lần tìm theo vùng chính xác rồi kiểm tra lại trả về đúng Top-K với nhiều nhất h + 2 ≤ T + 2 lần tìm, không phụ thuộc độ chính xác của xấp xỉ.</li>
+<li><strong>Định lý tổng quát.</strong> Cách dựng đúng cho mọi phép biến đổi lõm, không giảm theo bình phương khoảng cách: khoảng cách lũy thừa, hàm mất mát bền vững (Charbonnier, Cauchy), khoảng cách nhân Gauss, khoảng cách trắc địa trên mặt cầu và khoảng cách log-Euclid giữa các ma trận đối xứng xác định dương.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/amqb-quy-trinh.webp" width="1600" height="524" loading="lazy" alt="Sơ đồ các bước của AMQB: chỉ mục dựng sẵn, tìm hạt giống Top-K, dò từng đặc trưng, đặt ngưỡng, thu hẹp khoảng, tìm theo vùng, kiểm tra lại"></figure>
+<h4>Thực nghiệm</h4>
+<p>Sáu bộ mô phỏng có phân bố kiểm soát được: S1 giống DermNet (5.589 ảnh, 23 lớp), S2 giống ROCOv2 (15.000 ảnh, nhiều khái niệm mỗi ảnh), S3 giống SCIN (8.000 ảnh, 35% nhãn nhiễu), S4 đến S6 kiểm tra quy mô (tới 100.000 ảnh, 10 đặc trưng), trùng lặp và đặc trưng trên đa tạp. Kiểm định chéo 5 phần, K = 10, một chỉ mục FAISS IndexFlatIP, so với 9 phương pháp đối chứng.</p>
+<div class="gt-bang"><table><thead><tr><th>Phương pháp (S1 / S2 / S3)</th><th>Đúng Top-10</th><th>Số ảnh phải tính</th><th>Thời gian so với quét toàn bộ</th></tr></thead><tbody>
+<tr><td>Quét toàn bộ</td><td>100%</td><td>4.471 / 12.000 / 6.400</td><td>1,00</td></tr>
+<tr class="gt-noi"><td>AMQB-E</td><td>100%</td><td>106 / 95 / 99</td><td>0,72 / 0,53 / 0,60</td></tr>
+<tr><td>Tìm có chứng nhận một chỉ mục</td><td>100%</td><td>toàn bộ</td><td>1,43 / 1,35 / 1,41</td></tr>
+<tr><td>Threshold Algorithm</td><td>100%</td><td>1.037 / 968 / 788</td><td>1,21 / 0,45 / 0,63</td></tr>
+<tr><td>Cây VP</td><td>100%</td><td>4.466 / 11.212 / 6.291</td><td>3,02 / 2,14 / 3,21</td></tr>
+<tr><td>HNSW + xếp hạng lại</td><td>recall 0,989–0,996</td><td>50</td><td>0,05–0,12</td></tr>
+<tr><td>IVF + xếp hạng lại</td><td>recall 0,642–0,799</td><td>50</td><td>0,02–0,06</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Đúng trên mọi truy vấn.</strong> AMQB trả về đúng Top-10 tham chiếu ở mọi truy vấn của mọi phần dữ liệu, không lần nào quá 6 lần tìm, và chỉ phải tính 0,8–2,4% kho ảnh.</li>
+<li><strong>Nhanh hơn các phương pháp chính xác.</strong> Tính theo trung vị, AMQB-E nhanh hơn quét toàn bộ 1,44–1,90 lần, hơn tìm có chứng nhận một chỉ mục 2,05–2,56 lần và hơn cây VP 3,64–5,33 lần. Các chỉ mục gần đúng như HNSW nhanh hơn nhưng không chứng nhận được danh sách trả về.</li>
+<li><strong>Chọn khoảng cách theo chất lượng.</strong> Tổng Mahalanobis cho mAP@10 cao hơn ghép nối vector (cách duy nhất một chỉ mục phục vụ được nếu không có AMQB) trên cả S1–S3; khoảng cách trắc địa trên mặt cầu cho mức tăng lớn nhất.</li>
+<li><strong>DermNet.</strong> Với 4.471 ảnh và 100 truy vấn, AMQB-E trùng Top-10 của quét toàn bộ ở mọi truy vấn, chỉ tính 1,50% kho ảnh với trung bình 5,94 lần tìm, và giảm độ trễ trung bình 28,1%.</li>
+<li><strong>Không phải sửa hạ tầng.</strong> Trên Milvus, AMQB trả về cùng danh sách có thứ tự như trên FAISS ở mọi truy vấn được đối chiếu.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/amqb-dermnet.webp" width="1600" height="508" loading="lazy" alt="Kết quả tìm ảnh da liễu DermNet bằng AMQB"></figure>
+<h4>Giới hạn</h4>
+<ul>
+<li>AMQB chỉ nhanh hơn quét toàn bộ khi số đặc trưng ít (tới khoảng tám) hoặc kho ảnh lớn; trên S4, hệ số tăng tốc giảm từ 1,90 khi có 2 đặc trưng xuống 0,85 khi có 10.</li>
+<li>Bảo đảm cần chỉ mục phẳng; chứng nhận việc cắt tỉa trên chỉ mục file đảo hay đồ thị còn là bài toán mở.</li>
+<li>Kết quả kiểm định chéo 5 phần trên ba bộ ảnh y tế (DermNet, ROCOv2, SCIN) đang được hoàn thiện; phần DermNet hiện dùng một lần chia và 100 truy vấn.</li>
+<li>Thời gian đo bằng Python đơn luồng: tỉ lệ trong cùng một bảng so được với nhau, giá trị tuyệt đối thì không.</li>
+</ul>
+<h4>Hướng tiếp theo</h4>
+<p>Mở rộng các cận sang chỉ mục riêng cho từng đặc trưng và chỉ mục gần đúng, và học trọng số hợp nhất cùng với bảo đảm truy xuất.</p>
+''',
     'Hedge-algebra linguistic risk triage': '''
 <h4>Bài toán</h4>
 <p>Sàng lọc rủi ro tài chính gặp ba khó khăn cùng lúc. Sự kiện kiệt quệ rất hiếm, chỉ khoảng 0,4–7% số quan sát. Kết quả phải giải thích được cho người rà soát. Người ra quyết định thường chỉ nhận một mức rủi ro thô, không biết việc dựa vào mức đó có thể gây tổn thất bao nhiêu.</p>
@@ -235,9 +277,9 @@ THUAT_NGU_VI = sorted({
     'kiểm định thống kê', 'học tăng cường', 'học sâu', 'học máy', 'mạng nơ-ron', 'mạng nơ-ron đồ thị', 'chỉ mục vector',
     'vector nhúng', 'không gian vector', 'truy vấn ảnh', 'xếp hạng đa tạp', 
     'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
-    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
+    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
 }, key=len, reverse=True)
-TEN_RIENG = {'Mamdani', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
+TEN_RIENG = {'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
              'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
              'RecBole', 'Transformer', 'Copeland', 'Lean', 'Gauss', 'Euclid', 'Dijkstra', 'Boolean', 'Hermitian', 'Unitary', 'Euclidean', 'Manhattan', 'Cosine', 'Embedding', 'Bayes', 'Markov', 'Lagrange', 'Taylor', 'Fourier'}
 _re_latin = re.compile(r"(?<![\w>])([A-Za-z][A-Za-z0-9+@./&\-]*[A-Za-z0-9+]|[0-9]+[KM])(?![\w<])")
