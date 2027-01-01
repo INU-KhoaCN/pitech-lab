@@ -852,3 +852,4 @@ strong.thuoc-tinh { font-weight: 700; color: var(--ink); text-decoration: underl
 .gt-hinh { margin: 14px 0; } .gt-hinh img { border-radius: 10px; border: 1px solid var(--line); }
 .cb-gt-nd em { font-style: normal; font-weight: 700; color: #a86a10; }
 .gt-hinh--hep { max-width: 480px; margin-left: auto; margin-right: auto; } .gt-hinh figcaption { font-size: .88rem; color: var(--ink-2); margin-top: 8px; text-align: center; }
+.gt-ht { padding: 10px 14px; border-left: 3px solid var(--amber, #e2a33b); background: #fff8ea; border-radius: 6px; }

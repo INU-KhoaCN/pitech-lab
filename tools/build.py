@@ -60,6 +60,8 @@ DIRECTIONS = [
 ]
 
 ACTIVITIES = [
+    ('2026', 'cong-bo', 'Công bố', 'Multi-view Image Dissimilarity Based on TOPSIS and Jaccard', 'Đang phản biện tại 9th International Conference on Smart Computing and Informatics (SCI-2027), 26–27/4/2027 tại Hà Nội, kỷ yếu Springer LNNS. Độ đo NA-TOPSIS ghép nhiều đặc trưng ảnh đông cứng với độ chồng lấp lân cận Jaccard trong TOPSIS; thử nghiệm năm phần trên DermNet, ROCOv2 và SCIN. Nguyễn Thanh Ý, Hoàng Xuân Trung, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Ngọc Khải, Nguyễn Văn Quyền, Ngô Hoàng Huy, Trần Trung.', 'https://sciconf.co/', 'Trang hội thảo SCI-2027'),
+    ('2026', 'cong-bo', 'Công bố', 'Intuitionistic Fuzzy Preference Representations for Interest-Based Community Discovery under Sparse Explicit Feedback', 'Đang phản biện tại 9th International Conference on Smart Computing and Informatics (SCI-2027), 26–27/4/2027 tại Hà Nội, kỷ yếu Springer LNNS. Biểu diễn sở thích bằng số mờ trực cảm Gauss để tìm cộng đồng người dùng cùng sở thích khi dữ liệu đánh giá thưa; thử nghiệm thí điểm trên MovieLens 100K và FilmTrust. Phạm Thị Ngọc, Ngô Nguyên Khôi, Ngô Mai Bảo Khánh, Ngô Hoàng Sơn, Lưu Thị Bích Hường, Trần Văn Huy, Ngô Hoàng Huy, Trần Trung.', 'https://sciconf.co/', 'Trang hội thảo SCI-2027'),
     ('2026', 'cong-bo', 'Công bố', 'Towards Open-Set Dermatology Image Recognition: Training-Free Manifold Ranking and Class Re-Ranking on Frozen DINOv2 Features', 'Hội nghị quốc tế CSA 2026 (18th International Conference on Computer Science and its Applications), Kitakyushu, Nhật Bản, 27–29/12/2026; có trong chương trình hội nghị. Nguyễn Thanh Ý, Ngô Hoàng Huy, Trần Trung, Ngô Nguyên Khôi, Phạm Thị Ngọc, Lưu Thị Bích Hường, Ngô Hoàng Sơn.', 'http://csa-conference.org/2026/CSA_2026_Programbook_v0.5.pdf', 'Chương trình hội nghị'),
     ('2026', 'cong-bo', 'Công bố', 'Evaluating Open-Weight Language Models on Vietnamese High School Knowledge: Effects of Scale, Specialization, and Prompting', 'Đã báo cáo tại ICDSAIA 2026 (2nd International Conference on Data Science, AI and Applications), Hà Nội, 09–10/12/2026, do Trường Đại học Công nghệ Đông Á và University of Salford tổ chức. Vũ Hải Đăng, Ngô Hoàng Huy, Trần Trung, Lưu Thị Bích Hường, Phạm Thị Ngọc.'),
     ('2026', 'cong-bo', 'Công bố', 'Reliability-Oriented Vietnamese Legal Contradiction Detection via Controlled Data Generation and Cached Embedding Fusion', 'Đã báo cáo tại ICMEET-2026 đồng tổ chức với IC3T-2026 (Springer), Telkom University, Bali, Indonesia, 13–15/10/2026; bài số 33, có giấy chứng nhận báo cáo. Nguyễn Đức Hoàng Phúc, Lưu Văn Sơn, Trang Ha, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Văn Quyền.'),
@@ -106,7 +108,7 @@ FIELDS = [('cbir', 'CBIR'), ('grs', 'GRS'), ('llm', 'LLM'), ('ha', 'HA'), ('khac
 FIELD_NAME = {'cbir': 'Truy vấn ảnh theo nội dung (CBIR)', 'grs': 'Hệ gợi ý nhóm (GRS)', 'llm': 'Mô hình ngôn ngữ lớn (LLM)',
               'ha': 'Đại số gia tử (HA)', 'khac': 'Lĩnh vực khác'}
 FIELD_OF = [
-    ('Towards Open-Set Dermatology', 'cbir'), ('U-Norm', 'cbir'), ('Learning Linear Fusion Weights', 'cbir'), ('Certified Top-K', 'cbir'),
+    ('Multi-view Image Dissimilarity', 'cbir'), ('Intuitionistic Fuzzy Preference Representations', 'grs'), ('Towards Open-Set Dermatology', 'cbir'), ('U-Norm', 'cbir'), ('Learning Linear Fusion Weights', 'cbir'), ('Certified Top-K', 'cbir'),
     ('A Novel Fusion Ranking Multi-Query', 'cbir'), ('Nonlinear Fusion of Multiple', 'cbir'), ('Combining EMR', 'cbir'),
     ('Efficient Content-based Image Retrieval', 'cbir'), ('Enhancing the Performance of Manifold Ranking', 'cbir'),
     ('A Modified Efficient Manifold Ranking', 'cbir'), ('A Novel Non-Gaussian Feature', 'cbir'),
@@ -130,6 +132,74 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Multi-view Image Dissimilarity': '''
+<p class="gt-ht">Gửi <a href="https://sciconf.co/" target="_blank" rel="noopener">9th International Conference on Smart Computing and Informatics (SCI-2027)</a>, 26–27/4/2027, Swinburne Innovation Space, Hà Nội; kỷ yếu dự kiến trong Springer Lecture Notes in Networks and Systems. Bài đang phản biện, chưa có thư chấp nhận.</p>
+<h4>Bài toán</h4>
+<p>Tìm ảnh giống ảnh truy vấn trong một kho ảnh chuyên ngành (da liễu, X-quang) khi chỉ dùng các mạng học sâu đã huấn luyện sẵn, không tinh chỉnh. Mỗi mạng cho một "khung nhìn" đặc trưng với số chiều và thang khoảng cách khác nhau, nên cần một cách ghép có kiểm soát. Ngoài khoảng cách trực tiếp, hai ảnh còn có thể giống nhau vì chung nhiều ảnh lân cận.</p>
+<h4>Ba đóng góp</h4>
+<ul>
+<li><strong>TOPSIS mốc cố định.</strong> Chi phí từng khung nhìn được hiệu chỉnh về [0, 1] trên kho ảnh, điểm lý tưởng 0 và phản lý tưởng 1 cố định, nên độ đo không phụ thuộc danh sách ứng viên (tránh đảo hạng của TOPSIS thông thường). Trọng số khung nhìn chọn bằng kiểm định trong, không dùng dữ liệu kiểm thử.</li>
+<li><strong>NA-TOPSIS.</strong> Độ chồng lấp Jaccard giữa k ảnh gần nhất của hai ảnh được đưa vào như một tiêu chí nữa trong cùng hình học TOPSIS, với trọng số λ. Bài báo chứng minh độ đo nằm trong [0, 1], đơn điệu theo từng chi phí, λ = 0 cho lại TOPSIS và λ = 1 cho Jaccard thuần.</li>
+<li><strong>Thực nghiệm có kiểm soát.</strong> So sánh khoảng cách thô, chuẩn hóa, trọng số khung nhìn và độ mạnh lân cận, gồm cả khung nhìn văn bản triệu chứng.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/mh-na-topsis-quy-trinh.webp" width="1800" height="560" loading="lazy" alt="Minh họa quy trình NA-TOPSIS sáu bước: nhiều khung nhìn, chi phí từng khung, TOPSIS mốc cố định, Jaccard lân cận, NA-TOPSIS, danh sách kết quả"></figure>
+<h4>Thực nghiệm</h4>
+<p>Năm phần gộp lại (five-fold) trên ba bộ dữ liệu, bốn khung nhìn ResNet-50, EfficientNet-B7, ViT, DINOv2 đã chuẩn hóa 3σ-opt: DermNet (5.888 ảnh, 23 nhóm bệnh), ROCOv2 (69.884 ảnh X-quang gắn khái niệm UMLS) và SCIN (5.659 ảnh da do cộng đồng đóng góp, 204 nhãn đại diện). Trên SCIN còn thử thêm khung nhìn ảnh và văn bản triệu chứng từ BiomedCLIP.</p>
+<div class="gt-bang"><table><thead><tr><th>mAP@10, khoảng cách cosine (%)</th><th>DermNet</th><th>ROCOv2</th></tr></thead><tbody>
+<tr><td>DINOv2 (khung nhìn tốt nhất)</td><td>17,45</td><td>23,88</td></tr>
+<tr class="gt-noi"><td>W-TOPSIS (trọng số chọn qua kiểm định)</td><td>19,60</td><td>24,45</td></tr>
+<tr><td>W-NA-TOPSIS (λ = 0,25)</td><td>18,31</td><td>24,13</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Truy hồi sớm.</strong> Ghép có trọng số vượt mọi khung nhìn đơn lẻ trên DermNet và vượt DINOv2 ở cả năm phần trên ROCOv2, với cả khoảng cách Euclid lẫn cosine.</li>
+<li><strong>Truy hồi sâu.</strong> Thêm lân cận thường nâng mAP toàn kho và MAP@R (ROCOv2, cosine: mAP 16,83% so với 16,58%) nhưng có thể làm giảm mAP@10. Vai trò của lân cận phụ thuộc độ sâu danh sách.</li>
+<li><strong>SCIN.</strong> Thêm khung nhìn ảnh hoặc văn bản BiomedCLIP đều nâng mAP@10 tốt nhất (khoảng cách Euclid: 6,10% với bốn khung nhìn, 6,64% khi thêm ảnh, 6,79% khi thêm văn bản). Trọng số học được không phải lúc nào cũng hơn trọng số đều.</li>
+<li>Các mức cải thiện nhỏ; với năm phần, kiểm định Wilcoxon không đạt ý nghĩa thống kê sau hiệu chỉnh Holm. Bài báo trình bày kết quả như khám phá.</li>
+</ul>
+<h4>Giới hạn</h4>
+<ul>
+<li>Chuẩn hóa tọa độ cố định; nhãn liên quan là nhãn đại diện (SCIN dùng nhãn chẩn đoán phân biệt có trọng số cao nhất, không phải chẩn đoán xác nhận).</li>
+<li>SCIN có thiên lệch chọn mẫu và phụ thuộc vào việc có văn bản triệu chứng; dựng đồ thị lân cận tốn chi phí bậc hai.</li>
+<li>Chưa khẳng định giá trị lâm sàng hay ưu thế trên mọi bộ dữ liệu.</li>
+</ul>
+''',
+    'Intuitionistic Fuzzy Preference Representations': '''
+<p class="gt-ht">Gửi <a href="https://sciconf.co/" target="_blank" rel="noopener">9th International Conference on Smart Computing and Informatics (SCI-2027)</a>, 26–27/4/2027, Swinburne Innovation Space, Hà Nội; kỷ yếu dự kiến trong Springer Lecture Notes in Networks and Systems. Bài đang phản biện, chưa có thư chấp nhận.</p>
+<h4>Bài toán</h4>
+<p>Tìm các cộng đồng người dùng cùng sở thích khi chỉ có (người dùng, sản phẩm, điểm đánh giá) và dữ liệu rất thưa, không có nhãn nhóm. Đây là bước đứng trước hệ gợi ý nhóm: thay vì lấy nhóm ngẫu nhiên, ta muốn các nhóm thật sự hợp nhau. Phương pháp GDPCP tóm mỗi cặp (người dùng, cụm sản phẩm ẩn) bằng một điểm vô hướng, nên bỏ mất bốn thông tin:</p>
+<ul>
+<li><strong>Độ tin cậy.</strong> Cùng một điểm có thể dựa trên 20 hay chỉ 2 đánh giá.</li>
+<li><strong>Độ phân tán.</strong> Đánh giá quanh 3 và đánh giá 5 với 1 có cùng trung bình 3 nhưng khác hẳn nhau.</li>
+<li><strong>Mức hoạt động.</strong> Điểm tổng tăng theo số lượt đánh giá chứ không theo mức thích.</li>
+<li><strong>Thiếu dữ liệu.</strong> Cụm chưa đánh giá nhận điểm 0, không phân biệt được "chưa biết" với "không thích".</li>
+</ul>
+<h4>Đóng góp</h4>
+<ul>
+<li><strong>Đóng góp chính: IFN-G-AW.</strong> Mỗi sở thích là một số mờ trực cảm Gauss dạng hàm: tâm là điểm trung bình có trọng số đã chuẩn hóa; độ rộng của hàm thuộc và hàm không thuộc tăng theo độ phân tán và giảm khi số mẫu hiệu dụng lớn. Bài báo chứng minh biểu diễn hợp lệ (μ, ν, π không âm, tổng bằng 1). Cụm chưa có đánh giá nhận hồ sơ trống (0, 0, 1). Chỉ thay bước biểu diễn sở thích, các nhân tố NMF dùng chung với GDPCP.</li>
+<li><strong>Đóng góp phụ: giao thức đánh giá không cần nhãn.</strong> So mức đồng thuận đánh giá trên dữ liệu giữ lại giữa các cặp trong cùng cộng đồng và khác cộng đồng (theo hướng và theo giá trị tuyệt đối), cho chín biểu diễn trên cùng phân chia dữ liệu.</li>
+<li><strong>Áp dụng phương pháp mới.</strong> Phiên bản cầu, tự cài đặt, của bộ tối ưu e-means (2026) để tăng tốc phân cụm đặc trưng nhiều chiều.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/mh-ifn-g-so-sanh.webp" width="1800" height="640" loading="lazy" alt="Minh họa: với GDPCP hai người dùng có cùng điểm 0,75 trùng nhau; với số mờ trực cảm Gauss, hàm thuộc hẹp và rộng cùng tâm 0,75 cách nhau 0,566"></figure>
+<h4>Thực nghiệm thí điểm</h4>
+<p>MovieLens 100K (943 người dùng, 1.682 phim, 100.000 đánh giá; ba lần chia) và FilmTrust (1.508 người dùng, 2.071 phim, 35.494 đánh giá; một lần chia, không dùng mạng tin cậy). Hạng NMF 20, 20 cộng đồng, phân cụm K-means cầu. Chỉ số là hiệu đồng thuận trong trừ ngoài cộng đồng; càng lớn càng tách tốt.</p>
+<div class="gt-bang"><table><thead><tr><th>Hiệu đồng thuận trong − ngoài</th><th>ML cosine</th><th>ML tuyệt đối</th><th>FT cosine</th><th>FT tuyệt đối</th></tr></thead><tbody>
+<tr><td>GDPCP-S</td><td>0,000382</td><td>0,005059</td><td>0,003053</td><td>0,009599</td></tr>
+<tr><td>IFN-S (vô hướng)</td><td>0,005271</td><td>0,036380</td><td>0,013709</td><td>0,074606</td></tr>
+<tr class="gt-noi"><td>IFN-G-AW (đề xuất)</td><td>0,006199</td><td>0,041589</td><td>0,008023</td><td>0,068505</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>So với GDPCP.</strong> IFN-G-AW cho hiệu lớn hơn ở cả bốn lần chia đã chạy xong, trên cả hai chỉ số.</li>
+<li><strong>So với biểu diễn mờ vô hướng.</strong> Kết quả không nhất quán: IFN-G-AW hơn trên MovieLens nhưng thua IFN-S trên FilmTrust. Độ do dự (hesitation) không phải lúc nào cũng giúp ích.</li>
+<li><strong>Tốc độ.</strong> Bản cầu của e-means nhanh hơn 1,43–2,49 lần (IFN-G-AW trên MovieLens: 1,915 giây còn 1,044 giây) nhưng làm giảm độ tách của đặc trưng đề xuất, nên K-means cầu vẫn là thuật toán chính.</li>
+<li>Số lần chia ít nên bài báo không khẳng định ý nghĩa thống kê.</li>
+</ul>
+<h4>Giới hạn và hướng tiếp theo</h4>
+<ul>
+<li>Thực nghiệm mới là thí điểm: chưa chạy đủ năm lần chia cho mỗi bộ dữ liệu; cần đánh giá độc lập lớn hơn, chọn tham số qua kiểm định.</li>
+<li>Độ rộng là công thức kinh nghiệm chưa hiệu chỉnh; cần phân tích độ nhạy, thử loại bỏ riêng phần xử lý dữ liệu thiếu, và báo cáo độ ổn định cộng đồng.</li>
+<li>Cộng đồng tìm được có thể thay nhóm ngẫu nhiên trong khung gợi ý nhóm GEAS–Choquet của nhóm; hiệu quả với chất lượng gợi ý nhóm cần đánh giá riêng.</li>
+</ul>
+''',
     'Consensus-Driven Group Recommendation': '''
 <h4>Bài toán</h4>
 <p>Hệ gợi ý nhóm phải dự đoán đúng sở thích của từng thành viên rồi gộp các ý kiến khác nhau, có khi xung đột, thành một danh sách chung công bằng. Bài toán khó nhất khi dữ liệu chỉ có bộ ba (người dùng, sản phẩm, điểm đánh giá), rất thưa, không có nhân khẩu học, thông tin sản phẩm, quan hệ xã hội hay nhóm định sẵn, và nhóm được hình thành tùy lúc. Bài báo xếp bài toán này vào nhánh <em>gợi ý nhóm trên phản hồi tường minh thưa</em>, một trong bốn nhánh của hệ gợi ý nhóm (giàu ngữ cảnh, lai siêu dữ liệu, tường minh thưa, phản hồi ẩn).</p>
@@ -357,9 +427,9 @@ THUAT_NGU_VI = sorted({
     'kiểm định thống kê', 'học tăng cường', 'học sâu', 'học máy', 'mạng nơ-ron', 'mạng nơ-ron đồ thị', 'chỉ mục vector',
     'vector nhúng', 'không gian vector', 'truy vấn ảnh', 'xếp hạng đa tạp', 
     'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
-    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'phản hồi tường minh thưa', 'độ đo tương đồng', 'thành phần hình học', 'thành phần bằng chứng', 'mức hài lòng', 'sai số nhóm', 'độ mới', 'dự đoán cá nhân', 'bất định', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
+    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'phản hồi tường minh thưa', 'số mờ trực cảm', 'hàm thuộc', 'hàm không thuộc', 'độ do dự', 'số mẫu hiệu dụng', 'độ chồng lấp', 'khung nhìn', 'truy hồi sớm', 'truy hồi sâu', 'phản lý tưởng', 'điểm lý tưởng', 'độ đo tương đồng', 'thành phần hình học', 'thành phần bằng chứng', 'mức hài lòng', 'sai số nhóm', 'độ mới', 'dự đoán cá nhân', 'bất định', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
 }, key=len, reverse=True)
-TEN_RIENG = {'Borda', 'Count', 'TOPSIS', 'NeuMF', 'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
+TEN_RIENG = {'BiomedCLIP', 'DermNet', 'ROCOv2', 'SCIN', 'GDPCP', 'NMF', 'Borda', 'Count', 'TOPSIS', 'NeuMF', 'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
              'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
              'RecBole', 'Transformer', 'Copeland', 'Lean', 'Gauss', 'Euclid', 'Dijkstra', 'Boolean', 'Hermitian', 'Unitary', 'Euclidean', 'Manhattan', 'Cosine', 'Embedding', 'Bayes', 'Markov', 'Lagrange', 'Taylor', 'Fourier'}
 _re_latin = re.compile(r"(?<![\w>])([A-Za-z][A-Za-z0-9+@./&\-]*[A-Za-z0-9+]|[0-9]+[KM])(?![\w<])")
