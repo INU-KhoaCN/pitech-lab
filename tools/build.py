@@ -93,7 +93,8 @@ ACTIVITIES = [
     ('2019', 'cong-bo', 'Công bố', 'A Novel Non-Gaussian Feature Normalization Method and its Application in Content Based Image Retrieval', 'Nonlinear Phenomena in Complex Systems (Scopus), 2019.'),
     ('2019', 'cong-bo', 'Công bố', 'Enhancing Remote Sensing Image Contrast based on Combination of Fuzzy Logic and Local Approach', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2019.'),
     ('2019', 'cong-bo', 'Công bố', 'Tonal Languages Speech Synthesis Using an Indirect Pitch Markers and the Quantitative Target Approximation Methods', 'Journal of the Belarusian State University. Mathematics and Informatics (Scopus), 2019.'),
-    ('2017', 'cong-bo', 'Công bố', 'Hai bài về tăng cường độ tương phản ảnh màu theo tiếp cận trực tiếp', 'Tạp chí Công nghệ Thông tin và Truyền thông, 2017: phương pháp mới tăng cường độ tương phản ảnh màu theo tiếp cận trực tiếp; xây dựng độ đo thuần nhất và tăng cường độ tương phản dựa trên đại số gia tử.'),
+    ('2017', 'cong-bo', 'Công bố', 'Xây dựng độ đo thuần nhất và nâng cao độ tương phản ảnh mầu theo tiếp cận trực tiếp dựa trên đại số gia tử', 'Tạp chí Công nghệ Thông tin và Truyền thông, Tập V-2, số 18(38), 12/2017, tr. 19–32. Nguyễn Văn Quyền, Ngô Hoàng Huy, Nguyễn Cát Hồ, Trần Thái Sơn.'),
+    ('2017', 'cong-bo', 'Công bố', 'Một phương pháp mới để nâng cao độ tương phản ảnh mầu theo hướng tiếp cận trực tiếp', 'Tạp chí Công nghệ Thông tin và Truyền thông, Tập V-1, số 17(37), 06/2017, tr. 59–74. Nguyễn Văn Quyền, Trần Thái Sơn, Nguyễn Tân Ân, Ngô Hoàng Huy, Đặng Duy An.'),
     ('2017', 'cong-bo', 'Công bố', 'Hai báo cáo tại Hội nghị FAIR X', 'Chuẩn hóa dữ liệu đặc trưng ảnh mức thấp trong truy vấn ảnh theo nội dung; phương pháp hiệu quả xác định điểm đánh dấu cao độ và hồi quy phi tuyến tổng hợp thanh điệu âm tiết tiếng Việt. Nhà xuất bản Khoa học tự nhiên và Công nghệ.'),
     ('2016', 'cong-bo', 'Công bố', 'Learning Interaction Measure with Relevance Feedback in Image Retrieval', 'Journal of Computer Science and Cybernetics, 2016.'),
     ('2016', 'cong-bo', 'Sách', 'Lập trình C và hệ thống nhúng', 'Đồng tác giả, 175 trang. Nhà xuất bản Khoa học tự nhiên và Công nghệ, 2016. ISBN 978-604-913-462-3.'),
@@ -115,7 +116,7 @@ FIELD_OF = [
     ('Learning Interaction Measure', 'cbir'), ('Ba báo cáo tại Hội nghị FAIR 2024', 'cbir khac'), ('Hai báo cáo tại Hội nghị FAIR X', 'cbir khac'),
     ('Consensus-Driven Group Recommendation', 'grs'), ('Jaccard-Integrated Collaborative', 'grs'),
     ('Evaluating Open-Weight Language Models', 'llm'), ('Reliability-Oriented Vietnamese Legal', 'llm'), ('A RabbitMQ-Driven Microservice', 'llm'),
-    ('Multichannel Image Contrast', 'ha'), ('Về hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Hai bài về tăng cường độ tương phản', 'ha'),
+    ('Multichannel Image Contrast', 'ha'), ('Về hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Một phương pháp mới để nâng cao độ tương phản', 'ha'), ('Xây dựng độ đo thuần nhất và nâng cao', 'ha'),
     ('Enhancing Remote Sensing Image Contrast', 'ha'), ('Hedge-algebra linguistic risk triage', 'ha'),
 ]
 
@@ -132,6 +133,76 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Một phương pháp mới để nâng cao độ tương phản': '''
+<p class="gt-ht">Phần giới thiệu dựa trên Luận án tiến sĩ của Nguyễn Văn Quyền (Học viện Khoa học và Công nghệ, 2019), mục 2.1, nơi trình bày chi tiết kết quả của bài này. Hình lấy từ luận án.</p>
+<h4>Bài toán</h4>
+<p>Phương pháp tăng độ tương phản trực tiếp của Cheng và cộng sự mờ hóa mỗi kênh ảnh bằng một hàm chữ S dựa trên <em>một</em> dải động mức xám lấy từ lược đồ xám của kênh. Lược đồ xám của ảnh màu thường nhiều đỉnh và thung lũng, nên một dải động duy nhất khó ước lượng và làm mất chi tiết ảnh ở các vùng có mức xám tập trung. Bài báo thay một dải động bằng <em>nhiều</em> dải động, ước lượng tự động nhờ phân cụm mờ, và ràng buộc các kênh với nhau.</p>
+<h4>Đóng góp</h4>
+<ul>
+<li><strong>Lược đồ xám mờ.</strong> Phân cụm mờ C-means (FCM) cả tổ hợp kênh ảnh thành C cụm; với mỗi cụm c và kênh k, lược đồ xám mờ tại mức xám g là tổng độ thuộc cụm c của các điểm ảnh có mức xám g trên kênh k.</li>
+<li><strong>Nhiều dải động mức xám.</strong> Thuật toán 2.1 cắt mỗi lược đồ xám mờ theo ngưỡng f<sub>cut</sub> để được một dải động [B<sub>1,c,k</sub>, B<sub>2,c,k</sub>] cho từng cụm trên từng kênh; độ phức tạp tồi nhất O(M·N·L).</li>
+<li><strong>Phép biến đổi kênh ảnh F<sub>k</sub>.</strong> Kết hợp các phép chuẩn hóa theo dải động của từng cụm, rồi cắt về [0, 1]. Các kênh bị ràng buộc với nhau vì dùng chung bảng độ thuộc FCM.</li>
+<li><strong>Quy trình tăng tương phản trên HSV.</strong> Biến đổi kênh S và V bằng F<sub>k</sub>, tính độ sáng xung quanh và hệ số khuếch đại theo Cheng, tăng tương phản rồi đổi ngược về RGB, giữ nguyên kênh màu H (Thuật toán 2.2, độ phức tạp O(M·N) nếu không tính FCM).</li>
+</ul>
+<div class="gt-dl"><p><strong>Định nghĩa 2.1 (lược đồ xám mờ) và Mệnh đề 2.1.</strong> Tổng các lược đồ xám mờ của C cụm trên một kênh đúng bằng lược đồ xám thông thường của kênh đó. Lược đồ xám phức tạp được khai triển thành tổng các lược đồ đơn giản, mỗi lược đồ tập trung quanh một đỉnh là thành phần của tâm cụm.</p></div>
+<div class="gt-dl"><p><strong>Mệnh đề 2.2.</strong> Phép biến đổi F<sub>k</sub> bảo toàn thứ tự: điểm ảnh tối hơn không thể trở thành sáng hơn sau biến đổi, nên chi tiết của kênh ảnh đầu vào được giữ lại.</p></div>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la21.webp" width="1185" height="314" loading="lazy" alt="Lược đồ xám kênh R, độ thuộc cụm số 4 trên 5 và lược đồ xám mờ kênh R của cụm đó"><figcaption>Hình 2.1 (luận án). Ảnh #3: (a) lược đồ xám kênh R, nhiều đỉnh; (b) độ thuộc của các điểm ảnh vào cụm số 4/5; (c) lược đồ xám mờ kênh R của cụm 4/5, chỉ còn một đỉnh.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/qt-la22.webp" width="491" height="400" loading="lazy" alt="Lược đồ xám mờ kênh V của cụm số 1 ảnh #4"><figcaption>Hình 2.2 (luận án). Lược đồ xám mờ kênh V, cụm số 1 của ảnh #4 (C = 5).</figcaption></figure>
+<h4>Thực nghiệm</h4>
+<p>Sáu ảnh thử #1–#6, tham số f<sub>cut</sub> = 0,005 và C = 5, thực hiện đồng thời trên ba kênh R, G, B. Chỉ số H<sub>avg</sub> đo độ không chắc chắn của ảnh sau mờ hóa: cao hơn nghĩa là phép mờ hóa giữ được nhiều thông tin hơn.</p>
+<div class="gt-bang"><table><thead><tr><th>H<sub>avg</sub> sau mờ hóa</th><th>#1</th><th>#2</th><th>#3</th><th>#4</th><th>#5</th><th>#6</th></tr></thead><tbody>
+<tr><td>Một dải động (Cheng)</td><td>0,4478</td><td>0,6931</td><td>0,5736</td><td>0,5822</td><td>0,6227</td><td>0,3374</td></tr>
+<tr class="gt-noi"><td>Nhiều dải động (đề xuất)</td><td>0,4950</td><td>0,7879</td><td>0,7200</td><td>0,7624</td><td>0,8157</td><td>0,3512</td></tr>
+</tbody></table></div>
+<p>Phương pháp đề xuất cao hơn ở cả sáu ảnh. Bằng mắt, các vùng đánh dấu trên ảnh mờ hóa của #1 và kênh B của #2 giữ chi tiết tốt hơn hẳn.</p>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/qt-la24.webp" width="905" height="334" loading="lazy" alt="Ảnh mờ hóa của ảnh #1 theo Cheng và theo thuật toán đề xuất"><figcaption>Hình 2.4 (luận án). Ảnh mờ hóa của #1: (a) một dải động; (b) thuật toán đề xuất. Vùng khung chữ nhật ở (a) mất chi tiết.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/qt-la25.webp" width="526" height="334" loading="lazy" alt="Kênh B của ảnh biến đổi theo Cheng và theo thuật toán đề xuất"><figcaption>Hình 2.5 (luận án). Kênh B của ảnh biến đổi: (a) một dải động; (b) thuật toán đề xuất.</figcaption></figure>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la27.webp" width="1296" height="632" loading="lazy" alt="Sáu cặp ảnh mờ hóa: ảnh trái theo một dải động, ảnh phải theo thuật toán đề xuất"><figcaption>Hình 2.7 (luận án). Phép mờ hóa cho sáu ảnh thử; trong mỗi cặp, ảnh trái dùng một dải động, ảnh phải dùng thuật toán đề xuất.</figcaption></figure>
+<h4>Ý nghĩa</h4>
+<p>Phép biến đổi nhiều dải động là bước chuẩn bị cho toán tử tăng tương phản theo đại số gia tử: nó được dùng lại trong bài về độ đo thuần nhất (2017) và phát triển thành toán tử mờ hóa của bài Applied Soft Computing 2019.</p>
+''',
+    'Xây dựng độ đo thuần nhất và nâng cao độ': '''
+<p class="gt-ht">Phần giới thiệu dựa trên Luận án tiến sĩ của Nguyễn Văn Quyền (Học viện Khoa học và Công nghệ, 2019), chương 3, nơi trình bày chi tiết kết quả của bài này. Hình lấy từ luận án.</p>
+<h4>Bài toán</h4>
+<p>Trong phương pháp tăng độ tương phản trực tiếp, độ thuần nhất tại từng điểm ảnh quyết định độ sáng xung quanh và mức khuếch đại, nên quyết định chất lượng ảnh ra. Cheng và cộng sự (2003) gộp bốn đặc trưng địa phương (gradient E, entropy H, độ lệch chuẩn V, mô men bậc bốn R<sub>4</sub>) bằng một công thức cố định. Với ảnh màu, công thức này cho độ thuần nhất không trơn vì entropy địa phương rất nhạy với nhiễu, làm ảnh kết quả bị loang ở các vùng phẳng như má, trán.</p>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la31.webp" width="896" height="364" loading="lazy" alt="Độ thuần nhất tính theo công thức gốc và ảnh tăng tương phản không trơn của ảnh #5"><figcaption>Hình 3.1 (luận án). Ảnh #5: (a) độ thuần nhất theo công thức gốc của Cheng; (b) ảnh tăng tương phản, không trơn ở các vùng khung chữ nhật.</figcaption></figure>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la32.webp" width="896" height="364" loading="lazy" alt="Entropy địa phương và độ lệch chuẩn địa phương của ảnh #5"><figcaption>Hình 3.2 (luận án). (a) Entropy địa phương H<sub>ij</sub>, rất nhiễu; (b) độ lệch chuẩn địa phương V<sub>ij</sub> trên ba kênh R, G, B của ảnh #5.</figcaption></figure>
+<p>Độ thuần nhất thực chất là một giá trị mờ, tuân theo luật kiểu "nếu <em>phủ định gradient</em> cao và <em>phủ định entropy</em> cao thì độ thuần nhất cao". Vì vậy có thể dùng lập luận mờ để tính nó.</p>
+<h4>Từ toán tử t-norm đến đại số gia tử</h4>
+<ul>
+<li><strong>Bước 1: t-norm.</strong> Thay phép gộp gốc bằng một phép nhân các đặc trưng đã lấy phần bù, rồi mở rộng phép nhân thành sáu toán tử t-norm HO<sub>1</sub>–HO<sub>6</sub> (có Yager). Các phép gộp này bảo toàn thứ tự và cho ảnh kết quả trơn.</li>
+<li><strong>Bước 2: hệ luật và đại số gia tử (HA-HRM).</strong> Dựng ba đại số gia tử cho phủ định gradient, phủ định entropy và độ thuần nhất, với hai gia tử <em>very</em> và <em>little</em>. Hệ 12 luật như "nếu phủ định gradient là rất cao VÀ phủ định entropy là cao thì độ thuần nhất là rất cao" được định lượng thành 12 mốc nội suy trên [0, 1]<sup>2</sup>. Hàm T<sub>HA</sub> là phép nội suy tuyến tính từng khúc qua các mốc đó.</li>
+</ul>
+<div class="gt-dl"><p><strong>Mệnh đề 3.2.</strong> Hàm T<sub>HA</sub> bảo toàn thứ tự trên [0, 1]<sup>2</sup>, vì toán tử AND và các ánh xạ định lượng ngữ nghĩa đều bảo toàn thứ tự, và phép nội suy tuyến tính từng khúc giữ tính chất đó giữa các mốc.</p></div>
+<p>Độ thuần nhất HA-HRM tại mỗi điểm ảnh dùng T<sub>HA</sub> (với AND là phép nhân) thay cho phép gộp gradient và entropy, rồi chuẩn hóa (Thuật toán 3.1, độ phức tạp O(M·N)).</p>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la33.webp" width="896" height="364" loading="lazy" alt="Độ thuần nhất theo phép gộp t-norm và ảnh tăng tương phản trơn"><figcaption>Hình 3.3 (luận án). (a) Độ thuần nhất theo phép gộp dạng tích; (b) ảnh tăng tương phản trơn hơn.</figcaption></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--vua"><img src="assets/img/qt-la34.webp" width="872" height="334" loading="lazy" alt="Độ thuần nhất kênh V của ảnh #5 theo Cheng và theo đại số gia tử"><figcaption>Hình 3.4 (luận án). Độ thuần nhất kênh V của ảnh #5: (a) theo Cheng; (b) theo HA-HRM.</figcaption></figure>
+<h4>Quy trình tăng tương phản</h4>
+<p>Thuật toán 3.2 làm việc trên HSV:</p>
+<ul>
+<li>Ước lượng nhiều dải động mức xám của kênh S và V bằng FCM (C = 5, f<sub>cut</sub> = 0,005) và biến đổi kênh bằng hàm chữ S.</li>
+<li>Tính độ thuần nhất HA-HRM, độ sáng xung quanh và hệ số khuếch đại.</li>
+<li>Tăng tương phản rồi đổi về RGB.</li>
+</ul>
+<p>Độ phức tạp là O(M·N); tham số đại số gia tử đều đặt 0,5.</p>
+<h4>Thực nghiệm</h4>
+<p>Sáu ảnh thử #1–#6. So sánh HA-HRM với sáu phép gộp t-norm HO<sub>1</sub>–HO<sub>6</sub> theo độ tương phản trung bình CM trên từng kênh và entropy E<sub>avg</sub> (cao hơn là tốt).</p>
+<div class="gt-bang"><table><thead><tr><th>Chỉ số, phép gộp</th><th>#1</th><th>#2</th><th>#3</th><th>#4</th><th>#5</th><th>#6</th></tr></thead><tbody>
+<tr><td>CM<sub>R</sub>, t-norm tốt nhất</td><td>0,3692</td><td>0,1806</td><td>0,1688</td><td>0,2002</td><td>0,2160</td><td>0,1494</td></tr>
+<tr class="gt-noi"><td>CM<sub>R</sub>, HA-HRM</td><td>0,3889</td><td>0,1813</td><td>0,1802</td><td>0,2065</td><td>0,2161</td><td>0,1505</td></tr>
+<tr><td>CM<sub>B</sub>, t-norm tốt nhất</td><td>0,4200</td><td>0,1851</td><td>0,1869</td><td>0,2126</td><td>0,2176</td><td>0,1498</td></tr>
+<tr class="gt-noi"><td>CM<sub>B</sub>, HA-HRM</td><td>0,4418</td><td>0,1860</td><td>0,2048</td><td>0,2194</td><td>0,2177</td><td>0,1626</td></tr>
+<tr><td>E<sub>avg</sub>, t-norm tốt nhất</td><td>6,1175</td><td>7,2758</td><td>7,3154</td><td>7,5641</td><td>7,4168</td><td>4,2239</td></tr>
+<tr class="gt-noi"><td>E<sub>avg</sub>, HA-HRM</td><td>6,1509</td><td>7,3862</td><td>7,5124</td><td>7,6307</td><td>7,5833</td><td>4,3675</td></tr>
+</tbody></table></div>
+<ul>
+<li>HA-HRM cho CM cao hơn mọi phép gộp t-norm trên cả ba kênh R, G, B ở cả sáu ảnh, và E<sub>avg</sub> cao hơn ở cả sáu ảnh.</li>
+<li>Theo H<sub>avg</sub> thì HA-HRM xấp xỉ các phép gộp t-norm, thấp hơn một chút ở một số ảnh.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la36.webp" width="1336" height="722" loading="lazy" alt="Sáu cặp ảnh kết quả: ảnh trái theo Cheng, ảnh phải theo thuật toán đề xuất với độ thuần nhất HA-HRM"><figcaption>Hình 3.6 (luận án). Ảnh kết quả cho #1–#6; trong mỗi cặp, ảnh trái theo Cheng, ảnh phải theo thuật toán đề xuất với HA-HRM.</figcaption></figure>
+<h4>Ý nghĩa</h4>
+<p>Đây là lần đầu độ thuần nhất ảnh được xây dựng từ một hệ luật ngôn ngữ giải bằng đại số gia tử, thay cho công thức gộp cố định. Ý tưởng tìm phép gộp tốt hơn cho độ thuần nhất được tiếp tục ở bài Applied Soft Computing 2019 với độ đo HO<sub>MP</sub>.</p>
+''',
     'Multichannel Image Contrast Enhancement': '''
 <h4>Bài toán</h4>
 <p>Tăng độ tương phản ảnh màu theo <em>hướng trực tiếp</em>: thay đổi độ sáng tại từng điểm ảnh thay vì biến đổi lược đồ xám (hướng gián tiếp). Hướng trực tiếp hiệu quả hơn nhưng khó, vì phải giữ cân bằng giữa đặc trưng toàn cục và chi tiết cục bộ. Bài báo cho phép chuyên gia mô tả cách tăng tương phản bằng <em>luật ngôn ngữ</em> như "nếu độ sáng là thấp thì độ sáng mới là rất thấp", rồi dùng đại số gia tử để chuyển hệ luật đó thành một hàm chữ S số học tác động lên từng điểm ảnh.</p>
@@ -567,7 +638,7 @@ def hl(text, nhan=True):
 
 def ma_cb(title):
     """Mã neo ổn định cho một mục công bố (dùng cho liên kết #cb-...)."""
-    t = unicodedata.normalize('NFD', title).encode('ascii', 'ignore').decode().lower()
+    t = unicodedata.normalize('NFD', title.replace('đ', 'd').replace('Đ', 'D')).encode('ascii', 'ignore').decode().lower()
     return 'cb-' + '-'.join(re.findall(r'[a-z0-9]+', t)[:6])
 
 
