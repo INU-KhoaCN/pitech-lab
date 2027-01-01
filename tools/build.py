@@ -193,10 +193,8 @@ GIOI_THIEU_CONG_BO = {
 <li><strong>Tốc độ.</strong> Bản cầu của e-means nhanh hơn 1,43–2,49 lần (IFN-G-AW trên MovieLens: 1,915 giây còn 1,044 giây) nhưng làm giảm độ tách của đặc trưng đề xuất, nên K-means cầu vẫn là thuật toán chính.</li>
 <li>Số lần chia ít nên bài báo không khẳng định ý nghĩa thống kê.</li>
 </ul>
-<h4>Giới hạn và hướng tiếp theo</h4>
+<h4>Hướng tiếp theo</h4>
 <ul>
-<li>Thực nghiệm mới là thí điểm: chưa chạy đủ năm lần chia cho mỗi bộ dữ liệu; cần đánh giá độc lập lớn hơn, chọn tham số qua kiểm định.</li>
-<li>Độ rộng là công thức kinh nghiệm chưa hiệu chỉnh; cần phân tích độ nhạy, thử loại bỏ riêng phần xử lý dữ liệu thiếu, và báo cáo độ ổn định cộng đồng.</li>
 <li>Cộng đồng tìm được có thể thay nhóm ngẫu nhiên trong khung gợi ý nhóm GEAS–Choquet của nhóm; hiệu quả với chất lượng gợi ý nhóm cần đánh giá riêng.</li>
 </ul>
 ''',
