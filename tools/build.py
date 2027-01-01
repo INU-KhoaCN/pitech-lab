@@ -69,7 +69,7 @@ ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026, giải Best Paper Award. Phạm Thị Ngọc, Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'A RabbitMQ-Driven Microservice Architecture Integrated with Generative AI for Educational Question Bank Management', 'Hội nghị ICMEET-2026, giải Best Paper Award. Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
-    ('2026', 'cong-bo', 'Công bố', 'Hedge-algebra linguistic risk triage with budgeted information refinement for financial decision support', 'Bản thảo (preprint) trên ResearchGate, 12/2026. Lớp hỗ trợ quyết định đặt trên các điểm rủi ro tài chính có sẵn: diễn đạt điểm thành các hạng từ ngôn ngữ có thứ tự của đại số gia tử, mỗi hạng ứng với một khoảng số; chọn hành động theo quy tắc minimax dưới ngưỡng chi phí và chứng nhận mức sai lệch tối đa so với chính sách dùng điểm số; phân bổ một ngân sách nhỏ yêu cầu thêm thông tin (xem điểm chính xác hoặc tinh chỉnh hạng từ thêm một bậc). Thử nghiệm trên dữ liệu doanh nghiệp Mỹ, Việt Nam và dữ liệu mô phỏng. Ngô Hoàng Huy, Ngô Mai Bảo Khánh, Đặng Quốc Hữu, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Công Tuấn, Trần Thị Nhung.', 'https://www.researchgate.net/publication/419451118_Hedge-algebra_linguistic_risk_triage_with_budgeted_information_refinement_for_financial_decision_support', 'Xem trên ResearchGate'),
+    ('2026', 'cong-bo', 'Công bố', 'Hedge-algebra linguistic risk triage with budgeted information refinement for financial decision support', 'Bản thảo (preprint) trên ResearchGate, 12/2026, chưa qua bình duyệt; phiên bản v7.0 có tên Multi-hedge linguistic decision support for financial risk triage with budgeted information refinement and minimax certification. HA-BIR dùng một đại số gia tử xuyên suốt từ báo cáo tài chính đến hành động: học luật ngôn ngữ từ dữ liệu có rất ít sự kiện kiệt quệ, diễn đạt rủi ro bằng một từ, rồi chọn hành động kèm cận trên của tổn thất do quyết định bằng từ. Thử nghiệm trên dữ liệu sáu nền kinh tế. Ngô Hoàng Huy, Ngô Mai Bảo Khánh, Đặng Quốc Hữu, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Công Tuấn, Trần Thị Nhung.', 'https://www.researchgate.net/publication/419451118_Hedge-algebra_linguistic_risk_triage_with_budgeted_information_refinement_for_financial_decision_support', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Certified Top-K Search for Weighted Sums of Mahalanobis Distances with One Inner-Product Index', 'Bản thảo (preprint) trên ResearchGate, 12/2026. Tìm đúng K ảnh gần nhất cho điểm hợp nhất nhiều đặc trưng (tổng có trọng số của các khoảng cách Mahalanobis) chỉ bằng một chỉ mục tích trong, có chứng minh kết quả trùng với quét toàn bộ; thử nghiệm trên dữ liệu mô phỏng và bộ ảnh da liễu. Ngô Nguyên Khôi, Ngô Hoàng Huy, Phạm Thị Ngọc, Nguyễn Thanh Ý.', 'https://www.researchgate.net/publication/419336930_Certified_Top-K_Search_for_Weighted_Sums_of_Mahalanobis_Distances_with_One_Inner-Product_Index', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026. Phương pháp GAL–OMR: học hình học trong từng đặc trưng (GAL) rồi hợp nhất các đặc trưng bằng trọng số tuyến tính (OMR). Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
@@ -128,9 +128,56 @@ def field_of(title):
 TRANG_THAI = [('xuat-ban', 'Đã xuất bản'), ('bao-cao', 'Đã báo cáo'), ('chap-nhan', 'Được chấp nhận'), ('phan-bien', 'Đang phản biện'), ('ban-thao', 'Bản thảo (preprint)'), ('sach', 'Sách')]
 SLIDE_CONG_BO = {}
 
-# Bài báo có bản PDF của nhà xuất bản không được đăng công khai: hiện nút đề nghị Lab gửi bản PDF qua email
-YEU_CAU_PDF = ['Multichannel Image Contrast Enhancement']
-EMAIL_LAB = 'innotech.ai.solution@gmail.com'
+# Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
+GIOI_THIEU_CONG_BO = {
+    'Hedge-algebra linguistic risk triage': '''
+<h4>Bài toán</h4>
+<p>Sàng lọc rủi ro tài chính gặp ba khó khăn cùng lúc. Sự kiện kiệt quệ rất hiếm, chỉ khoảng 0,4–7% số quan sát. Kết quả phải giải thích được cho người rà soát. Người ra quyết định thường chỉ nhận một mức rủi ro thô, không biết việc dựa vào mức đó có thể gây tổn thất bao nhiêu.</p>
+<h4>Ba đóng góp</h4>
+<ul>
+<li><strong>Biểu diễn bằng đại số gia tử.</strong> Mỗi chỉ số tài chính được xếp hạng trong từng nước rồi mô tả bằng các từ có thứ tự như <em>Low</em>, <em>Very Low</em>, <em>Little High</em>. Điều kiện, kết luận và thông điệp gửi người ra quyết định dùng chung một hệ từ.</li>
+<li><strong>Học luật dọc theo gia tử.</strong> Luật bắt đầu từ các từ tổng quát và chỉ nhận thêm gia tử khi dữ liệu ủng hộ. Bằng chứng của một từ bằng tổng bằng chứng của các từ con, nên hệ luật ngắn và không mâu thuẫn dù có ít sự kiện.</li>
+<li><strong>Quyết định dựa trên từ.</strong> Từ chỉ rủi ro dẫn tới một trong ba hành động: theo dõi, rà soát hoặc đánh giá chi tiết hơn. Mỗi hành động kèm một chứng nhận minimax; ngân sách thông tin được dành cho nơi giảm cận tổn thất nhiều nhất.</li>
+</ul>
+<h4>Một ví dụ</h4>
+<p>Một doanh nghiệp Việt Nam có lợi nhuận trước thuế thấp, hàng tồn kho thấp và hệ số thanh toán hiện hành cao. Hệ thống ước lượng rủi ro 7,0%, tương ứng với từ <em>Possibly High</em> (5,2–7,7%). Với ngưỡng 5%, cả khoảng nằm trên ngưỡng: doanh nghiệp được đưa vào diện rà soát và cận tổn thất do dùng từ bằng 0. Về sau, doanh nghiệp này thực sự gặp sự kiện kiệt quệ.</p>
+<h4>Dữ liệu</h4>
+<div class="gt-bang"><table><thead><tr><th>Nền kinh tế</th><th>Quy mô</th></tr></thead><tbody>
+<tr><td>Mỹ</td><td>78.682 quan sát, 8.971 doanh nghiệp, 1999–2018</td></tr>
+<tr><td>Việt Nam</td><td>7.282 quan sát theo năm, 636 doanh nghiệp niêm yết HOSE/HNX</td></tr>
+<tr><td>Brazil</td><td>32.005 báo cáo quý, 2011–2023</td></tr>
+<tr><td>Ba Lan</td><td>5.910 quan sát</td></tr>
+<tr><td>Đài Loan</td><td>6.819 quan sát, 1999–2009</td></tr>
+<tr><td>Indonesia</td><td>437 doanh nghiệp niêm yết, 2013–2022</td></tr>
+</tbody></table></div>
+<h4>Kết quả chính</h4>
+<p>So sánh dùng 30 lần chia dữ liệu; mọi đối thủ được giữ ở dạng gốc.</p>
+<div class="gt-bang"><table><thead><tr><th>Phương pháp</th><th>AUC trung bình</th><th>Lợi ích ròng trên 1.000 doanh nghiệp</th></tr></thead><tbody>
+<tr class="gt-noi"><td>HA-BIR</td><td>0,825</td><td>18,5</td></tr>
+<tr><td>Các phương pháp dựa trên luật (Mamdani, type-2, ANFIS, cây quyết định, bộ phân lớp đại số gia tử đã công bố)</td><td>0,739–0,774</td><td>14,9–15,4</td></tr>
+<tr><td>Hồi quy logistic</td><td>0,794</td><td>14,9</td></tr>
+<tr><td>Random Forest</td><td>0,825</td><td>18,0</td></tr>
+<tr><td>XGBoost</td><td>0,821</td><td>17,9</td></tr>
+<tr><td>FT-Transformer</td><td>0,829</td><td>17,7</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Độ chính xác.</strong> HA-BIR hơn các phương pháp dựa trên luật và hồi quy logistic. Chênh lệch AUC với Random Forest, XGBoost và FT-Transformer nằm trong khoảng không chắc chắn; ở một số nước, mô hình hộp đen tốt hơn.</li>
+<li><strong>Chất lượng của từ.</strong> Cận tổn thất trung bình bằng khoảng 20% so với từ của hệ mờ Mamdani, và 46–59% so với hai phương pháp chia khoảng bằng tối ưu số.</li>
+<li><strong>Độ gọn.</strong> Giai đoạn học trên từng chỉ số cần trung bình 11 luật, so với 46 ở thiết kế trước, với độ chính xác tương đương.</li>
+<li><strong>Nước chưa có nhãn.</strong> Hệ luật chung đạt AUC 0,783 ở nước không tham gia học, chủ yếu nhờ xếp hạng trong từng nước; muốn ra quyết định vẫn cần biết tỷ lệ sự kiện.</li>
+</ul>
+<h4>Giới hạn</h4>
+<ul>
+<li>Phương pháp được phát triển trên chính sáu nguồn dữ liệu này và cần kiểm chứng trên dữ liệu hoàn toàn mới.</li>
+<li>Một số nước có rất ít sự kiện; các luật cụ thể còn thay đổi giữa các lần chia dữ liệu.</li>
+<li>Trong lớp học luật, gia tử chưa làm tăng AUC trung bình; vai trò rõ nhất của chúng là ở lớp quyết định.</li>
+<li>Chứng nhận chỉ bao quát tổn thất do dùng từ, không bao quát sai số của mô hình rủi ro.</li>
+<li>Các luật chưa được chuyên gia tài chính thẩm định.</li>
+</ul>
+<h4>Hướng tiếp theo</h4>
+<p>Kiểm chứng trên dữ liệu mới theo giao thức định trước và lấy ý kiến chuyên gia. Một hướng khác là dùng mô hình ngôn ngữ lớn đọc thông tin ngoài báo cáo tài chính để bổ sung gia tử; thử nghiệm ban đầu cho tín hiệu tích cực nhưng chưa đủ để kết luận.</p>
+''',
+}
 
 VIDEO_CONG_BO = {'Hedge-algebra linguistic risk triage': ('assets/video/ha-bir.mp4', 'assets/img/ha-bir-slide-bia.webp', 'Video giới thiệu HA-BIR (7 phút 27 giây): từ báo cáo tài chính của một doanh nghiệp ví dụ đến đại số gia tử, luật ngôn ngữ, định lý chứng nhận và kết quả.'),
                  'Towards Open-Set Dermatology': ('drive:1m-aNRbLWC-aVyf5duuEAp6E-rGqT4zlD', '', 'Video trình bày bài báo tại hội nghị CSA 2026.'),
@@ -251,12 +298,9 @@ def activity_list(items, list_id=None, show_type=True):
                      f'<figcaption>{e(vid[2])}</figcaption></figure>')
         else:
             vhtml = ''
-        if any(title.startswith(k) for k in YEU_CAU_PDF):
-            from urllib.parse import quote
-            tieu_de = quote(f'Đề nghị bản PDF bài báo: {title}')
-            noi_dung = quote(f'Kính gửi Pitech Lab,\n\nTôi muốn xin bản PDF của bài báo "{title}" để phục vụ nghiên cứu, học tập.\n\nHọ tên:\nĐơn vị:\nMục đích sử dụng:\n\nXin cảm ơn.')
-            vhtml += (f'<p class="cb-pdf"><a class="btn btn-ghost btn-sm" href="mailto:{EMAIL_LAB}?subject={tieu_de}&amp;body={noi_dung}">Đề nghị gửi bản PDF</a>'
-                      f'<span>Lab gửi bản PDF qua email cho mục đích nghiên cứu, học tập.</span></p>')
+        gt = next((v for k, v in GIOI_THIEU_CONG_BO.items() if title.startswith(k)), None)
+        if gt:
+            vhtml = f'<details class="cb-gt"><summary>Giới thiệu bài báo</summary><div class="cb-gt-nd">{gt}</div></details>' + vhtml
         sl = next((v for k, v in SLIDE_CONG_BO.items() if title.startswith(k)), None)
         if sl:
             vhtml += (f'<div class="cb-slide"><a class="cb-slide-bia" href="{sl[0]}" target="_blank" rel="noopener">'

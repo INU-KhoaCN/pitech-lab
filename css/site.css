@@ -830,3 +830,22 @@ strong.thuoc-tinh { font-weight: 700; color: var(--ink); text-decoration: underl
 @media (max-width: 760px) { .grs-luoi--2, .grs-luoi--3 { grid-template-columns: 1fr; } }
 .cb-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; }
 .cb-pdf span { color: var(--muted); font-size: .88rem; }
+/* Giới thiệu bài báo (mở rộng) */
+.cb-gt { margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+.cb-gt > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; color: var(--cobalt); list-style: none; display: flex; align-items: center; gap: 8px; }
+.cb-gt > summary::-webkit-details-marker { display: none; }
+.cb-gt > summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--mist); font-weight: 700; }
+.cb-gt[open] > summary::before { content: "−"; }
+.cb-gt-nd { padding: 0 18px 16px; }
+.cb-gt-nd h4 { margin: 18px 0 6px; font-size: 1rem; }
+.cb-gt-nd ul { padding-left: 1.2em; margin: 6px 0; }
+.cb-gt-nd li { margin: 4px 0; }
+.gt-bang { overflow-x: auto; margin: 8px 0; }
+.gt-bang table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.gt-bang th, .gt-bang td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.gt-bang thead th { background: var(--mist); font-size: .85rem; }
+.gt-bang td:nth-child(n+2), .gt-bang th:nth-child(n+2) { white-space: nowrap; }
+.gt-bang tr.gt-noi td { font-weight: 700; color: var(--cobalt); }
+.cb-gt, .cb-gt-nd, .gt-bang { min-width: 0; max-width: 100%; } .timeline > li > div { min-width: 0; } @media (max-width: 640px) { .gt-bang td:nth-child(n+2), .gt-bang th:nth-child(n+2) { white-space: normal; } }
+.cb-gt-nd li { display: list-item; grid-template-columns: none; gap: 0; padding: 0; border: 0; margin: 4px 0; }
+.can-deu :is(h1, h2, h3, h4, time, .type, summary) { text-align: left; }
