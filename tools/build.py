@@ -63,7 +63,7 @@ ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'Towards Open-Set Dermatology Image Recognition: Training-Free Manifold Ranking and Class Re-Ranking on Frozen DINOv2 Features', 'Hội nghị quốc tế CSA 2026 (18th International Conference on Computer Science and its Applications), Kitakyushu, Nhật Bản, 27–29/12/2026; có trong chương trình hội nghị. Nguyễn Thanh Ý, Ngô Hoàng Huy, Trần Trung, Ngô Nguyên Khôi, Phạm Thị Ngọc, Lưu Thị Bích Hường, Ngô Hoàng Sơn.', 'http://csa-conference.org/2026/CSA_2026_Programbook_v0.5.pdf', 'Chương trình hội nghị'),
     ('2026', 'cong-bo', 'Công bố', 'Evaluating Open-Weight Language Models on Vietnamese High School Knowledge: Effects of Scale, Specialization, and Prompting', 'Đã báo cáo tại ICDSAIA 2026 (2nd International Conference on Data Science, AI and Applications), Hà Nội, 09–10/12/2026, do Trường Đại học Công nghệ Đông Á và University of Salford tổ chức. Vũ Hải Đăng, Ngô Hoàng Huy, Trần Trung, Lưu Thị Bích Hường, Phạm Thị Ngọc.'),
     ('2026', 'cong-bo', 'Công bố', 'Reliability-Oriented Vietnamese Legal Contradiction Detection via Controlled Data Generation and Cached Embedding Fusion', 'Đã báo cáo tại ICMEET-2026 đồng tổ chức với IC3T-2026 (Springer), Telkom University, Bali, Indonesia, 13–15/10/2026; bài số 33, có giấy chứng nhận báo cáo. Nguyễn Đức Hoàng Phúc, Lưu Văn Sơn, Trang Ha, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Văn Quyến.'),
-    ('2026', 'cong-bo', 'Công bố', 'Consensus-Driven Group Recommendation on Sparse Explicit Feedback: A Collaborative Filtering and Choquet–Borda Aggregation Framework', 'Bản thảo arXiv:2603.21012 [cs.IR]. Nguyễn Văn Anh, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Mai Bảo Khánh, Nguyễn Văn Quyến.'),
+    ('2026', 'cong-bo', 'Công bố', 'Consensus-Driven Group Recommendation on Sparse Explicit Feedback: A Collaborative Filtering and Choquet–Borda Aggregation Framework', 'Bản thảo arXiv:2603.21012 [cs.IR]; bản sửa vòng 3 có tên Consensus-Driven Group Recommendation with Borda-Enhanced Candidate Selection Using Geometry-Evidence-Aware Similarity and Fuzzy Choquet Integral under Sparse Explicit Feedback. Khung GEASF gợi ý cho nhóm khi dữ liệu chỉ có (người dùng, sản phẩm, điểm đánh giá) rất thưa: độ đo tương đồng GEAS kết hợp thành phần hình học với thành phần bằng chứng, tập ứng viên bổ sung bằng Borda Count, tổng hợp ý kiến bằng tích phân Choquet; thử nghiệm trên MovieLens100K và FilmTrust, so sánh với NeuMF. Nguyễn Văn Anh, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Mai Bảo Khánh, Nguyễn Văn Quyến.'),
     ('2026', 'cong-bo', 'Công bố', 'Jaccard-Integrated Collaborative Filtering for Group Recommender Systems Based on the Choquet Fuzzy Integral', 'Hội thảo quốc gia VNICT 2026, Trường Đại học Hà Nội. Phạm Thị Ngọc và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'Efficient Open-Vocabulary Visual Relationship Detection via Semantic Filtering and Greedy Matching', 'Discover Artificial Intelligence (Scopus Q1). Trần Trung và cộng sự.'),
     ('2026', 'cong-bo', 'Công bố', 'Applying DevSecOps for Secure Software Deployment in Cloud Computing Environments', 'Hội nghị SCI-2026, giải Best Paper Award. Phạm Thị Ngọc, Trần Trung và cộng sự.'),
@@ -130,6 +130,46 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Consensus-Driven Group Recommendation': '''
+<h4>Bài toán</h4>
+<p>Hệ gợi ý nhóm phải dự đoán đúng sở thích của từng thành viên rồi gộp các ý kiến khác nhau, có khi xung đột, thành một danh sách chung công bằng. Bài toán khó nhất khi dữ liệu chỉ có bộ ba (người dùng, sản phẩm, điểm đánh giá), rất thưa, không có nhân khẩu học, thông tin sản phẩm, quan hệ xã hội hay nhóm định sẵn, và nhóm được hình thành tùy lúc. Bài báo xếp bài toán này vào nhánh <em>gợi ý nhóm trên phản hồi tường minh thưa</em>, một trong bốn nhánh của hệ gợi ý nhóm (giàu ngữ cảnh, lai siêu dữ liệu, tường minh thưa, phản hồi ẩn).</p>
+<h4>Bốn đóng góp</h4>
+<ul>
+<li><strong>Khung GEASF hướng đồng thuận.</strong> Kết hợp lọc cộng tác, bổ sung ứng viên và tổng hợp mờ trong một quy trình thống nhất cho dữ liệu tường minh thưa.</li>
+<li><strong>Độ đo GEAS (đóng góp chính).</strong> Kết hợp thành phần hình học nắm cấu trúc mẫu đánh giá (TAJ) với thành phần có tính đến bất định, đo độ tin cậy của bằng chứng khi hai người chỉ chấm chung vài sản phẩm (UASimJ). Thành phần nào trội được chọn theo độ tin cậy của cả bộ dữ liệu; thành phần còn lại chỉ bù vào khi độ tương đồng trội thấp hơn ngưỡng τ.</li>
+<li><strong>Ứng viên Borda và tổng hợp Choquet.</strong> Hợp danh sách Top-N của từng thành viên, bổ sung ứng viên theo Borda Count để xếp hạng phân biệt hơn, rồi tổng hợp bằng tích phân Choquet với độ đo mờ phản ánh mức ảnh hưởng khác nhau của thành viên.</li>
+<li><strong>Độ mới theo mạng tin cậy.</strong> Hai chỉ số mới NTC (độ hiếm của sản phẩm trong mạng tin cậy) và NTR (mức khác biệt đánh giá giữa những người tin nhau), bổ sung cho độ mới cổ điển.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/mh-geasf-quy-trinh.webp" width="1800" height="560" loading="lazy" alt="Minh họa khung GEASF sáu bước: dữ liệu, độ đo GEAS, lân cận và dự đoán, tập ứng viên, tổng hợp nhóm bằng Choquet, gợi ý cho nhóm"></figure>
+<figure class="minh-hoa gt-hinh gt-hinh--hep"><img src="assets/img/geas-be-mat.webp" width="566" height="538" loading="lazy" alt="Bề mặt GEAS theo thành phần trội S1 và thành phần bù S2: GEAS bằng S1 khi S1 lớn hơn hoặc bằng ngưỡng tau, bằng alpha S1 cộng (1 trừ alpha) min(S2, tau) khi S1 nhỏ hơn tau"><figcaption>Bề mặt GEAS: khi độ tương đồng trội S<sub>1</sub> ≥ τ thì GEAS = S<sub>1</sub>; khi S<sub>1</sub> &lt; τ thì GEAS = αS<sub>1</sub> + (1 − α)·min{S<sub>2</sub>, τ}.</figcaption></figure>
+<h4>Thực nghiệm</h4>
+<p>MovieLens100K (943 người dùng, 1.682 phim, 100.000 đánh giá, độ thưa 93,7%) và FilmTrust (1.508 người dùng, 2.071 phim, 35.497 đánh giá, có mạng tin cậy nhưng GEAS không dùng đến). Trên MovieLens100K, thành phần bằng chứng UASimJ được chọn làm thành phần trội; trên FilmTrust, thành phần hình học TAJ được chọn.</p>
+<div class="gt-bang"><table><thead><tr><th>Dự đoán cá nhân, MovieLens100K (lân cận TOPSIS)</th><th>RMSE</th><th>MAE</th></tr></thead><tbody>
+<tr><td>Cosine</td><td>1,1172</td><td>0,8705</td></tr>
+<tr><td>TAJ</td><td>1,0582</td><td>0,8058</td></tr>
+<tr><td>UASim</td><td>1,1051</td><td>0,8537</td></tr>
+<tr><td>UASimJ</td><td>1,0577</td><td>0,8059</td></tr>
+<tr class="gt-noi"><td>GEAS</td><td>1,0575</td><td>0,8057</td></tr>
+</tbody></table></div>
+<div class="gt-bang"><table><thead><tr><th>Gợi ý nhóm, MovieLens100K, Top-10</th><th>Hài lòng cộng</th><th>RMSE-G</th><th>MAE-G</th><th>Công bằng 1</th><th>Công bằng 2</th></tr></thead><tbody>
+<tr><td>Phương pháp Choquet trước đó</td><td>4,2957</td><td>0,7804</td><td>0,5285</td><td>0,9027</td><td>0,9045</td></tr>
+<tr class="gt-noi"><td>GEASF</td><td>4,3402</td><td>0,7426</td><td>0,5043</td><td>0,9205</td><td>0,9128</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Dự đoán cá nhân.</strong> GEAS cho sai số thấp nhất trong các độ đo lân cận được so sánh; sai số tương đương thuật toán NNM (RMSE 1,0149) nhưng nhanh hơn khoảng 8,5 lần (424 so với 3.615 giây) và tốn ít bộ nhớ hơn rất nhiều.</li>
+<li><strong>Gợi ý nhóm.</strong> Trên MovieLens100K, GEASF tăng mức hài lòng và cả hai chỉ số công bằng, đồng thời giảm sai số nhóm so với phương pháp tổng hợp Choquet trước đó, ở mọi độ dài danh sách từ Top-5 đến Top-40 và mọi cấu hình được thử.</li>
+<li><strong>So với học sâu (NeuMF) trên FilmTrust.</strong> GEASF đạt mức hài lòng và công bằng 1 cao hơn, độ mới thấp hơn (gợi ý quen thuộc hơn); NeuMF có sai số nhóm thấp hơn và công bằng 2 cao hơn một chút. Dự đoán cá nhân chính xác hơn chưa chắc cho gợi ý nhóm đồng thuận hơn.</li>
+<li><strong>Vì sao phải đánh giá gián tiếp.</strong> Với nhóm hình thành ngẫu nhiên trên dữ liệu thưa, sản phẩm mà mọi thành viên đều đã chấm gần như không có: trên MovieLens100K, cận xác suất có ít nhất một sản phẩm chung chỉ khoảng 0,42; 0,027 và 0,0017 với nhóm 3, 4 và 5 người. Vì vậy đồng thuận được đánh giá qua các chỉ số tính trên điểm dự đoán, kèm cận xác suất liên hệ với đồng thuận thực.</li>
+</ul>
+<h4>Giới hạn</h4>
+<ul>
+<li>Các chỉ số hài lòng, công bằng, độ mới là chỉ báo tính trên điểm dự đoán, không phải đo trực tiếp đồng thuận thực; muốn đo trực tiếp cần dữ liệu đánh giá cấp nhóm hoặc khảo sát người dùng.</li>
+<li>Độ đo mờ dùng lại công thức đã công bố, chưa học từ dữ liệu.</li>
+<li>Bằng chứng chấm chung thưa và chi phí tính lân cận vẫn là giới hạn.</li>
+</ul>
+<h4>Hướng tiếp theo</h4>
+<p>Học độ đo mờ riêng cho từng người dùng và kết hợp bộ dự đoán học sâu với GEAS để cân bằng độ chính xác cá nhân với đồng thuận của nhóm.</p>
+''',
     'Learning Linear Fusion Weights': '''
 <h4>Bài toán</h4>
 <p>Các bộ trích đặc trưng đã huấn luyện sẵn như ResNet-50, EfficientNet-B7, ViT-B/16, DINOv2 cho phép truy vấn ảnh theo nội dung mà không cần huấn luyện lại mạng, nhưng mỗi đặc trưng khác nhau về số chiều, thang khoảng cách và độ tin cậy khi xếp hạng. Phần lớn phương pháp học độ đo lại cần nhãn lớp hoặc rất nhiều tham số. Câu hỏi đặt ra: làm sao so sánh và kết hợp các đặc trưng cho đúng với khái niệm "liên quan" của bài toán, chỉ bằng thông tin liên quan tương đối (ảnh A gần truy vấn hơn ảnh B)?</p>
@@ -317,9 +357,9 @@ THUAT_NGU_VI = sorted({
     'kiểm định thống kê', 'học tăng cường', 'học sâu', 'học máy', 'mạng nơ-ron', 'mạng nơ-ron đồ thị', 'chỉ mục vector',
     'vector nhúng', 'không gian vector', 'truy vấn ảnh', 'xếp hạng đa tạp', 
     'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
-    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
+    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'phản hồi tường minh thưa', 'độ đo tương đồng', 'thành phần hình học', 'thành phần bằng chứng', 'mức hài lòng', 'sai số nhóm', 'độ mới', 'dự đoán cá nhân', 'bất định', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
 }, key=len, reverse=True)
-TEN_RIENG = {'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
+TEN_RIENG = {'Borda', 'Count', 'TOPSIS', 'NeuMF', 'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
              'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
              'RecBole', 'Transformer', 'Copeland', 'Lean', 'Gauss', 'Euclid', 'Dijkstra', 'Boolean', 'Hermitian', 'Unitary', 'Euclidean', 'Manhattan', 'Cosine', 'Embedding', 'Bayes', 'Markov', 'Lagrange', 'Taylor', 'Fourier'}
 _re_latin = re.compile(r"(?<![\w>])([A-Za-z][A-Za-z0-9+@./&\-]*[A-Za-z0-9+]|[0-9]+[KM])(?![\w<])")
