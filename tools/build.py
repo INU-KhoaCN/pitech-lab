@@ -156,12 +156,6 @@ GIOI_THIEU_CONG_BO = {
 <li><strong>SCIN.</strong> Thêm khung nhìn ảnh hoặc văn bản BiomedCLIP đều nâng mAP@10 tốt nhất (khoảng cách Euclid: 6,10% với bốn khung nhìn, 6,64% khi thêm ảnh, 6,79% khi thêm văn bản). Trọng số học được không phải lúc nào cũng hơn trọng số đều.</li>
 <li>Các mức cải thiện nhỏ; với năm phần, kiểm định Wilcoxon không đạt ý nghĩa thống kê sau hiệu chỉnh Holm. Bài báo trình bày kết quả như khám phá.</li>
 </ul>
-<h4>Giới hạn</h4>
-<ul>
-<li>Chuẩn hóa tọa độ cố định; nhãn liên quan là nhãn đại diện (SCIN dùng nhãn chẩn đoán phân biệt có trọng số cao nhất, không phải chẩn đoán xác nhận).</li>
-<li>SCIN có thiên lệch chọn mẫu và phụ thuộc vào việc có văn bản triệu chứng; dựng đồ thị lân cận tốn chi phí bậc hai.</li>
-<li>Chưa khẳng định giá trị lâm sàng hay ưu thế trên mọi bộ dữ liệu.</li>
-</ul>
 ''',
     'Intuitionistic Fuzzy Preference Representations': '''
 <p class="gt-ht">Gửi <a href="https://sciconf.co/" target="_blank" rel="noopener">9th International Conference on Smart Computing and Informatics (SCI-2027)</a>, 26–27/4/2027, Swinburne Innovation Space, Hà Nội; kỷ yếu dự kiến trong Springer Lecture Notes in Networks and Systems. Bài đang phản biện, chưa có thư chấp nhận.</p>
