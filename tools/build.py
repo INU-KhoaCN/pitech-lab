@@ -71,7 +71,7 @@ ACTIVITIES = [
     ('2026', 'cong-bo', 'Công bố', 'U-Norm: A Geometry-Preserving Framework for Global Affine Vector Normalization with Applications to Image Retrieval', 'Bản thảo trên ResearchGate. Nguyễn Thanh Ý, Ngô Nguyên Khôi, Phạm Thị Ngọc, Ngô Hoàng Huy, Ngô Mai Bảo Khánh.'),
     ('2026', 'cong-bo', 'Công bố', 'Hedge-algebra linguistic risk triage with budgeted information refinement for financial decision support', 'Bản thảo (preprint) trên ResearchGate, 12/2026, chưa qua bình duyệt; phiên bản v7.0 có tên Multi-hedge linguistic decision support for financial risk triage with budgeted information refinement and minimax certification. HA-BIR dùng một đại số gia tử xuyên suốt từ báo cáo tài chính đến hành động: học luật ngôn ngữ từ dữ liệu có rất ít sự kiện kiệt quệ, diễn đạt rủi ro bằng một từ, rồi chọn hành động kèm cận trên của tổn thất do quyết định bằng từ. Thử nghiệm trên dữ liệu sáu nền kinh tế. Ngô Hoàng Huy, Ngô Mai Bảo Khánh, Đặng Quốc Hữu, Phạm Thị Ngọc, Ngô Nguyên Khôi, Nguyễn Công Tuấn, Trần Thị Nhung.', 'https://www.researchgate.net/publication/419451118_Hedge-algebra_linguistic_risk_triage_with_budgeted_information_refinement_for_financial_decision_support', 'Xem trên ResearchGate'),
     ('2026', 'cong-bo', 'Công bố', 'Certified Top-K Search for Weighted Sums of Mahalanobis Distances with One Inner-Product Index', 'Bản thảo (preprint) trên ResearchGate, 12/2026, chưa qua bình duyệt; phiên bản v13 có tên Exact Top-K Multi-View Retrieval on Unmodified Vector-Search Infrastructure via Adaptive Mahalanobis Quadratic Bounds. Phương pháp AMQB tìm đúng K ảnh gần nhất cho điểm hợp nhất nhiều đặc trưng (tổng có trọng số của các khoảng cách Mahalanobis) chỉ bằng một chỉ mục tích trong có sẵn như FAISS, Milvus, có chứng minh kết quả trùng với quét toàn bộ; thử nghiệm trên sáu bộ dữ liệu mô phỏng và bộ ảnh da liễu DermNet. Ngô Nguyên Khôi, Ngô Hoàng Huy, Phạm Thị Ngọc, Nguyễn Thanh Ý.', 'https://www.researchgate.net/publication/419336930_Certified_Top-K_Search_for_Weighted_Sums_of_Mahalanobis_Distances_with_One_Inner-Product_Index', 'Xem trên ResearchGate'),
-    ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026. Phương pháp GAL–OMR: học hình học trong từng đặc trưng (GAL) rồi hợp nhất các đặc trưng bằng trọng số tuyến tính (OMR). Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
+    ('2026', 'cong-bo', 'Công bố', 'Learning Linear Fusion Weights for Pretrained CNN/Transformer Features in Content-Based Image Retrieval', 'Bản thảo (preprint) trên ResearchGate, đăng 10/2026; bản sửa 2.2 ngày 19/12/2026, chưa qua bình duyệt. Phương pháp GAL–OMR học khoảng cách cho truy vấn ảnh theo nội dung trên các đặc trưng CNN/Transformer đã huấn luyện sẵn mà không phải huấn luyện lại mạng: học hình học trong từng đặc trưng (GAL) rồi hợp nhất các đặc trưng bằng trọng số tuyến tính (OMR), chỉ cần thông tin liên quan tương đối thay vì nhãn lớp; điểm hợp nhất vẫn tìm được đúng thứ tự trên một chỉ mục vector. Thử nghiệm trên ba bộ ảnh y tế DermNet, ROCOv2, SCIN. Nguyễn Thanh Ý, Ngô Hoàng Huy, Ngô Nguyên Khôi, Phạm Thị Ngọc, Nguyễn Hải Vân.', 'https://www.researchgate.net/publication/415287896_Learning_Linear_Fusion_Weights_for_Pretrained_CNNTransformer_Features_in_Content-Based_Image_Retrieval', 'Xem trên ResearchGate'),
     ('2025', 'cong-bo', 'Công bố', 'A Novel Fusion Ranking Multi-Query Method for Image Retrieval and its Application in Skin Disease Diagnosis', 'Nonlinear Phenomena in Complex Systems 28(4), 367–376 (Scopus). Trần Văn Huy, Đào Văn Tuyết, Ngô Nguyên Khôi, S. Ablameyko, Ngô Hoàng Huy, Nguyễn Văn Đoàn.'),
     ('2025', 'cong-bo', 'Công bố', 'Investigating Security Challenges and Implementing Secure Features in Mobile App Development with React Native and Kotlin', 'IEEE EEE-AM 2025 (Scopus). Phạm Thị Ngọc và cộng sự.'),
     ('2025', 'de-tai', 'Đề tài', 'Ứng dụng AI và Big Data trong đánh giá thể chất sinh viên các trường đại học sư phạm', 'Quỹ Phát triển khoa học và công nghệ Quốc gia (NAFOSTED), mã NCUD.10-2025.08, từ 2025. Các thành viên Lab tham gia nghiên cứu; sản phẩm PoseAI phát triển từ đề tài này.'),
@@ -130,6 +130,46 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Learning Linear Fusion Weights': '''
+<h4>Bài toán</h4>
+<p>Các bộ trích đặc trưng đã huấn luyện sẵn như ResNet-50, EfficientNet-B7, ViT-B/16, DINOv2 cho phép truy vấn ảnh theo nội dung mà không cần huấn luyện lại mạng, nhưng mỗi đặc trưng khác nhau về số chiều, thang khoảng cách và độ tin cậy khi xếp hạng. Phần lớn phương pháp học độ đo lại cần nhãn lớp hoặc rất nhiều tham số. Câu hỏi đặt ra: làm sao so sánh và kết hợp các đặc trưng cho đúng với khái niệm "liên quan" của bài toán, chỉ bằng thông tin liên quan tương đối (ảnh A gần truy vấn hơn ảnh B)?</p>
+<h4>Vì sao chỉ hợp nhất là chưa đủ</h4>
+<p>Nếu cả bốn đặc trưng cùng xếp sai một bộ ba (đặt ảnh không liên quan gần truy vấn hơn ảnh liên quan), thì không cách hợp nhất đơn điệu nào sửa được lỗi đó. Bài báo gọi tỉ lệ các bộ ba như vậy là <em>sàn lỗi nội tại</em>. Muốn hạ sàn lỗi, phải thay đổi hình học bên trong từng đặc trưng trước khi hợp nhất.</p>
+<h4>Ba đóng góp</h4>
+<ul>
+<li><strong>Thích nghi hình học có xét sàn lỗi (GAL).</strong> Mỗi đặc trưng được học một phép biến đổi có cấu trúc, khởi tạo bằng phân tích thành phần lân cận (NCA) rồi tinh chỉnh bằng lề bộ ba, nhằm giảm số bộ ba mà mọi đặc trưng cùng xếp sai.</li>
+<li><strong>Hối tiếc lề so với oracle (OMR).</strong> Học một trọng số cho mỗi đặc trưng bằng cách cực tiểu bình phương hối tiếc lề; bài toán lồi, có cận sai số xếp hạng và bảo đảm hội tụ khi lề cố định.</li>
+<li><strong>Biểu diễn Mahalanobis có cấu trúc khối.</strong> Với hiệu chỉnh affine dương của các độ khác biệt dạng toàn phương, điểm hợp nhất có dạng Mahalanobis khối và giữ đúng thứ tự truy xuất trên một chỉ mục vector duy nhất.</li>
+</ul>
+<h4>Thực nghiệm</h4>
+<p>Ba bộ ảnh y tế với ba kiểu liên quan: DermNet (5.888 ảnh, 23 bệnh, một nhãn mỗi ảnh), ROCOv2 (79.788 ảnh X-quang, CT, MRI…, liên quan theo độ trùng khái niệm UMLS) và SCIN (ảnh da tự chụp, nhãn từ chẩn đoán phân biệt, nhiều nhiễu). Kiểm định chéo 5 phần; so sánh với Smooth-AP (SAP), Recall@k (RS@k), NCA, CMML, ISMLP và hai tham chiếu dùng nhãn lớp Softmax, ArcFace.</p>
+<div class="gt-bang"><table><thead><tr><th>mAP@10</th><th>DermNet</th><th>ROCOv2</th><th>SCIN</th></tr></thead><tbody>
+<tr><td>SAP</td><td>0,194</td><td>0,240</td><td>0,060</td></tr>
+<tr><td>RS@k</td><td>0,176</td><td>0,235</td><td>0,058</td></tr>
+<tr><td>NCA (liên quan)</td><td>0,215</td><td>0,236</td><td>0,066</td></tr>
+<tr><td>CMML</td><td>0,185</td><td>0,237</td><td>0,061</td></tr>
+<tr><td>ISMLP</td><td>0,184</td><td>0,237</td><td>0,059</td></tr>
+<tr><td>ArcFace</td><td>0,206</td><td>0,249</td><td>0,076</td></tr>
+<tr class="gt-noi"><td>GAL–OMR</td><td>0,348</td><td>0,265</td><td>0,103</td></tr>
+</tbody></table></div>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/gal-omr-map10.webp" width="1382" height="634" loading="lazy" alt="Biểu đồ mAP@10 của các phương pháp trên DermNet, ROCOv2 và SCIN; GAL–OMR cao nhất ở cả ba bộ"></figure>
+<ul>
+<li><strong>Cao nhất ở mọi chỉ số chính.</strong> GAL–OMR đạt giá trị trung bình cao nhất ở cả 15 cặp bộ dữ liệu – chỉ số (Hit@1, mAP@10, MAP@R, mAP, Recall@K), kể cả trên đúng tiêu chí mà từng đối thủ tối ưu: hơn NCA về Hit@1, hơn SAP về mAP@10, hơn RS@k về Recall@K (kiểm định Wilcoxon, p &lt; 0,001).</li>
+<li><strong>DermNet.</strong> mAP@10 tăng từ 0,194 (SAP) lên 0,348; MAP@R đạt 0,170 so với 0,077 của NCA. Độ chính xác nhận dạng top-1 qua truy xuất đạt 0,477, so với 0,399 của ArcFace.</li>
+<li><strong>Nguồn của mức tăng.</strong> Thử bỏ từng thành phần cho thấy mức tăng chủ yếu đến từ hình học học được trong từng đặc trưng. GAL hạ sàn lỗi nội tại từ 0,141 xuống 0,030 trên DermNet, từ 0,095 xuống 0,045 trên ROCOv2 và từ 0,081 xuống 0,046 trên SCIN.</li>
+<li><strong>Nhãn nhiễu.</strong> Trên SCIN, mọi phương pháp chỉ còn khoảng 30% mAP@10 so với DermNet, nhưng thứ tự giữ nguyên và GAL–OMR vẫn hơn NCA cùng số tham số khoảng 1,36 lần.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/gal-omr-san-loi.webp" width="1172" height="538" loading="lazy" alt="Sàn lỗi nội tại và hối tiếc bình phương trước và sau khi học hình học trong từng đặc trưng trên DermNet, ROCOv2, SCIN"></figure>
+<h4>Giới hạn</h4>
+<ul>
+<li>Các cận lý thuyết có điều kiện và có thể lỏng; bảo đảm lồi và hội tụ chỉ áp dụng cho OMR thuần, không cho toàn bộ mô hình GAL–OMR.</li>
+<li>Đánh giá trong tập đóng; khả năng tổng quát sang lớp hoặc khái niệm mới chưa được kiểm chứng.</li>
+<li>GAL–OMR tốn thời gian học hơn các phương pháp gọn như SAP, RS@k; NCA và các tham chiếu dùng nhãn lớp vẫn gọn hơn và nhanh hơn khi truy vấn.</li>
+<li>Biểu diễn chính xác trên một chỉ mục không bảo đảm chỉ mục gần đúng trả đúng kết quả: HNSW giữ được hơn 98% Top-10 của GAL–OMR nhưng chỉ khoảng 88% với OMR trên ROCOv2.</li>
+</ul>
+<h4>Hướng tiếp theo</h4>
+<p>Nghiên cứu cơ chế hợp nhất tổng quát hơn, tổng quát hóa sang tập mở, đánh giá liên quan độc lập và thích nghi khi giám sát ít hoặc không hoàn hảo; kết hợp với bài báo đồng hành về tìm Top-K có chứng nhận (AMQB) để tăng tốc truy xuất có bảo đảm.</p>
+''',
     'Certified Top-K Search': '''
 <h4>Bài toán</h4>
 <p>Khi mỗi ảnh được mô tả bằng nhiều đặc trưng (ResNet-50, EfficientNet-B7, ViT-B/16, DINOv2), cách hợp nhất đơn giản và hiệu quả là lấy tổng có trọng số của các khoảng cách Mahalanobis trên từng đặc trưng. Mỗi số hạng là khoảng cách <em>không bình phương</em>, nên điểm hợp nhất không phải dạng toàn phương và các chỉ mục vector (FAISS, Milvus) vốn chỉ tính tích trong hay bình phương khoảng cách không tìm trực tiếp được. Thực tế người ta phải quét toàn bộ kho ảnh, hoặc tìm gần đúng rồi xếp hạng lại mà không có bảo đảm nào về kết quả.</p>
@@ -277,7 +317,7 @@ THUAT_NGU_VI = sorted({
     'kiểm định thống kê', 'học tăng cường', 'học sâu', 'học máy', 'mạng nơ-ron', 'mạng nơ-ron đồ thị', 'chỉ mục vector',
     'vector nhúng', 'không gian vector', 'truy vấn ảnh', 'xếp hạng đa tạp', 
     'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
-    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
+    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'sàn lỗi nội tại', 'bộ ba', 'thông tin liên quan tương đối', 'nhãn lớp', 'phân tích thành phần lân cận', 'hối tiếc', 'truy vấn ảnh theo nội dung', 'tập đóng', 'tập mở', 'chỉ mục gần đúng', 'tích trong', 'xấp xỉ minimax', 'khoảng cách Mahalanobis', 'quét toàn bộ', 'tìm theo vùng', 'cận dưới', 'vector nâng', 'khoảng cách trắc địa', 'chỉ mục phẳng', 'kiểm định chéo', 'độ trễ', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
 }, key=len, reverse=True)
 TEN_RIENG = {'Mamdani', 'Milvus', 'Gauss', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
              'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
