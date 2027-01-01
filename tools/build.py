@@ -137,10 +137,12 @@ GIOI_THIEU_CONG_BO = {
 <ul>
 <li><strong>Biểu diễn bằng đại số gia tử.</strong> Mỗi chỉ số tài chính được xếp hạng trong từng nước rồi mô tả bằng các từ có thứ tự như <em>Low</em>, <em>Very Low</em>, <em>Little High</em>. Điều kiện, kết luận và thông điệp gửi người ra quyết định dùng chung một hệ từ.</li>
 <li><strong>Học luật dọc theo gia tử.</strong> Luật bắt đầu từ các từ tổng quát và chỉ nhận thêm gia tử khi dữ liệu ủng hộ. Bằng chứng của một từ bằng tổng bằng chứng của các từ con, nên hệ luật ngắn và không mâu thuẫn dù có ít sự kiện.</li>
-<li><strong>Quyết định dựa trên từ.</strong> Từ chỉ rủi ro dẫn tới một trong ba hành động: theo dõi, rà soát hoặc đánh giá chi tiết hơn. Mỗi hành động kèm một chứng nhận minimax; ngân sách thông tin được dành cho nơi giảm cận tổn thất nhiều nhất.</li>
+<li><strong>Quyết định dựa trên từ.</strong> Từ chỉ rủi ro dẫn tới một trong ba hành động: <em>theo dõi</em>, <em>rà soát</em> hoặc <em>đánh giá chi tiết hơn</em>. Mỗi hành động kèm một chứng nhận minimax; ngân sách thông tin được dành cho nơi giảm cận tổn thất nhiều nhất.</li>
 </ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/mh-ha-bir-hai-lop.webp" width="1800" height="900" loading="lazy" alt="Minh họa: kiến trúc hai lớp của HA-BIR. Lớp 1 học luật ngôn ngữ từ báo cáo tài chính; lớp 2 ánh xạ điểm rủi ro 7,0% vào từ Possibly High (5,2–7,7%) nằm trên ngưỡng 5%, chọn hành động rà soát kèm chứng nhận minimax"></figure>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/mh-ha-bir-hoc-luat.webp" width="1800" height="900" loading="lazy" alt="Minh họa: học luật dọc theo gia tử. Cây từ Low, Very Low, Little Low; bằng chứng của từ cha bằng tổng bằng chứng của từ con; năm bước học luật"></figure>
 <h4>Một ví dụ</h4>
-<p>Một doanh nghiệp Việt Nam có lợi nhuận trước thuế thấp, hàng tồn kho thấp và hệ số thanh toán hiện hành cao. Hệ thống ước lượng rủi ro 7,0%, tương ứng với từ <em>Possibly High</em> (5,2–7,7%). Với ngưỡng 5%, cả khoảng nằm trên ngưỡng: doanh nghiệp được đưa vào diện rà soát và cận tổn thất do dùng từ bằng 0. Về sau, doanh nghiệp này thực sự gặp sự kiện kiệt quệ.</p>
+<p>Một doanh nghiệp Việt Nam có lợi nhuận trước thuế thấp, hàng tồn kho thấp và hệ số thanh toán hiện hành cao. Hệ thống ước lượng rủi ro 7,0%, tương ứng với từ <em>Possibly High</em> (5,2–7,7%). Với ngưỡng 5%, cả khoảng nằm trên ngưỡng: doanh nghiệp được đưa vào diện <em>rà soát</em> và cận tổn thất do dùng từ bằng 0. Về sau, doanh nghiệp này thực sự gặp sự kiện kiệt quệ.</p>
 <h4>Dữ liệu</h4>
 <div class="gt-bang"><table><thead><tr><th>Nền kinh tế</th><th>Quy mô</th></tr></thead><tbody>
 <tr><td>Mỹ</td><td>78.682 quan sát, 8.971 doanh nghiệp, 1999–2018</td></tr>
@@ -160,6 +162,7 @@ GIOI_THIEU_CONG_BO = {
 <tr><td>XGBoost</td><td>0,821</td><td>17,9</td></tr>
 <tr><td>FT-Transformer</td><td>0,829</td><td>17,7</td></tr>
 </tbody></table></div>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/mh-ha-bir-so-sanh.webp" width="1800" height="1040" loading="lazy" alt="Minh họa: so sánh HA-BIR với năm nhóm phương pháp (luật ngôn ngữ, không chắc chắn, hồi quy và cây tổ hợp, Task-DP, học sâu) theo biểu diễn đầu vào, đầu ra, khả năng đọc bằng lời, đơn vị quyết định và cận tổn thất"></figure>
 <ul>
 <li><strong>Độ chính xác.</strong> HA-BIR hơn các phương pháp dựa trên luật và hồi quy logistic. Chênh lệch AUC với Random Forest, XGBoost và FT-Transformer nằm trong khoảng không chắc chắn; ở một số nước, mô hình hộp đen tốt hơn.</li>
 <li><strong>Chất lượng của từ.</strong> Cận tổn thất trung bình bằng khoảng 20% so với từ của hệ mờ Mamdani, và 46–59% so với hai phương pháp chia khoảng bằng tối ưu số.</li>
@@ -232,9 +235,9 @@ THUAT_NGU_VI = sorted({
     'kiểm định thống kê', 'học tăng cường', 'học sâu', 'học máy', 'mạng nơ-ron', 'mạng nơ-ron đồ thị', 'chỉ mục vector',
     'vector nhúng', 'không gian vector', 'truy vấn ảnh', 'xếp hạng đa tạp', 
     'minimax', 'chứng nhận', 'giải tích', 'đại số tuyến tính', 
-    'ra quyết định đa tiêu chí', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
+    'ra quyết định đa tiêu chí', 'cận tổn thất', 'ngân sách thông tin', 'lợi nhuận trước thuế', 'hàng tồn kho', 'hệ số thanh toán hiện hành', 'gia tử', 'Random Forest', 'hệ mờ', 'chia khoảng bằng tối ưu số', 'tỷ lệ sự kiện', 'giao thức định trước', 'chứng nhận minimax', 'xếp hạng trong từng nước', 'sự kiện kiệt quệ', 'luật ngôn ngữ', 'bằng chứng', 'lợi ích ròng', 'hồi quy logistic', 'mô hình hộp đen', 'trị riêng', 'vector riêng', 'định thức', 'đạo hàm', 'tích phân', 'số phức', 'ánh xạ tuyến tính', 'độc lập tuyến tính', 'biến ngẫu nhiên', 'kỳ vọng', 'phương sai', 'hồi quy', 'tối ưu hóa', 'hàm mất mát', 'lan truyền ngược', 'quy nạp', 'đệ quy', 'suy luận xấp xỉ', 'hệ luật', 'cây quyết định', 'hàm hữu dụng', 'giá trị kỳ vọng',
 }, key=len, reverse=True)
-TEN_RIENG = {'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
+TEN_RIENG = {'Mamdani', 'Choquet', 'Sugeno', 'Borda', 'Pearson', 'Jaccard', 'Mahalanobis', 'Minkowski', 'Wasserstein', 'Hellinger', 'Levenshtein', 'Hamming',
              'Dice', 'Tversky', 'MovieLens', 'FilmTrust', 'Netflix', 'Epinions', 'Yelp', 'Goodreads', 'Python', 'Streamlit', 'Surprise', 'LightFM',
              'RecBole', 'Transformer', 'Copeland', 'Lean', 'Gauss', 'Euclid', 'Dijkstra', 'Boolean', 'Hermitian', 'Unitary', 'Euclidean', 'Manhattan', 'Cosine', 'Embedding', 'Bayes', 'Markov', 'Lagrange', 'Taylor', 'Fourier'}
 _re_latin = re.compile(r"(?<![\w>])([A-Za-z][A-Za-z0-9+@./&\-]*[A-Za-z0-9+]|[0-9]+[KM])(?![\w<])")
@@ -246,6 +249,24 @@ def _la_thuat_ngu(w):
         return True
     hoa = sum(ch.isupper() for ch in w)
     return hoa >= 2 or any(ch.isdigit() for ch in w) or re.search(r'[a-z][A-Z]', w) is not None or any(ch in w for ch in '+@')
+
+
+def hl_html(html):
+    """Tô thuật ngữ trong đoạn HTML có sẵn (chỉ phần chữ, bỏ qua thẻ, ô tiêu đề bảng và chú thích ảnh)."""
+    out, bo = [], 0
+    for ptx in re.split(r'(<[^>]+>)', html):
+        if ptx.startswith('<'):
+            ten = re.match(r'</?\s*(\w+)', ptx)
+            if ten and ten.group(1) in ('th', 'h4', 'strong', 'b', 'figure', 'em'):
+                bo += -1 if ptx.startswith('</') else 1
+            out.append(ptx)
+        elif bo > 0 or not ptx.strip():
+            out.append(ptx)
+        else:
+            t = _re_vi.sub(lambda m: f'<b class="tt">{m.group(1)}</b>', ptx)
+            t = _re_latin.sub(lambda m: f'<b class="tt">{m.group(1)}</b>' if _la_thuat_ngu(m.group(1)) else m.group(1), t)
+            out.append(t)
+    return ''.join(out)
 
 
 def hl(text, nhan=True):
@@ -300,7 +321,7 @@ def activity_list(items, list_id=None, show_type=True):
             vhtml = ''
         gt = next((v for k, v in GIOI_THIEU_CONG_BO.items() if title.startswith(k)), None)
         if gt:
-            vhtml = f'<details class="cb-gt"><summary>Giới thiệu bài báo</summary><div class="cb-gt-nd">{gt}</div></details>' + vhtml
+            vhtml = f'<details class="cb-gt"><summary>Giới thiệu bài báo</summary><div class="cb-gt-nd">{hl_html(gt)}</div></details>' + vhtml
         sl = next((v for k, v in SLIDE_CONG_BO.items() if title.startswith(k)), None)
         if sl:
             vhtml += (f'<div class="cb-slide"><a class="cb-slide-bia" href="{sl[0]}" target="_blank" rel="noopener">'

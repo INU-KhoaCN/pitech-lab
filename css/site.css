@@ -849,3 +849,5 @@ strong.thuoc-tinh { font-weight: 700; color: var(--ink); text-decoration: underl
 .cb-gt, .cb-gt-nd, .gt-bang { min-width: 0; max-width: 100%; } .timeline > li > div { min-width: 0; } @media (max-width: 640px) { .gt-bang td:nth-child(n+2), .gt-bang th:nth-child(n+2) { white-space: normal; } }
 .cb-gt-nd li { display: list-item; grid-template-columns: none; gap: 0; padding: 0; border: 0; margin: 4px 0; }
 .can-deu :is(h1, h2, h3, h4, time, .type, summary) { text-align: left; }
+.gt-hinh { margin: 14px 0; } .gt-hinh img { border-radius: 10px; border: 1px solid var(--line); }
+.cb-gt-nd em { font-style: normal; font-weight: 700; color: #a86a10; }
