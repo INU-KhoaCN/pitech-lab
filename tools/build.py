@@ -89,6 +89,7 @@ ACTIVITIES = [
     ('2020', 'cong-bo', 'Công bố', 'A Modified Efficient Manifold Ranking Algorithm for Large Database Image Retrieval', 'Nonlinear Phenomena in Complex Systems (Scopus), 2020.'),
     ('2020', 'cong-bo', 'Công bố', 'A New Computational Method for Determining Parameters Representing Fundamental Frequency Contours of Speech Words', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2020.'),
     ('2020', 'cong-bo', 'Công bố', 'Về một hệ luật ngôn ngữ xây dựng toán tử Hint và áp dụng trong nâng cao độ tương phản ảnh mầu', 'Tạp chí Khoa học, Trường Đại học Hải Phòng, số 1, 01/2020, tr. 49–58. Nguyễn Văn Quyền. Mở rộng hệ 5 luật của toán tử Hint trong bài Applied Soft Computing 2019 thành hệ 7 luật với hai gia tử very và little.'),
+    ('2020', 'cong-bo', 'Công bố', 'Về một hệ luật ngôn ngữ xây dựng toán tử Hint và áp dụng trong nâng cao độ tương phản ảnh mầu (bản có thực nghiệm)', 'Tạp chí Nghiên cứu Khoa học và Công nghệ Quân sự, 2020. Nguyễn Văn Quyền, Ngô Hoàng Huy, Nguyễn Văn Đoàn, Phạm Thị Kim Dung. Bản mở rộng của bài cùng tên trên Tạp chí Khoa học ĐH Hải Phòng: thêm thuật toán áp dụng toán tử Hint và thực nghiệm trên TID2013.'),
     ('2019', 'cong-bo', 'Công bố', 'Multichannel Image Contrast Enhancement Based on Linguistic Rule-Based Intensificators', 'Applied Soft Computing 76 (2019) 744–762, Elsevier (SCIE, Q1). Ngô Hoàng Huy, Nguyễn Cát Hồ, Nguyễn Văn Quyền. Đề tài NAFOSTED 102.01-2017.06.', 'https://doi.org/10.1016/j.asoc.2018.12.034', 'DOI 10.1016/j.asoc.2018.12.034'),
     ('2019', 'cong-bo', 'Công bố', 'A Novel Non-Gaussian Feature Normalization Method and its Application in Content Based Image Retrieval', 'Nonlinear Phenomena in Complex Systems (Scopus), 2019.'),
     ('2019', 'cong-bo', 'Công bố', 'Enhancing Remote Sensing Image Contrast based on Combination of Fuzzy Logic and Local Approach', 'Journal of Information Hiding and Multimedia Signal Processing (Scopus), 2019.'),
@@ -117,7 +118,7 @@ FIELD_OF = [
     ('Learning Interaction Measure', 'cbir'), ('Ba báo cáo tại Hội nghị FAIR 2024', 'cbir khac'), ('Hai báo cáo tại Hội nghị FAIR X', 'cbir khac'),
     ('Consensus-Driven Group Recommendation', 'grs'), ('Jaccard-Integrated Collaborative', 'grs'),
     ('Evaluating Open-Weight Language Models', 'llm'), ('Reliability-Oriented Vietnamese Legal', 'llm'), ('A RabbitMQ-Driven Microservice', 'llm'),
-    ('Multichannel Image Contrast', 'ha'), ('Về một hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Một phương pháp mới để nâng cao độ tương phản', 'ha'), ('Xây dựng độ đo thuần nhất và nâng cao', 'ha'),
+    ('Multichannel Image Contrast', 'ha'), ('Về một hệ luật ngôn ngữ xây dựng toán tử Hint', 'ha'), ('Về một hệ luật ngôn ngữ xây dựng toán tử Hint và áp dụng tro', 'ha'), ('Một phương pháp mới để nâng cao độ tương phản', 'ha'), ('Xây dựng độ đo thuần nhất và nâng cao', 'ha'),
     ('Enhancing Remote Sensing Image Contrast', 'ha'), ('Hedge-algebra linguistic risk triage', 'ha'),
 ]
 
@@ -134,6 +135,18 @@ SLIDE_CONG_BO = {}
 
 # Phần "Giới thiệu bài báo" mở rộng (bấm để xem) cho một số công bố
 GIOI_THIEU_CONG_BO = {
+    'Về một hệ luật ngôn ngữ xây dựng toán tử Hint và áp dụng trong nâng cao độ tương phản ảnh mầu (bản có thực nghiệm)': '''
+<p class="gt-ht">Bản mở rộng của <a href="#cb-ve-mot-he-luat-ngon-ngu">bài cùng tên trên Tạp chí Khoa học ĐH Hải Phòng (01/2020)</a>, thêm đồng tác giả và phần thực nghiệm. Phần lý thuyết (hệ 7 luật, Mệnh đề 3.1) giống bài đó.</p>
+<h4>Điểm khác so với bản Hải Phòng</h4>
+<ul>
+<li><strong>Thuật toán 1.</strong> Quy trình bốn bước áp dụng toán tử Hint dựng từ hệ 7 luật cho từng kênh ảnh: chuẩn hóa độ xám về [0, 1] theo [L<sub>k,min</sub>, L<sub>k,max</sub>], tính độ xám nâng cao bằng Hint, rồi đưa về thang gốc; độ phức tạp O(M·N).</li>
+<li><strong>Thực nghiệm.</strong> 24 ảnh màu sáng hoặc tương phản thấp của bộ TID2013, trên RGB và HSV, so với bốn phương pháp gián tiếp ESIHE, RICE, GHMF, ROHIM; minh họa trên ba ảnh I02, I10, I24.</li>
+<li><strong>Nhận xét của tác giả.</strong> Bằng mắt, ảnh ra của Hint có màu tươi và rõ hơn, lộ nhiều chi tiết hơn ở các vùng đánh dấu.</li>
+</ul>
+<figure class="minh-hoa gt-hinh"><img src="assets/img/ice-hint-h7.webp" width="1600" height="791" loading="lazy" alt="Ảnh I02 của TID2013 và ảnh kết quả của ESIHE, RICE, GHMF, ROHIM và Hint"><figcaption>Ảnh I02 (TID2013) và kết quả của các phương pháp; bài dùng cùng bộ ảnh so sánh với bài Applied Soft Computing 2019 (hình từ bài 2019, © Elsevier B.V.).</figcaption></figure>
+<h4>Kết luận</h4>
+<p>Cùng kết luận với bản Hải Phòng: toán tử Hint của bài <a href="#cb-multichannel-image-contrast-enhancement-based-on">Applied Soft Computing 2019</a> thỏa luôn hệ 7 luật hai gia tử, nên mở rộng hệ luật chưa chắc cho kết quả tốt hơn.</p>
+''',
     'Về một hệ luật ngôn ngữ xây dựng toán tử Hint': '''
 <p class="gt-ht">Bài bổ sung cho bài <a href="#cb-multichannel-image-contrast-enhancement-based-on">Applied Soft Computing 2019</a> (Ngô Hoàng Huy, Nguyễn Cát Hồ, Nguyễn Văn Quyền), nơi toán tử Hint được đề xuất. Tạp chí Khoa học, Trường Đại học Hải Phòng, số 1, tháng 1/2020, tr. 49–58.</p>
 <h4>Câu hỏi của bài</h4>
@@ -261,6 +274,8 @@ GIOI_THIEU_CONG_BO = {
 <li><strong>Bước 1: t-norm.</strong> Thay phép gộp gốc bằng một phép nhân các đặc trưng đã lấy phần bù, rồi mở rộng phép nhân thành sáu toán tử t-norm HO<sub>1</sub>–HO<sub>6</sub> (có Yager). Các phép gộp này bảo toàn thứ tự và cho ảnh kết quả trơn.</li>
 <li><strong>Bước 2: hệ luật và đại số gia tử (HA-HRM).</strong> Dựng ba đại số gia tử cho phủ định gradient, phủ định entropy và độ thuần nhất, với hai gia tử <em>very</em> và <em>little</em>. Hệ 12 luật như "nếu phủ định gradient là rất cao VÀ phủ định entropy là cao thì độ thuần nhất là rất cao" được định lượng thành 12 mốc nội suy trên [0, 1]<sup>2</sup>. Hàm T<sub>HA</sub> là phép nội suy tuyến tính từng khúc qua các mốc đó.</li>
 </ul>
+<div class="gt-bang"><table><thead><tr><th>Luật</th><th>Phủ định gradient</th><th>Phủ định entropy</th><th>Độ thuần nhất</th></tr></thead><tbody><tr><td>R1</td><td>rất cao</td><td>cao</td><td>rất cao</td></tr><tr><td>R2</td><td>rất thấp</td><td>thấp</td><td>rất thấp</td></tr><tr><td>R3</td><td>cao</td><td>rất cao</td><td>rất cao</td></tr><tr><td>R4</td><td>thấp</td><td>rất thấp</td><td>rất thấp</td></tr><tr><td>R5</td><td>cao</td><td>cao</td><td>cao</td></tr><tr><td>R6</td><td>thấp</td><td>thấp</td><td>thấp</td></tr><tr><td>R7</td><td>hơi cao</td><td>cao</td><td>hơi cao</td></tr><tr><td>R8</td><td>hơi thấp</td><td>thấp</td><td>hơi thấp</td></tr><tr><td>R9</td><td>cao</td><td>hơi cao</td><td>hơi cao</td></tr><tr><td>R10</td><td>thấp</td><td>hơi thấp</td><td>hơi thấp</td></tr><tr><td>R11</td><td>rất cao</td><td>rất cao</td><td>rất cao</td></tr><tr><td>R12</td><td>rất thấp</td><td>rất thấp</td><td>rất rất thấp</td></tr></tbody></table></div>
+<p>Hệ 12 luật dùng trong bài (theo bản thảo sửa theo phản biện, 14/10/2017): mỗi luật có dạng "nếu phủ định gradient là … VÀ phủ định entropy là … thì độ thuần nhất là …"; ba đại số gia tử dùng hai gia tử very (V) và little (L).</p>
 <div class="gt-dl"><p><strong>Mệnh đề 3.2.</strong> Hàm T<sub>HA</sub> bảo toàn thứ tự trên [0, 1]<sup>2</sup>, vì toán tử AND và các ánh xạ định lượng ngữ nghĩa đều bảo toàn thứ tự, và phép nội suy tuyến tính từng khúc giữ tính chất đó giữa các mốc.</p></div>
 <p>Độ thuần nhất HA-HRM tại mỗi điểm ảnh dùng T<sub>HA</sub> (với AND là phép nhân) thay cho phép gộp gradient và entropy, rồi chuẩn hóa (Thuật toán 3.1, độ phức tạp O(M·N)).</p>
 <figure class="minh-hoa gt-hinh"><img src="assets/img/qt-la33.webp" width="896" height="364" loading="lazy" alt="Độ thuần nhất theo phép gộp t-norm và ảnh tăng tương phản trơn"><figcaption>Hình 3.3 (luận án). (a) Độ thuần nhất theo phép gộp dạng tích; (b) ảnh tăng tương phản trơn hơn.</figcaption></figure>
@@ -733,7 +748,10 @@ def hl(text, nhan=True):
 def ma_cb(title):
     """Mã neo ổn định cho một mục công bố (dùng cho liên kết #cb-...)."""
     t = unicodedata.normalize('NFD', title.replace('đ', 'd').replace('Đ', 'D')).encode('ascii', 'ignore').decode().lower()
-    return 'cb-' + '-'.join(re.findall(r'[a-z0-9]+', t)[:6])
+    w = re.findall(r'[a-z0-9]+', t)
+    m = re.search(r'\(([^()]*)\)$', t)
+    duoi = ('-' + '-'.join(re.findall(r'[a-z0-9]+', m.group(1))[:4])) if m else ''
+    return 'cb-' + '-'.join(w[:6]) + duoi
 
 
 def activity_list(items, list_id=None, show_type=True):
